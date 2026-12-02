@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "เคอร์เซอร์​แม่เหล็ก",
   "Your cursor collects the gems it passes over, without clicking.": "เคอร์เซอร์​ของ​คุณ​เก็บ​อัญมณี​ที่​เลื่อน​ผ่าน​โดย​ไม่​ต้อง​คลิก",
   "Tidal Pull": "แรง​ดึง​น้ำขึ้นน้ำลง",
-  "Every 8 seconds the home base pulls in the gems around it.": "ทุก 8 วินาที​ฐานหลัก​จะ​ดึง​อัญมณี​รอบๆ​เข้ามา",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "ทุก 8 วินาที​ฐานหลัก​จะ​ดึง​อัญมณี 10% ใน​พื้นที่​เข้ามา อย่างน้อย​ครั้ง​ละ 500 เม็ด",
   "Express Line": "สาย​ด่วน",
   "The tractor belt runs three times as fast, with pods three times the size.": "สายพาน​ดึงดูด​วิ่ง​เร็วขึ้น 3 เท่า​พร้อม​กระเปาะ​ที่​ใหญ่ขึ้น 3 เท่า",
   "Drop Pods": "แคปซูลสินค้า",

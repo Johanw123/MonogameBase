@@ -1069,7 +1069,7 @@
   "Magnet Cursor": "Cursor Magnètic",
   "Your cursor collects the gems it passes over, without clicking.": "El cursor recull les gemmes per on passa, sense fer clic.",
   "Tidal Pull": "Atracció de Marea",
-  "Every 8 seconds the home base pulls in the gems around it.": "Cada 8 segons la base atrau les gemmes del voltant.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Cada 8 segons la base atrau el 10% de les gemmes de la zona, com a mínim 500 cada vegada.",
   "Express Line": "Línia Exprés",
   "The tractor belt runs three times as fast, with pods three times the size.": "La cinta tractora va tres vegades més ràpid, amb càpsules tres vegades més grans.",
   "Drop Pods": "Càpsules de càrrega",

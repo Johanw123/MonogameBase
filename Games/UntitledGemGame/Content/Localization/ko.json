@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "자석 커서",
   "Your cursor collects the gems it passes over, without clicking.": "클릭하지 않아도 커서가 지나간 자리의 보석을 수집합니다.",
   "Tidal Pull": "조석 인력",
-  "Every 8 seconds the home base pulls in the gems around it.": "8초마다 기지가 주변 보석을 끌어당깁니다.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "8초마다 기지가 필드 보석의 10%를 끌어당깁니다. 한 번에 최소 500개입니다.",
   "Express Line": "급행 노선",
   "The tractor belt runs three times as fast, with pods three times the size.": "견인 벨트가 3배 빠르게 움직이고 포드 크기도 3배가 됩니다.",
   "Drop Pods": "화물 포드",

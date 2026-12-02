@@ -1,4 +1,5 @@
 Open the in-game debug menu with **Ctrl+Tab**, then expand **Visual effects / space atmosphere**.
+The debug menu needs a Debug build or `Demo.IsDev`; the Release build that ships has none.
 
 **Recommended** is the default: dimmer, less saturated background layers, subtle blue fog,
 slow drift and cloud movement, star shimmer, soft bloom, light color grading and a gentle

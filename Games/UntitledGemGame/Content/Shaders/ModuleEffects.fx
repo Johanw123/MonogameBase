@@ -34,6 +34,12 @@
 //    r = style (0 shock front running outward, 0.5 field collapsing inward, 1 burst with
 //    rays), g = seed, b = largest radius over the reach, a = intensity. GlowColor tints it.
 //
+//  ModuleTide: a wave running in over a wide field onto PointA: a hairline crest, two
+//    ripples after it and a glint where it lands. Thickness = the radius it starts at and a
+//    little room. PulseProgress = how far through its run it is. CoreColor: r = seed,
+//    g = a screen pixel in world units over 16 (its widths are in pixels), a = intensity.
+//    GlowColor tints it.
+//
 //  ModuleBeam: energy flowing from PointA to PointB. CoreColor: r = seed, g = style
 //    (below 0.5 a beam of packets, PulseProgress = age over its life, and the higher g
 //    the leaner its halo, for crowds of beams; 1 plume that streams out of PointA and
@@ -315,6 +321,49 @@ float4 RingPS(VertexShaderOutput input) : COLOR
     float3 light = tint * energy + white * hot;
     // Full strength out to the ring's largest radius, gone by the reach.
     float within = 1.0 - smoothstep(lerp(radius, reach, 0.25), reach, r);
+    return float4(light * within * input.CoreColor.a, 0.0);
+}
+
+float4 TidePS(VertexShaderOutput input) : COLOR
+{
+    float reach = max(input.Thickness, 1.0);
+    float2 rel = input.LocalPos - input.PointA;
+    float r = length(rel);
+    float2 around = rel / max(r, 0.001);
+
+    float age = saturate(input.PulseProgress);
+    float seed = input.CoreColor.r * 53.0;
+    // A screen pixel in world units: the widths below are in pixels.
+    float px = max(input.CoreColor.g * 16.0, 0.25);
+    // The quad is the starting radius and a little room (ModuleEffectBatch.TideRoom).
+    float radius = reach / 1.04;
+    float3 tint = input.GlowColor.rgb;
+
+    // The front falls onto the centre, slow at the rim and fastest as it lands. The gems
+    // lift as it passes them (UpdateSystem2.TidalWaveFront), so the curves must match.
+    float front = radius * (1.0 - age * age);
+    // Positive where the front has passed.
+    float behind = r - front;
+
+    // The crest swells and thins along its arc, like a wave about to break. The noise is
+    // taken around the circle, so it has no seam.
+    float swell = Noise(around * 3.5 + float2(seed, Time * 0.6)) * 0.65
+        + Noise(around * 11.0 + float2(seed * 2.0, Time * 1.1)) * 0.35;
+    swell = smoothstep(0.2, 0.75, swell);
+    float crest = Gauss(behind, 2.8 * px) * (0.3 + 0.7 * swell);
+    float bloom = Gauss(behind, 23.0 * px) * (0.08 + 0.12 * swell);
+    // Two fainter ripples follow it.
+    float wake = step(0.0, behind) * exp(-behind / (68.0 * px));
+    float ripple = Gauss(behind - 57.0 * px, 2.6 * px) + Gauss(behind - 120.0 * px, 2.6 * px);
+
+    // It gathers as it closes in and is spent as it lands, in a glint on the centre.
+    float life = smoothstep(0.0, 0.12, age) * (1.0 - smoothstep(0.88, 1.0, age)) * lerp(0.6, 1.0, age);
+    float land = Gauss(r, 34.0 * px) * sin(saturate((age - 0.8) / 0.2) * 3.14159);
+
+    float energy = (crest + bloom + ripple * wake * 0.5) * life + land * 0.55;
+    float hot = crest * swell * life * 0.3 + land * 0.15;
+    float3 light = tint * energy + float3(1.0, 1.0, 1.0) * hot;
+    float within = 1.0 - smoothstep(lerp(radius, reach, 0.3), reach, r);
     return float4(light * within * input.CoreColor.a, 0.0);
 }
 
@@ -726,6 +775,15 @@ technique ModuleRing
     {
         VertexShader = compile VS_SHADERMODEL MainVS();
         PixelShader = compile PS_SHADERMODEL RingPS();
+    }
+}
+
+technique ModuleTide
+{
+    pass P0
+    {
+        VertexShader = compile VS_SHADERMODEL MainVS();
+        PixelShader = compile PS_SHADERMODEL TidePS();
     }
 }
 

@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "Kursor Magnet",
   "Your cursor collects the gems it passes over, without clicking.": "Kursormu mengumpulkan permata yang dilewatinya, tanpa klik.",
   "Tidal Pull": "Tarikan Pasang",
-  "Every 8 seconds the home base pulls in the gems around it.": "Tiap 8 detik markas menarik permata di sekitarnya.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Tiap 8 detik markas menarik 10% permata di area, minimal 500 setiap kali.",
   "Express Line": "Jalur Ekspres",
   "The tractor belt runs three times as fast, with pods three times the size.": "Sabuk traktor melaju tiga kali lebih cepat, dengan pod tiga kali lebih besar.",
   "Drop Pods": "Kapsul Kargo",

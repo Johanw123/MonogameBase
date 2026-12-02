@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "マグネットカーソル",
   "Your cursor collects the gems it passes over, without clicking.": "クリックしなくても、カーソルが通過したジェムを回収する。",
   "Tidal Pull": "タイダルプル",
-  "Every 8 seconds the home base pulls in the gems around it.": "8秒ごとに拠点が周囲のジェムを引き寄せる。",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "8秒ごとに拠点がフィールドのジェムの10%を引き寄せる（最低500個）。",
   "Express Line": "エクスプレスライン",
   "The tractor belt runs three times as fast, with pods three times the size.": "トラクターベルトの速度が3倍、ポッドの大きさも3倍に。",
   "Drop Pods": "投下ポッド",

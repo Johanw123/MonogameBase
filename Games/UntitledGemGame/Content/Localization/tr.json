@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "Mıknatıs İmleç",
   "Your cursor collects the gems it passes over, without clicking.": "İmlecin, tıklamadan üzerinden geçtiği mücevherleri toplar.",
   "Tidal Pull": "Gelgit Çekimi",
-  "Every 8 seconds the home base pulls in the gems around it.": "Ana üs her 8 saniyede çevresindeki mücevherleri kendine çeker.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Ana üs her 8 saniyede alandaki mücevherlerin %10'unu kendine çeker; her seferinde en az 500 mücevher.",
   "Express Line": "Ekspres Hat",
   "The tractor belt runs three times as fast, with pods three times the size.": "Çekici bant üç kat hızlı çalışır, kapsülleri de üç kat büyük olur.",
   "Drop Pods": "Kargo Kapsülleri",

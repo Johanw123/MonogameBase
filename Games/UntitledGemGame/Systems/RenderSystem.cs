@@ -321,12 +321,11 @@ namespace UntitledGemGame.Systems
       _shapeBatch.End();
 
       // Over the hulls, like the shapes they replace.
-      // Tidal Pull: the home base's tide, a ring collapsing onto it.
+      // Tidal Pull: the wave running in over the field onto the home base.
       var tide = UpdateSystem2.Instance;
-      if (tide != null && tide.TidalPullFlashRemaining > 0f)
-        _moduleEffects.Ring(UntitledGemGameGameScreen.HomeBasePos, UpdateSystem2.TidalPullRadius,
-          1f - tide.TidalPullFlashRemaining / UpdateSystem2.TidalPullFlash, new Color(90, 200, 255),
-          ModuleEffectBatch.RingStyle.Collapse, 0.37f, 0.6f);
+      if (tide != null && tide.TidalWaveProgress >= 0f)
+        _moduleEffects.Tide(tide.TidalWaveCenter, tide.TidalWaveRadius, tide.TidalWaveProgress,
+          new Color(90, 200, 255), 1f / Math.Max(0.1f, m_camera.Zoom), 0.37f);
       _moduleEffects.Draw(m_camera.ViewProjection(), (float)gameTime.TotalGameTime.TotalSeconds);
 
       DrawTractorTailGems();

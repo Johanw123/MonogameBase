@@ -272,6 +272,25 @@ public sealed class GemSpatialIndex
     }
   }
 
+  // Fills buffer with different available gems picked evenly from the whole index, wherever
+  // they lie, and returns how many it found. A partial shuffle of the available list, so the
+  // cost follows the number asked for. Game thread only: it reorders that list.
+  public int SampleAvailable(Random random, Span<int> buffer)
+  {
+    int found = 0;
+    for (int i = 0; i < AvailableCount && found < buffer.Length; ++i)
+    {
+      int j = random.Next(i, AvailableCount);
+      int index = _availableIndices[j], displaced = _availableIndices[i];
+      _availableIndices[j] = displaced;
+      _availablePositions[displaced] = j;
+      _availableIndices[i] = index;
+      _availablePositions[index] = i;
+      if (IsAvailable(index)) buffer[found++] = index;
+    }
+    return found;
+  }
+
   // Allocation-free rectangle traversal, with no fixed candidate buffer or density limit.
   public QueryEnumerator Query(float x, float y, float halfWidth, float halfHeight)
     => new(this, x - halfWidth, y - halfHeight, x + halfWidth, y + halfHeight);

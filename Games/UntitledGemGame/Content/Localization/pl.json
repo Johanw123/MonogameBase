@@ -1069,7 +1069,7 @@
   "Magnet Cursor": "Magnetyczny kursor",
   "Your cursor collects the gems it passes over, without clicking.": "Kursor zbiera klejnoty, nad którymi przelatuje, bez klikania.",
   "Tidal Pull": "Przyciąganie pływowe",
-  "Every 8 seconds the home base pulls in the gems around it.": "Co 8 sekund baza przyciąga klejnoty wokół siebie.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Co 8 sekund baza przyciąga 10% klejnotów z pola, za każdym razem co najmniej 500.",
   "Express Line": "Linia ekspresowa",
   "The tractor belt runs three times as fast, with pods three times the size.": "Taśma ściągająca działa trzy razy szybciej, a jej kapsuły są trzy razy większe.",
   "Drop Pods": "Kapsuły ładunkowe",

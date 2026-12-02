@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "Magnetický kurzor",
   "Your cursor collects the gems it passes over, without clicking.": "Kurzor sbírá drahokamy, přes které přejede, bez klikání.",
   "Tidal Pull": "Slapový tah",
-  "Every 8 seconds the home base pulls in the gems around it.": "Každých 8 sekund domovská základna přitáhne drahokamy ve svém okolí.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Každých 8 sekund domovská základna přitáhne 10% drahokamů na poli, pokaždé nejméně 500.",
   "Express Line": "Expresní linka",
   "The tractor belt runs three times as fast, with pods three times the size.": "Tažný pás jede třikrát rychleji a má třikrát větší kapsle.",
   "Drop Pods": "Nákladní pouzdra",

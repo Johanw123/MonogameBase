@@ -6,7 +6,7 @@
       "shortname": "WDR",
       "type": "bool",
       "base": "false",
-      "tooltip": "Repair the main ship's warp drive. Extract the core to power it and escape the time loop, completing the playtest.",
+      "tooltip": "Repair the main ship's warp drive. Extract the core to power it and escape the time loop.",
       "icon": "Textures/scifi_icons/icon_accuracy/18_accuracy.png"
     },
     {
@@ -1511,7 +1511,7 @@
       "type": "bool",
       "base": "false",
       "currency": "gold",
-      "tooltip": "Every 8 seconds the home base pulls in the gems around it.",
+      "tooltip": "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.",
       "icon": "Textures/scifi_icons/icon_misc/12_misc.png"
     },
     {

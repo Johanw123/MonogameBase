@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "Магнитный курсор",
   "Your cursor collects the gems it passes over, without clicking.": "Курсор собирает самоцветы, над которыми проходит, без кликов.",
   "Tidal Pull": "Приливная тяга",
-  "Every 8 seconds the home base pulls in the gems around it.": "Каждые 8 секунд база притягивает самоцветы вокруг себя.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Каждые 8 секунд база притягивает 10% самоцветов с поля, не меньше 500 за раз.",
   "Express Line": "Экспресс-линия",
   "The tractor belt runs three times as fast, with pods three times the size.": "Тяговая лента движется втрое быстрее, а её капсулы втрое больше.",
   "Drop Pods": "Грузовые капсулы",

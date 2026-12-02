@@ -1006,45 +1006,7 @@ namespace UntitledGemGame.Screens
         {
           RenderGuiSystem.Instance.SetUpgradeType(RenderGuiSystem.UpgradeTypes.Shipyard);
         }
-        if (keyboardState.WasKeyPressed(Keys.F4))
-        {
-          UpgradeManager.Instance.UpgradeGuiEditMode = !UpgradeManager.Instance.UpgradeGuiEditMode;
-        }
-
-        if (keyboardState.WasKeyPressed(Keys.B))
-        {
-          //var a = m_camera.ScreenToWorld(RandomHelper.Vector2(Vector2.Zero, new Vector2(1920, 900)));
-          //m_entityFactory.CreateHarvester(a);
-
-          // ++Upgrades.HarvesterCount;
-          // Upgrades.HarvesterCount.Increment();
-        }
-
-
-        if (keyboardState.WasKeyPressed(Keys.F9))
-        {
-          UpgradeManager.CurrentUpgrades.SaveToJson();
-        }
-
-        if (keyboardState.WasKeyPressed(Keys.F5))
-        {
-          m_upgradeManager.RefreshButtons();
-        }
-
-        if (keyboardState.IsKeyDown(Keys.I))
-        {
-          //m_camera.ZoomIn(0.01f);
-
-          UpgradeManager.Instance.UG.CameraZoomScale += 0.01f;
-        }
-
-        if (keyboardState.IsKeyDown(Keys.O))
-        {
-          //m_camera.ZoomOut(0.01f);
-
-          UpgradeManager.Instance.UG.CameraZoomScale -= 0.01f;
-        }
-
+        if (Demo.DevTools) UpdateDevShortcuts(keyboardState);
       }
 
       //if (keyboardState.IsKeyDown(Keys.R))
@@ -1100,6 +1062,22 @@ namespace UntitledGemGame.Screens
       EntityFactory.Instance.Update();
 
       _tweener?.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+    }
+
+    // The upgrade tree editor and its tuning keys. Not in a build made for players: F9 writes
+    // into the project's Content folder, which a shipped game doesn't have.
+    private void UpdateDevShortcuts(KeyboardStateExtended keyboardState)
+    {
+      if (keyboardState.WasKeyPressed(Keys.F4))
+        UpgradeManager.Instance.UpgradeGuiEditMode = !UpgradeManager.Instance.UpgradeGuiEditMode;
+      if (keyboardState.WasKeyPressed(Keys.F9))
+        UpgradeManager.CurrentUpgrades.SaveToJson();
+      if (keyboardState.WasKeyPressed(Keys.F5))
+        m_upgradeManager.RefreshButtons();
+      if (keyboardState.IsKeyDown(Keys.I))
+        UpgradeManager.Instance.UG.CameraZoomScale += 0.01f;
+      if (keyboardState.IsKeyDown(Keys.O))
+        UpgradeManager.Instance.UG.CameraZoomScale -= 0.01f;
     }
 
     // State

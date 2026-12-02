@@ -1069,7 +1069,7 @@
   "Magnet Cursor": "Magnetcursor",
   "Your cursor collects the gems it passes over, without clicking.": "Dein Cursor sammelt die Edelsteine ein, über die er fährt – ganz ohne Klicken.",
   "Tidal Pull": "Gezeitensog",
-  "Every 8 seconds the home base pulls in the gems around it.": "Alle 8 Sekunden zieht die Heimatbasis die Edelsteine in ihrer Umgebung an.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Alle 8 Sekunden zieht die Heimatbasis 10% der Edelsteine auf dem Feld an, jedes Mal mindestens 500.",
   "Express Line": "Expresslinie",
   "The tractor belt runs three times as fast, with pods three times the size.": "Das Traktorband läuft dreimal so schnell, mit dreimal so großen Kapseln.",
   "Drop Pods": "Frachtkapseln",

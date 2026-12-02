@@ -5,6 +5,16 @@ public static class Demo
   public const string Version = "0.1";
   public static bool IsDemo = true;
   public static bool IsDev = false;
+  // The debug window (Ctrl+Tab), the sound lab (F8) and the editor and cheat keys. The
+  // Release build that ships has none of them. A Debug build keeps them with IsDev off, so
+  // the demo's limits can be played with the tools at hand.
+  public static bool DevTools => IsDev || DebugBuild;
+  public static readonly bool DebugBuild =
+#if DEBUG
+    true;
+#else
+    false;
+#endif
   // Read at startup. Disable all Steam initialization and relaunch attempts.
   public static bool DisableSteam = false;
   public static string VersionLabel => IsDemo ? Loc.F("v{0} DEMO", Version) : "v" + Version;

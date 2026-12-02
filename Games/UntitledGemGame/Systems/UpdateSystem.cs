@@ -4,6 +4,7 @@ using MonoGame.Extended.ECS;
 using MonoGame.Extended.ECS.Systems;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
+using System;
 using System.Collections.Generic;
 using UntitledGemGame.Entities;
 using UntitledGemGame.Screens;
@@ -198,36 +199,84 @@ namespace UntitledGemGame.Systems
     public const float MagnetCursorInterval = 0.1f;
     public const int MagnetCursorGems = 10;
     public const float TidalPullInterval = 8f;
-    public const float TidalPullRadius = 1000f;
-    // The tide reaches the whole field and takes this share of its loose gems.
-    public const float TidalPullReach = 6000f;
+    // The tide takes this share of the field's loose gems, from all over it.
     public const float TidalPullShare = 0.1f;
     public const int TidalPullMinimumGems = 500;
-    public const float TidalPullFlash = 1.2f;
+    // Seconds the tide's wave takes to run in to the home base. It starts a little beyond
+    // the farthest gem it takes.
+    public const float TidalPullWave = 1.3f;
+    private const float TidalPullLead = 250f;
     private float _magnetCursorTimer, _tidalPullTimer;
-    private readonly List<int> _pullTargets = new();
-    // Seconds left of the tide's ring, for RenderSystem.
-    public float TidalPullFlashRemaining { get; private set; }
+    // The gems the running wave has yet to reach, sorted by distance from the home base. The
+    // wave takes them from the far end.
+    private (int Index, int Version)[] _tideGems = [];
+    private float[] _tideDistances = [];
+    private int[] _tidePicked = [];
+    private int _tideLeft;
+    // The wave, for RenderSystem: how far through its run it is (below zero when none is
+    // running), where it runs to and the radius it started at.
+    public float TidalWaveProgress { get; private set; } = -1f;
+    public Vector2 TidalWaveCenter { get; private set; }
+    public float TidalWaveRadius { get; private set; }
 
-    // Tidal Pull: every few seconds the home base draws in the gems around it.
+    // How far out the wave's front is: it falls onto the home base, slow at first and
+    // fastest as it lands. ModuleEffects.fx (TidePS) draws the same curve.
+    public static float TidalWaveFront(float radius, float progress) => radius * (1f - progress * progress);
+
+    // Tidal Pull: every few seconds a wave runs in over the field onto the home base and
+    // takes a share of the gems with it, each as the front passes it.
     private void UpdateTidalPull(GemSpatialIndex grid, float dt)
     {
-      TidalPullFlashRemaining = System.Math.Max(0f, TidalPullFlashRemaining - dt);
-      if (!UpgradeManager.Instance.UG.TidalPull || HomeBase.Instance?.Entity == null) { _tidalPullTimer = 0; return; }
-      _tidalPullTimer += dt;
-      if (_tidalPullTimer < TidalPullInterval) return;
-      _tidalPullTimer = 0;
-      var home = HomeBase.Instance.Entity.Get<Harvester>().BoundingCircle.Center;
-      _pullTargets.Clear();
-      int limit = System.Math.Max(TidalPullMinimumGems, (int)(grid.NumActiveGems * TidalPullShare));
-      foreach (int index in grid.QueryCollection(home.X, home.Y, TidalPullReach))
+      if (!UpgradeManager.Instance.UG.TidalPull || HomeBase.Instance?.Entity == null)
       {
-        if (_pullTargets.Count >= limit) break;
-        if (grid.IsAvailable(index)) _pullTargets.Add(index);
+        _tidalPullTimer = 0;
+        _tideLeft = 0;
+        TidalWaveProgress = -1f;
+        return;
       }
-      // Finish the query before collecting: removal changes the index's linked lists.
-      foreach (int index in _pullTargets) PullGemHome(index);
-      TidalPullFlashRemaining = TidalPullFlash;
+      _tidalPullTimer += dt;
+      if (_tidalPullTimer >= TidalPullInterval)
+      {
+        _tidalPullTimer = 0;
+        StartTidalWave(grid, HomeBase.Instance.Entity.Get<Harvester>().BoundingCircle.Center);
+        return;
+      }
+      if (TidalWaveProgress < 0f) return;
+      TidalWaveProgress = Math.Min(1f, TidalWaveProgress + dt / TidalPullWave);
+      float front = TidalWaveFront(TidalWaveRadius, TidalWaveProgress);
+      while (_tideLeft > 0 && _tideDistances[_tideLeft - 1] >= front)
+      {
+        var (index, version) = _tideGems[--_tideLeft];
+        // A slot recycled since the wave set out holds another gem.
+        if (grid.SlotVersion(index) == version) PullGemHome(index);
+      }
+      if (TidalWaveProgress >= 1f) TidalWaveProgress = -1f;
+    }
+
+    private void StartTidalWave(GemSpatialIndex grid, Vector2 home)
+    {
+      int limit = Math.Max(TidalPullMinimumGems, (int)(grid.NumActiveGems * TidalPullShare));
+      if (_tidePicked.Length < limit)
+      {
+        // Doubling keeps this to a few times in a run, as the field grows.
+        int room = Math.Max(limit, _tidePicked.Length * 2);
+        _tidePicked = new int[room];
+        _tideGems = new (int, int)[room];
+        _tideDistances = new float[room];
+      }
+      _tideLeft = grid.SampleAvailable(Random.Shared, _tidePicked.AsSpan(0, limit));
+      TidalWaveProgress = -1f;
+      if (_tideLeft == 0) return;
+      for (int i = 0; i < _tideLeft; ++i)
+      {
+        int index = _tidePicked[i];
+        _tideGems[i] = (index, grid.SlotVersion(index));
+        _tideDistances[i] = Vector2.Distance(new Vector2(grid.Gems[index].X, grid.Gems[index].Y), home);
+      }
+      _tideDistances.AsSpan(0, _tideLeft).Sort(_tideGems.AsSpan(0, _tideLeft));
+      TidalWaveProgress = 0f;
+      TidalWaveCenter = home;
+      TidalWaveRadius = _tideDistances[_tideLeft - 1] + TidalPullLead;
     }
 
     public Entity GetEntityP(int entityId) => GetEntity(entityId);

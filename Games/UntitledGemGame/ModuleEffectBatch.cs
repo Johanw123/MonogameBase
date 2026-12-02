@@ -9,15 +9,15 @@ namespace UntitledGemGame;
 // the Time Heist ghost, shaded by ModuleEffects.fx. Effects are queued while the ships are
 // drawn and rendered together over them, one draw call per kind. The ship's weapons use a
 // batch of their own for their trails, lightning, geysers, molten cracks, lodged slugs, the
-// warp jump and the links a click throws from gem to gem.
+// warp jump and the links a click throws from gem to gem. The home base's tide is here too.
 public sealed class ModuleEffectBatch
 {
   public enum RingStyle { Shock, Collapse, Burst }
 
   // Drawn in this order: what covers (the vortex, a slug's body) under what glows.
-  private enum Kind { Vortex, Crack, Slug, Beam, Link, Jet, Lance, Ring, Bolt, Ghost, Glint }
-  private static readonly string[] Techniques = ["ModuleVortex", "ModuleCrack", "ModuleSlug", "ModuleBeam", "ModuleLink",
-    "ModuleJet", "ModuleLance", "ModuleRing", "ModuleBolt", "ModuleGhost", "ModuleGlint"];
+  private enum Kind { Vortex, Crack, Slug, Tide, Beam, Link, Jet, Lance, Ring, Bolt, Ghost, Glint }
+  private static readonly string[] Techniques = ["ModuleVortex", "ModuleCrack", "ModuleSlug", "ModuleTide", "ModuleBeam",
+    "ModuleLink", "ModuleJet", "ModuleLance", "ModuleRing", "ModuleBolt", "ModuleGhost", "ModuleGlint"];
 
   // The joins are where a piece of a crack is cut to meet its neighbours (zero for everything else).
   private readonly record struct Item(Vector2 A, Vector2 B, float Reach, float Progress, Color Data, Color Tint,
@@ -34,7 +34,7 @@ public sealed class ModuleEffectBatch
   private const int MaxPerKind = 1024;
   // The widest bolt (reach 40) strays a third of its reach.
   private const float BoltStrayRoom = 14f;
-  private readonly List<Item>[] items = [new(), new(), new(), new(), new(), new(), new(), new(), new(), new(), new()];
+  private readonly List<Item>[] items = [new(), new(), new(), new(), new(), new(), new(), new(), new(), new(), new(), new()];
   private readonly GraphicsDevice graphicsDevice;
   private SdfLineRenderer renderer;
   private Effect rendererEffect;
@@ -94,6 +94,18 @@ public sealed class ModuleEffectBatch
     Add(Kind.Ring, center, center + Vector2.UnitX, reach, progress,
       new Color(Unit((int)style * 0.5f), Unit(Fraction(seed)), Unit(radius / reach), Unit(intensity)), sized);
   }
+
+  // The quad's reach for a tide of a given radius; the shader takes the radius back from it.
+  private const float TideRoom = 1.04f;
+
+  // A wave running in over a wide field onto its centre: a thin crest with ripples after it.
+  // Radius is where it starts; progress how far through its run it is. Its widths are set in
+  // screen pixels, so it stays a hairline however far out the camera is: pixel is the size
+  // of one in world units (up to 16).
+  public void Tide(Vector2 center, float radius, float progress, Color tint, float pixel, float seed = 0f,
+    float intensity = 1f)
+    => Add(Kind.Tide, center, center + Vector2.UnitX, radius * TideRoom, progress,
+      new Color(Unit(Fraction(seed)), Unit(pixel / 16f), (byte)0, Unit(intensity)), tint);
 
   // Energy flowing from one point to another, fading over its life. A lean beam (0..1) carries
   // less halo in less room: for crowds of beams, which would otherwise add up to a white fog.

@@ -100,6 +100,8 @@ namespace UntitledGemGame
     }
 
     public override bool ShouldDrawFramerateCounter => Demo.IsDev;
+    // Every ImGui window is a debug tool: the debug window, the upgrade editor, the labs.
+    public override bool DrawImGuiEnabled => Demo.DevTools;
     protected override bool ShouldCaptureTextInput => PlaytestFeedback.IsOpen || SoundEffectsLabCapturesInput;
 
     internal static bool SoundEffectsLabCapturesInput =>

@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "Con Trỏ Nam Châm",
   "Your cursor collects the gems it passes over, without clicking.": "Con trỏ thu gom ngọc mà nó lướt qua, không cần nhấp.",
   "Tidal Pull": "Lực Hút Thủy Triều",
-  "Every 8 seconds the home base pulls in the gems around it.": "Cứ mỗi 8 giây, căn cứ hút ngọc xung quanh về.",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "Cứ mỗi 8 giây, căn cứ hút về 10% số ngọc trong khu vực, mỗi lần ít nhất 500 viên.",
   "Express Line": "Tuyến Tốc Hành",
   "The tractor belt runs three times as fast, with pods three times the size.": "Băng tải hút chạy nhanh gấp ba, với các khoang lớn gấp ba.",
   "Drop Pods": "Khoang thả hàng",

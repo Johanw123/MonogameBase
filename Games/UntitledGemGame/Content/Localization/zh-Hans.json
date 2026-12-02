@@ -1059,7 +1059,7 @@
   "Magnet Cursor": "磁力光标",
   "Your cursor collects the gems it passes over, without clicking.": "无需点击，光标会收集经过的宝石。",
   "Tidal Pull": "潮汐引力",
-  "Every 8 seconds the home base pulls in the gems around it.": "每8秒，基地会吸入周围的宝石。",
+  "Every 8 seconds the home base pulls in 10% of the gems on the field, at least 500 at a time.": "每8秒，基地会吸入场地上10%的宝石，每次至少500颗。",
   "Express Line": "特快专线",
   "The tractor belt runs three times as fast, with pods three times the size.": "牵引带运行速度提高到三倍，运载舱也增大到三倍。",
   "Drop Pods": "投送舱",

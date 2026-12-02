@@ -1,0 +1,748 @@
+{
+ "project": "BeyondTheBelt - Demo Trailer",
+ "cut": "spaceship",
+ "timeline": "Demo Trailer v1",
+ "fps": 60,
+ "width": 3840,
+ "height": 2160,
+ "footage": "/home/johan/Videos/btb-runs/2026-11-22_1500_baseline-1/_resolve/session-01.mov",
+ "sfx": "/home/johan/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.sfx.wav",
+ "music": "/home/johan/Dev/workspaces/MonogameBase/Games/UntitledGemGame/Content/Music/Synthwave/03_SpaceShip_90bpm/SpaceShip_FULL_90bpm.wav",
+ "logo": "/home/johan/Dev/workspaces/MonogameBase/Games/UntitledGemGame/Marketing/Trailers/05-demo-trailer/graphics/logo_card.mov",
+ "shots": [
+  {
+   "name": "h1 implosion",
+   "at": 0,
+   "dur": 160,
+   "src": 29292,
+   "zoom": 1.45,
+   "pan": -445.4,
+   "tilt": -62.6,
+   "clamped": false,
+   "sfx": -4,
+   "role": "hook"
+  },
+  {
+   "name": "h2 gem flood",
+   "at": 160,
+   "dur": 160,
+   "src": 29452,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -3,
+   "dz": "out",
+   "role": "hook"
+  },
+  {
+   "name": "r1 one ship",
+   "at": 320,
+   "dur": 160,
+   "src": 675,
+   "zoom": 1.4,
+   "pan": -107.5,
+   "tilt": 60.5,
+   "clamped": false,
+   "sfx": -1,
+   "xfade": 16,
+   "role": "reset"
+  },
+  {
+   "name": "r2 first clicks",
+   "at": 480,
+   "dur": 160,
+   "src": 1620,
+   "zoom": 1.9,
+   "pan": -1021.4,
+   "tilt": -82.1,
+   "clamped": false,
+   "sfx": -1,
+   "xfade": 16,
+   "role": "reset"
+  },
+  {
+   "name": "r3 drifters",
+   "at": 640,
+   "dur": 160,
+   "src": 4140,
+   "zoom": 1.45,
+   "pan": -278.4,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -1,
+   "xfade": 16,
+   "role": "reset"
+  },
+  {
+   "name": "r4 cracks",
+   "at": 800,
+   "dur": 160,
+   "src": 5335,
+   "zoom": 2.1,
+   "pan": -1451.5,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -1,
+   "role": "reset"
+  },
+  {
+   "name": "a1 shell burst",
+   "at": 960,
+   "dur": 80,
+   "src": 5495,
+   "zoom": 1.3,
+   "pan": -499.2,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": 0,
+   "role": "act1"
+  },
+  {
+   "name": "a1b open planet",
+   "at": 1040,
+   "dur": 80,
+   "src": 8760,
+   "zoom": 1.6,
+   "pan": -737.3,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -2,
+   "role": "act1"
+  },
+  {
+   "name": "a2 weaponry mount",
+   "at": 1120,
+   "dur": 160,
+   "src": 14316,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -5,
+   "role": "act1"
+  },
+  {
+   "name": "a3 laser",
+   "at": 1280,
+   "dur": 80,
+   "src": 14520,
+   "zoom": 1.5,
+   "pan": 115.2,
+   "tilt": -32.4,
+   "clamped": false,
+   "sfx": -5,
+   "role": "act1"
+  },
+  {
+   "name": "a3b weapon pages",
+   "at": 1360,
+   "dur": 80,
+   "src": 97698,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -5,
+   "role": "act1"
+  },
+  {
+   "name": "a4a tree",
+   "at": 1440,
+   "dur": 40,
+   "src": 1392,
+   "zoom": 2.2,
+   "pan": 0.0,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": null,
+   "role": "act1"
+  },
+  {
+   "name": "a4b tree",
+   "at": 1480,
+   "dur": 40,
+   "src": 20658,
+   "zoom": 1.6,
+   "pan": 122.9,
+   "tilt": -276.5,
+   "clamped": false,
+   "sfx": null,
+   "role": "act1"
+  },
+  {
+   "name": "a4c tree",
+   "at": 1520,
+   "dur": 40,
+   "src": 38100,
+   "zoom": 1.25,
+   "pan": 0.0,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": null,
+   "role": "act1"
+  },
+  {
+   "name": "a4d tree",
+   "at": 1560,
+   "dur": 40,
+   "src": 120900,
+   "zoom": 1.1,
+   "pan": 0.0,
+   "tilt": -95.0,
+   "clamped": false,
+   "sfx": null,
+   "role": "act1"
+  },
+  {
+   "name": "a5 tractor belt",
+   "at": 1600,
+   "dur": 160,
+   "src": 17760,
+   "zoom": 1.4,
+   "pan": 0.0,
+   "tilt": 151.2,
+   "clamped": false,
+   "sfx": -7,
+   "speed": 200,
+   "role": "act1"
+  },
+  {
+   "name": "a6 core collapse",
+   "at": 1760,
+   "dur": 160,
+   "src": 11719,
+   "zoom": 1.5,
+   "pan": -691.2,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -3,
+   "role": "act1"
+  },
+  {
+   "name": "a7 core burst",
+   "at": 1920,
+   "dur": 160,
+   "src": 11879,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": 0,
+   "dz": "out",
+   "role": "act1"
+  },
+  {
+   "name": "a8 extraction",
+   "at": 2080,
+   "dur": 160,
+   "src": 121355,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -3,
+   "role": "act1"
+  },
+  {
+   "name": "k1 black hole",
+   "at": 2240,
+   "dur": 160,
+   "src": 121515,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -2,
+   "dz": "inout",
+   "role": "break"
+  },
+  {
+   "name": "b1 genesis rings",
+   "at": 2400,
+   "dur": 160,
+   "src": 68898,
+   "zoom": 1.15,
+   "pan": -288.0,
+   "tilt": -49.7,
+   "clamped": true,
+   "sfx": -7,
+   "role": "act2"
+  },
+  {
+   "name": "b2 golden field",
+   "at": 2560,
+   "dur": 160,
+   "src": 60540,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -7,
+   "role": "act2"
+  },
+  {
+   "name": "b3 drone swarm",
+   "at": 2720,
+   "dur": 160,
+   "src": 80640,
+   "zoom": 1.25,
+   "pan": 240.0,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -7,
+   "role": "act2"
+  },
+  {
+   "name": "b4a constellation",
+   "at": 2880,
+   "dur": 80,
+   "src": 97170,
+   "zoom": 1.2,
+   "pan": -276.5,
+   "tilt": -77.8,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b4b tidal pull",
+   "at": 2960,
+   "dur": 80,
+   "src": 104496,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b5 full arsenal",
+   "at": 3040,
+   "dur": 160,
+   "src": 119100,
+   "zoom": 1.3,
+   "pan": 249.6,
+   "tilt": -56.2,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b6 wall of gems",
+   "at": 3200,
+   "dur": 160,
+   "src": 101820,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b7a rings",
+   "at": 3360,
+   "dur": 40,
+   "src": 69210,
+   "zoom": 1.6,
+   "pan": -1152.0,
+   "tilt": -103.7,
+   "clamped": true,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b7b drones",
+   "at": 3400,
+   "dur": 40,
+   "src": 81600,
+   "zoom": 1.3,
+   "pan": 249.6,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b7c tidal pull",
+   "at": 3440,
+   "dur": 40,
+   "src": 119880,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b7d flood",
+   "at": 3480,
+   "dur": 40,
+   "src": 72600,
+   "zoom": 1.0,
+   "pan": -0.0,
+   "tilt": -0.0,
+   "clamped": false,
+   "sfx": -6,
+   "role": "act2"
+  },
+  {
+   "name": "b8 implosion",
+   "at": 3520,
+   "dur": 160,
+   "src": 59183,
+   "zoom": 1.5,
+   "pan": -691.2,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": -3,
+   "sfx_tail": 240,
+   "xfade": 10,
+   "role": "act2"
+  },
+  {
+   "name": "e1 black hole",
+   "at": 3680,
+   "dur": 320,
+   "src": 39225,
+   "zoom": 1.5,
+   "pan": -190.1,
+   "tilt": 0.0,
+   "clamped": false,
+   "sfx": null,
+   "speed": 25,
+   "optical": true,
+   "fade_out": 40,
+   "role": "end"
+  }
+ ],
+ "captions": [
+  {
+   "name": "CAP 01",
+   "text": "START WITH ONE SHIP",
+   "at": 340,
+   "dur": 130,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 8,
+   "fade_out": 8,
+   "track": 2
+  },
+  {
+   "name": "CAP 02",
+   "text": "CRACK THE PLANET",
+   "at": 660,
+   "dur": 280,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 8,
+   "fade_out": 4,
+   "track": 2
+  },
+  {
+   "name": "CAP 03",
+   "text": "ARM YOUR SHIP",
+   "at": 1130,
+   "dur": 300,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 8,
+   "fade_out": 8,
+   "track": 2
+  },
+  {
+   "name": "CAP 04",
+   "text": "UPGRADE EVERYTHING",
+   "at": 1445,
+   "dur": 150,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 6,
+   "fade_out": 6,
+   "track": 2
+  },
+  {
+   "name": "CAP 05",
+   "text": "AUTOMATE THE HARVEST",
+   "at": 1610,
+   "dur": 140,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 8,
+   "fade_out": 8,
+   "track": 2
+  },
+  {
+   "name": "CAP 06",
+   "text": "SHATTER THE CORE",
+   "at": 1770,
+   "dur": 140,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 8,
+   "fade_out": 4,
+   "track": 2
+  },
+  {
+   "name": "CAP 07",
+   "text": "COLLAPSE THE PLANET",
+   "at": 2090,
+   "dur": 140,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 8,
+   "fade_out": 4,
+   "track": 2
+  },
+  {
+   "name": "CAP 08",
+   "text": "RETURN STRONGER",
+   "at": 2250,
+   "dur": 140,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 10,
+   "fade_out": 6,
+   "track": 2
+  },
+  {
+   "name": "CAP 09",
+   "text": "UNLEASH SHIP SYSTEMS",
+   "at": 2410,
+   "dur": 290,
+   "x": 0.5,
+   "y": 0.13,
+   "size": 0.062,
+   "spacing": 1.06,
+   "fade_in": 6,
+   "fade_out": 10,
+   "track": 2
+  },
+  {
+   "name": "CAP 10",
+   "text": "PLAY THE DEMO",
+   "at": 3720,
+   "dur": 280,
+   "x": 0.3,
+   "y": 0.365,
+   "size": 0.058,
+   "spacing": 1.06,
+   "fade_in": 12,
+   "fade_out": 40,
+   "track": 2
+  },
+  {
+   "name": "CAP 11",
+   "text": "WISHLIST ON STEAM",
+   "at": 3740,
+   "dur": 260,
+   "x": 0.3,
+   "y": 0.285,
+   "size": 0.03,
+   "spacing": 1.3,
+   "fade_in": 12,
+   "fade_out": 40,
+   "track": 4
+  }
+ ],
+ "music_cuts": [
+  {
+   "at": 0,
+   "src_in": 61.333333,
+   "src_out": 101.333333,
+   "gain": -3.5,
+   "fade_in": 2,
+   "fade_out": 1
+  },
+  {
+   "at": 2400,
+   "src_in": 122.666667,
+   "src_out": 149.333333,
+   "gain": -3.5,
+   "fade_in": 1,
+   "fade_out": 0
+  }
+ ],
+ "logo_overlay": {
+  "at": 3680,
+  "dur": 320,
+  "x": 0.3,
+  "y": 0.4,
+  "fade_in": 8,
+  "fade_out": 40,
+  "dz": "out",
+  "pan": -768.0,
+  "tilt": 216.0
+ },
+ "markers": [
+  {
+   "at": 0,
+   "color": "Red",
+   "name": "HOOK",
+   "note": "core fracture; the burst is on bar 2"
+  },
+  {
+   "at": 320,
+   "color": "Cyan",
+   "name": "RESET",
+   "note": "music drops out"
+  },
+  {
+   "at": 960,
+   "color": "Green",
+   "name": "ACT I",
+   "note": "drop: the shell bursts"
+  },
+  {
+   "at": 2240,
+   "color": "Purple",
+   "name": "BREAK",
+   "note": "drums out: extraction, black hole"
+  },
+  {
+   "at": 2400,
+   "color": "Green",
+   "name": "ACT II",
+   "note": "second drop"
+  },
+  {
+   "at": 3680,
+   "color": "Yellow",
+   "name": "END CARD",
+   "note": "final hit of the track"
+  },
+  {
+   "at": 160,
+   "color": "Blue",
+   "name": "bar 2",
+   "note": ""
+  },
+  {
+   "at": 480,
+   "color": "Blue",
+   "name": "bar 4",
+   "note": ""
+  },
+  {
+   "at": 640,
+   "color": "Blue",
+   "name": "bar 5",
+   "note": ""
+  },
+  {
+   "at": 800,
+   "color": "Blue",
+   "name": "bar 6",
+   "note": ""
+  },
+  {
+   "at": 1120,
+   "color": "Blue",
+   "name": "bar 8",
+   "note": ""
+  },
+  {
+   "at": 1280,
+   "color": "Blue",
+   "name": "bar 9",
+   "note": ""
+  },
+  {
+   "at": 1440,
+   "color": "Blue",
+   "name": "bar 10",
+   "note": ""
+  },
+  {
+   "at": 1600,
+   "color": "Blue",
+   "name": "bar 11",
+   "note": ""
+  },
+  {
+   "at": 1760,
+   "color": "Blue",
+   "name": "bar 12",
+   "note": ""
+  },
+  {
+   "at": 1920,
+   "color": "Blue",
+   "name": "bar 13",
+   "note": ""
+  },
+  {
+   "at": 2080,
+   "color": "Blue",
+   "name": "bar 14",
+   "note": ""
+  },
+  {
+   "at": 2560,
+   "color": "Blue",
+   "name": "bar 17",
+   "note": ""
+  },
+  {
+   "at": 2720,
+   "color": "Blue",
+   "name": "bar 18",
+   "note": ""
+  },
+  {
+   "at": 2880,
+   "color": "Blue",
+   "name": "bar 19",
+   "note": ""
+  },
+  {
+   "at": 3040,
+   "color": "Blue",
+   "name": "bar 20",
+   "note": ""
+  },
+  {
+   "at": 3200,
+   "color": "Blue",
+   "name": "bar 21",
+   "note": ""
+  },
+  {
+   "at": 3360,
+   "color": "Blue",
+   "name": "bar 22",
+   "note": ""
+  },
+  {
+   "at": 3520,
+   "color": "Blue",
+   "name": "bar 23",
+   "note": ""
+  },
+  {
+   "at": 3840,
+   "color": "Blue",
+   "name": "bar 25",
+   "note": ""
+  }
+ ]
+}

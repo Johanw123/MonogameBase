@@ -34,6 +34,9 @@ internal static class DemoLimitsChecks
       Check(!DemoLimits.Active, "A dev build plays the full game");
       Demo.IsDemo = false; Demo.IsDev = false;
       Check(!DemoLimits.Active, "The full game has no limits");
+      Check(Demo.DevTools == Demo.DebugBuild, "A Release build for players has no debug tools; a Debug build keeps them");
+      Demo.IsDev = true;
+      Check(Demo.DevTools, "A dev build has its debug tools");
       Demo.IsDemo = wasDemo; Demo.IsDev = wasDev;
 
       DemoLimits.Override = true;

@@ -1,6 +1,8 @@
 Press **F8** to open the development sound effects lab from the main menu or during
-gameplay. It is also available from the Tab debug panel. The lab is disabled when
-`Demo.IsDev` is false and is excluded from the browser build and capture sessions.
+gameplay. It is also available from the Ctrl+Tab debug panel. Like every debug tool it
+needs `Demo.DevTools`: a Debug build, or `Demo.IsDev`. A Release build with `Demo.IsDev`
+off, which is what ships, has none of them. Importing a dropped file also needs
+`Demo.IsDev`. The lab is excluded from the browser build and capture sessions.
 
 - Filter by event name, then drop one audio file from your file manager onto the
   named blue target in its event card. Cards have opaque backgrounds, borders,

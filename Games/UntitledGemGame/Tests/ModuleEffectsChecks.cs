@@ -31,7 +31,7 @@ internal sealed class ModuleEffectsChecks : Game
     }
     using var effect = new Effect(GraphicsDevice,
       GpuParticleChecks.Compile(Path.Combine(root, "Content/Shaders/ModuleEffects.fx")));
-    foreach (string technique in new[] { "ModuleBolt", "ModuleRing", "ModuleBeam", "ModuleVortex", "ModuleGhost",
+    foreach (string technique in new[] { "ModuleBolt", "ModuleRing", "ModuleTide", "ModuleBeam", "ModuleVortex", "ModuleGhost",
       "ModuleJet", "ModuleCrack", "ModuleLance", "ModuleGlint", "ModuleSlug", "ModuleLink" })
       Check(effect.Techniques[technique] != null, $"ModuleEffects must offer {technique}");
 
@@ -110,6 +110,27 @@ internal sealed class ModuleEffectsChecks : Game
       return outer;
     }
     Check(Outer(0.7f) < Outer(0.2f) - 10, "A collapse must run inward");
+
+    // The tide: a hairline crest that runs in onto its centre along the curve the gems are
+    // taken by, with nothing ahead of it, and ends in a glint there.
+    Color[] Tide(float progress) => Render(() => batch.Tide(middle, 100f, progress, tint, 0.25f));
+    int Crest(float progress)
+    {
+      var wave = Tide(progress);
+      int best = 0, bestLight = 0;
+      for (int x = 130; x < 250; x++)
+        if (Light(wave, x, 128) > bestLight) (best, bestLight) = (x - 128, Light(wave, x, 128));
+      return best;
+    }
+    foreach (float progress in new[] { 0.3f, 0.5f, 0.7f })
+      Check(Math.Abs(Crest(progress) - UntitledGemGame.Systems.UpdateSystem2.TidalWaveFront(100f, progress)) <= 2f,
+        $"The tide's crest must be where the gems are taken at {progress}");
+    var tide = Tide(0.5f);
+    Check(MaxLight(tide, (x, y) => Away(x, y) is > 72f and < 78f) > ground + 150, "The tide's crest must be bright");
+    Check(MaxLight(tide, (x, y) => Away(x, y) < 45f) == ground, "The tide lights nothing ahead of its crest");
+    Check(MaxLight(Tide(0.1f), (x, y) => Away(x, y) > 105f) == ground, "The tide must stay inside its quad");
+    Check(Light(Tide(0.9f), 128, 128) > ground + 100, "The tide lands in a glint on its centre");
+    Check(MaxLight(Tide(1f), (x, y) => true) <= ground + 6, "A landed tide is gone");
 
     // A beam joins its two ends; a plume is bright at its head and gone at its tail.
     var beam = Render(() => batch.Beam(new Vector2(40, 128), new Vector2(216, 128), 0.2f, tint));
@@ -250,7 +271,7 @@ internal sealed class ModuleEffectsChecks : Game
     Check(ClickUtility.HopDelay(0) == 0f && ClickUtility.HopDelay(2) > ClickUtility.HopDelay(1) && ClickUtility.HopDelay(96) < 0.33f,
       "The spark must reach each hop of a Gem Link in turn, and the last within a third of a second");
 
-    Console.WriteLine($"Module effects passed {count} checks: bolts and their forks, three ring styles, beams, plumes, the vortex, "
+    Console.WriteLine($"Module effects passed {count} checks: bolts and their forks, three ring styles, the tide, beams, plumes, the vortex, "
       + "the ghost, geysers, molten cracks, the warp streak, glints, lodged slugs and Gem Links.");
     Exit();
   }
@@ -258,7 +279,7 @@ internal sealed class ModuleEffectsChecks : Game
   // Every effect at several moments of its life, at twice world size on a starry backdrop.
   private void SaveSheet(Effect effect, string path)
   {
-    const int width = 1920, height = 2040;
+    const int width = 1920, height = 2360;
     using var target = new RenderTarget2D(GraphicsDevice, width, height);
     using var batch = new SpriteBatch(GraphicsDevice);
     using var pixel = new Texture2D(GraphicsDevice, 1, 1);
@@ -401,6 +422,10 @@ internal sealed class ModuleEffectsChecks : Game
         point = next;
       }
     }
+    // Row 7: the home base's tide through its run, far smaller than it is over the field.
+    float[] tideAges = [0.15f, 0.4f, 0.65f, 0.85f, 0.93f];
+    for (int column = 0; column < tideAges.Length; column++)
+      effects.Tide(new Vector2(100 + column * 190, 1100), 78f, tideAges[column], new Color(90, 200, 255), 0.5f, 0.37f);
     // A click's pulse, and the Click Shockwave's wider one, as ClickUtility draws them.
     effects.Ring(new Vector2(880, 900), 18f, 0.3f, Color.Aquamarine, ModuleEffectBatch.RingStyle.Shock, 0.3f,
       ClickUtility.PulseIntensity, ClickUtility.PulseWidth);

@@ -14,6 +14,7 @@ internal static class SpatialChecks
   public static void Run()
   {
     CheckCollectionRadii();
+    CheckSampling();
     var random = new Random(42);
     var grid = new GemSpatialIndex(1024, 30, 4);
     var live = new HashSet<int>();
@@ -122,6 +123,33 @@ internal static class SpatialChecks
     for (int i = 0; i < denseCount; ++i) Require(dense.AddGem(i, i % 500, 0, 1) >= 0, "Dense slots cannot be reused");
     Require(dense.AddGem(-1, 0, 0, 1) == -1, "Overflow insertion must fail cleanly");
     Console.WriteLine("Spatial checks passed: 8,000 randomized mutations, clusters, 120,000-gem piles, parallel claims and recycling.");
+  }
+
+  // A sample comes from all over the field with no gem twice, leaves claimed gems out and
+  // keeps the available list whole for what follows.
+  private static void CheckSampling()
+  {
+    const int count = 4000;
+    var grid = new GemSpatialIndex(count, 30);
+    // A field 2000 wide and 800 high, added top row first: the order a query walks it in.
+    for (int i = 0; i < count; ++i) grid.AddGem(i, i % 100 * 20, i / 100 * 20, 1);
+    grid.TryClaim(7);
+    var random = new Random(5);
+    var picked = new int[400];
+    Require(grid.SampleAvailable(random, picked) == picked.Length && picked.Distinct().Count() == picked.Length,
+      "A sample must fill its buffer with different gems");
+    Require(!picked.Contains(7), "A sample must leave claimed gems out");
+    int top = picked.Count(index => grid.Gems[index].Y < 400), left = picked.Count(index => grid.Gems[index].X < 1000);
+    Require(top is > 150 and < 250 && left is > 150 and < 250,
+      $"A sample must come from all over the field, not one side of it (top {top}, left {left} of {picked.Length})");
+    foreach (int index in picked) grid.RemoveFromQueries(index);
+    var rest = new int[count];
+    int remaining = grid.SampleAvailable(random, rest);
+    Require(remaining == count - picked.Length - 1 && !rest.Take(remaining).Intersect(picked).Any()
+      && rest.Take(remaining).Distinct().Count() == remaining,
+      "Sampling must leave the available list holding every other gem once");
+    Require(grid.SampleAvailable(random, Span<int>.Empty) == 0 && new GemSpatialIndex(4, 30).SampleAvailable(random, rest) == 0,
+      "An empty sample or an empty field finds nothing");
   }
 
   private static void CheckCollectionRadii()

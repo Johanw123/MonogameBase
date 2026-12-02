@@ -731,7 +731,7 @@ public static class PlaytestFeedback
     // Header & titles
     string title = Mode == FeedbackMode.InGameQuick
       ? Loc.T("QUICK FEEDBACK")
-      : Loc.T("PLAYTEST FEEDBACK");
+      : Loc.T("FEEDBACK");
     DrawCenteredText(title, panel.Center.X, panel.Y + GuiSkin.PanelHeaderHeight / 2f, 42f, GuiSkin.StatHeadingColor);
 
     if (Mode == FeedbackMode.MainMenuSurvey)
