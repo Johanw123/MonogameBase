@@ -267,19 +267,22 @@ public partial class RenderGuiSystem
 
     y = DrawWrappedSystemText(Loc.T(tab.Description), new Vector2(x, y), width, 26, GuiSkin.ButtonTextColor) + 28;
 
-    DrawFittedSystemText(Loc.Upper(Loc.T("System Telemetry")), new Vector2(x, y), width, 20, tab.Accent * 0.9f);
+    // A held-back system has no telemetry: its readout ends at the description.
+    if (!heldBack)
+      DrawFittedSystemText(Loc.Upper(Loc.T("System Telemetry")), new Vector2(x, y), width, 20, tab.Accent * 0.9f);
     y += 30;
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
-    DrawCleanHorizDivider(batch, (int)x, (int)y, (int)width, tab.Accent * 0.72f);
+    if (!heldBack)
+      DrawCleanHorizDivider(batch, (int)x, (int)y, (int)width, tab.Accent * 0.72f);
     DrawCleanHorizDivider(batch, (int)x, SystemsBuyCellBounds.Y - 24, (int)width, tab.Accent * 0.55f);
     batch.End();
     y += 22;
 
-    if (ability == null || heldBack)
+    if (heldBack) return;
+    if (ability == null)
     {
-      if (!heldBack)
-        DrawWrappedSystemText(Loc.T("Spend power cells on the core talent, then work down the tiers."),
-          new Vector2(x, y), width, 24, GuiSkin.MutedTextColor);
+      DrawWrappedSystemText(Loc.T("Spend power cells on the core talent, then work down the tiers."),
+        new Vector2(x, y), width, 24, GuiSkin.MutedTextColor);
       return;
     }
     string readout = RichTextMarkup.Replace(HomeBase.Instance.GetAbilityDescription(ability), "");
