@@ -96,7 +96,7 @@ public sealed class DebugFeatureTools
         HomeBase.Instance.ResetAbilities();
         // Only the systems that can be learned: Drone Swarm or, with Kamikaze Drones, the Kamikaze Wing.
         var levels = upgrades.UpgradeButtonsAbilities.ToDictionary(p => p.Key,
-          p => clear || !ShipSystems.IsTabAvailable(ShipSystems.TabOf(p.Key)) ? 0
+          p => clear || !ShipSystems.IsLearnable(ShipSystems.TabOf(p.Key)) ? 0
             : max ? p.Value.Data.NumLevels : ShipSystems.Tabs.Any(tab => tab.Root == p.Key) ? 1 : 0);
         manager.SetDebugLevels(upgrades.UpgradeButtonsAbilities, upgrades.UpgradeJointsAbilities, levels);
         ulong points = state.CurrentBlueGemCount;

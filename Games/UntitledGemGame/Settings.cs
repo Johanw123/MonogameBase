@@ -15,7 +15,8 @@ public class Settings
   public bool IsFullscreen { get; set; } = true;
   public bool IsBorderless { get; set; } = true;
 
-  public float MusicVolume { get; set; } = 0.25f;
+  // Both sliders start in the middle. The mix is balanced there: see "Mix levels" in SoundDesign.md.
+  public float MusicVolume { get; set; } = 0.5f;
   public float SfxVolume { get; set; } = 0.5f;
 
   // A GameLanguage code, or empty to follow the Steam game language (else the system's).

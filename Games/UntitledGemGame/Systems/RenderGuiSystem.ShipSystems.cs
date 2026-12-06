@@ -23,6 +23,9 @@ public partial class RenderGuiSystem
     @"[+-]?\d+(?:[.,]\d+)?(?:\s*->\s*[+-]?\d+(?:[.,]\d+)?)?(?:%|s\b|x\b|/s\b)?",
     RegexOptions.Compiled);
   private int m_systemTab;
+  // Until a tab is picked the window opens on the first one in the bar, which the demo
+  // keeps for a system that can be learned (ShipSystems.VisibleTabs).
+  private bool m_systemTabPicked;
   private float m_animateSystemsRefund;
   private float m_animateBuyCell;
 
@@ -32,6 +35,7 @@ public partial class RenderGuiSystem
   {
     if (!ShipSystems.Online) return;
     m_systemTab = ShipSystems.Resolve(tab);
+    m_systemTabPicked = true;
     if (m_upgradeWindowType == UpgradeTypes.Abilities) FrameSystemTab();
     else SetUpgradeType(UpgradeTypes.Abilities);
   }
@@ -39,13 +43,14 @@ public partial class RenderGuiSystem
   public void SelectSystemTab(int tab)
   {
     m_systemTab = ShipSystems.Resolve(tab);
+    m_systemTabPicked = true;
     UpgradeManager.Instance.HideTooltip();
     if (m_upgradeWindowType == UpgradeTypes.Abilities) FrameSystemTab();
   }
 
   private void FrameSystemTab()
   {
-    m_systemTab = ShipSystems.Resolve(m_systemTab);
+    m_systemTab = m_systemTabPicked ? ShipSystems.Resolve(m_systemTab) : ShipSystems.VisibleTabs[0];
     var camera = SystemManagers.Default.Renderer.Camera;
     targetZoom = camera.Zoom = 1f;
     camera.Position = new System.Numerics.Vector2(m_systemTab * ShipSystems.TabStride, 0);
@@ -117,6 +122,8 @@ public partial class RenderGuiSystem
     var panel = ShipSystems.Panel;
     var cursor = SystemsCursor;
     var visible = ShipSystems.VisibleTabs;
+    // A system the demo holds back shows its tree, with nothing in it to open.
+    bool heldBack = ShipSystems.IsDemoLocked(m_systemTab);
     float time = (float)(JapeFramework.BaseGame.Time?.TotalGameTime.TotalSeconds ?? 0.0);
     int spineX = ShipSystems.RowLabelX + 8;
 
@@ -135,7 +142,7 @@ public partial class RenderGuiSystem
     // Left vertical tier spine & subtle inter-tier rules (no TierBand boxes)
     for (int row = 0; row < tab.Rows.Length; row++)
     {
-      bool open = ShipSystems.IsRowOpen(buttons, m_systemTab, row);
+      bool open = !heldBack && ShipSystems.IsRowOpen(buttons, m_systemTab, row);
       int y = (int)ShipSystems.RowCenterY(row);
       var rowColor = open ? tab.Accent : GuiSkin.BorderColor * 0.55f;
 
@@ -163,9 +170,12 @@ public partial class RenderGuiSystem
     {
       int i = visible[slot];
       var bounds = SystemTabBounds(slot);
-      var medallion = GuiSkin.SelectionMedallion(batch, bounds, i == m_systemTab, bounds.Contains(cursor));
+      bool locked = ShipSystems.IsDemoLocked(i);
+      var medallion = GuiSkin.SelectionMedallion(batch, bounds, i == m_systemTab, bounds.Contains(cursor), !locked);
       if (SystemIcon(i) is { } icon)
-        batch.Draw(icon, new Rectangle(medallion.Center.X - 32, medallion.Center.Y - 32, 64, 64), Color.White);
+        batch.Draw(icon, new Rectangle(medallion.Center.X - 32, medallion.Center.Y - 32, 64, 64), Color.White * (locked ? 0.3f : 1f));
+      if (locked)
+        batch.Draw(TextureCache.LockIcon.Value, new Rectangle(medallion.Center.X - 16, medallion.Center.Y - 16, 32, 32), GuiSkin.LockedTextColor);
     }
 
     // Power cell icon in the bottom-left footer, below the horizontal dividing line and left of the vertical divider
@@ -188,9 +198,10 @@ public partial class RenderGuiSystem
       float y = ShipSystems.RowCenterY(row);
       ulong spent = ShipSystems.Spent(buttons, m_systemTab, row);
       int required = ShipSystems.RowRequirement(row);
-      bool open = spent >= (ulong)required;
+      bool open = !heldBack && spent >= (ulong)required;
       DrawFittedSystemText(row == 0 ? Loc.T("CORE") : Loc.F("TIER {0}", row), new Vector2(spineX + 30, y - 28), 240, 26,
         open ? tab.Accent : GuiSkin.MutedTextColor);
+      if (heldBack) continue;
       DrawFittedSystemText(row == 0 ? Loc.T("Bring online") : open ? Loc.T("Open") : Loc.F("Spend {0} above  •  {1}/{0}", required, spent),
         new Vector2(spineX + 30, y + 4), 280, 19, open ? GuiSkin.ConfirmAccent : GuiSkin.MutedTextColor);
     }
@@ -237,12 +248,14 @@ public partial class RenderGuiSystem
     y += 58;
     var ability = HomeBase.Instance?.Abilities.FirstOrDefault(a => HomeBase.GetAbilityUpgradeId(a) == tab.Root);
     bool equipped = ability != null && HomeBase.Instance.ActiveAbilities.Contains(ability);
-    string status = ability == null ? Loc.F("OFFLINE  •  learn {0} to bring it online", Loc.T(tab.Name))
+    bool heldBack = ShipSystems.IsDemoLocked(m_systemTab);
+    string status = heldBack ? DemoLimits.FullGameNote
+      : ability == null ? Loc.F("OFFLINE  •  learn {0} to bring it online", Loc.T(tab.Name))
       : equipped ? Loc.T("ONLINE  •  EQUIPPED") : Loc.T("ONLINE  •  NOT EQUIPPED");
-    var statusColor = ability == null ? GuiSkin.LockedTextColor : GuiSkin.ConfirmAccent;
+    var statusColor = ability == null || heldBack ? GuiSkin.LockedTextColor : GuiSkin.ConfirmAccent;
 
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
-    GuiSkin.DrawHexPip(batch, new Rectangle((int)x, (int)y + 5, 16, 16), statusColor, active: ability != null);
+    GuiSkin.DrawHexPip(batch, new Rectangle((int)x, (int)y + 5, 16, 16), statusColor, active: ability != null && !heldBack);
     batch.End();
     DrawFittedSystemText(status, new Vector2(x + 24, y), width - 24, 22, statusColor);
     y += 42;
@@ -262,10 +275,11 @@ public partial class RenderGuiSystem
     batch.End();
     y += 22;
 
-    if (ability == null)
+    if (ability == null || heldBack)
     {
-      DrawWrappedSystemText(Loc.T("Spend power cells on the core talent, then work down the tiers."),
-        new Vector2(x, y), width, 24, GuiSkin.MutedTextColor);
+      if (!heldBack)
+        DrawWrappedSystemText(Loc.T("Spend power cells on the core talent, then work down the tiers."),
+          new Vector2(x, y), width, 24, GuiSkin.MutedTextColor);
       return;
     }
     string readout = RichTextMarkup.Replace(HomeBase.Instance.GetAbilityDescription(ability), "");
@@ -295,7 +309,7 @@ public partial class RenderGuiSystem
 
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     foreach (var button in nodes)
-      if (button.State == UpgradeButton.UnlockState.Revealed)
+      if (button.State is UpgradeButton.UnlockState.Revealed or UpgradeButton.UnlockState.DemoLocked)
         batch.Draw(AssetManager.DefaultTexture, new Rectangle(button.Data.PosX - offset, button.Data.PosY,
           (int)button.Button.Width, (int)button.Button.Height), GuiPalette.Base(new Color(3, 7, 12, 175)));
     batch.End();
@@ -305,7 +319,7 @@ public partial class RenderGuiSystem
     FontManager.BeginFieldFonts(SystemFont);
     foreach (var button in nodes)
     {
-      bool locked = button.State == UpgradeButton.UnlockState.Revealed;
+      bool locked = button.State is UpgradeButton.UnlockState.Revealed or UpgradeButton.UnlockState.DemoLocked;
       bool capstone = ShipSystems.IsCapstone(button);
       float left = button.Data.PosX - offset + button.Button.Width + 16;
       float middle = button.Data.PosY + button.Button.Height / 2f;

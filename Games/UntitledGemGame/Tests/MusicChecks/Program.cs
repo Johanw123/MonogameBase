@@ -34,7 +34,7 @@ while (offset < written)
 }
 Check(all.AsSpan(0, written).SequenceEqual(differentlyChunked.AsSpan(0, written)), "PCM depends on game frame/buffer size");
 Check(a.Position == 400000, "Audio clock lost frames");
-int expected = (int)(((1000 + 399999 % 997) * 0.85f + (1000 + 399999 % 1994) * 0.65f) * 0.7f);
+int expected = (int)(((1000 + 399999 % 997) * 0.85f + (1000 + 399999 % 1994) * 0.65f) * 0.4f);
 Check(BinaryPrimitives.ReadInt16LittleEndian(all.AsSpan(399999 * 4 + 2, 2)) == expected, "Double-length stems drifted");
 // Keep the following fade check within one arrangement, so a deliberately
 // beatless breakdown cannot be mistaken for a failed gameplay fade-in.

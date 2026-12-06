@@ -1,7 +1,7 @@
 using UntitledGemGame;
 
 // The demo's limits (DemoLimits): two talent tiers with the third shown as a preview, a
-// prestige ladder that stops paying, and the nodes and weapon it holds back.
+// prestige ladder that stops paying, and the nodes, weapon and ship system it holds back.
 internal static class DemoLimitsChecks
 {
   public static void Run()
@@ -13,6 +13,8 @@ internal static class DemoLimitsChecks
 
     var tree = UpgradeManager.CurrentUpgrades.UpgradeButtonsMeta;
     var regular = UpgradeManager.CurrentUpgrades.UpgradeButtons;
+    var systems = UpgradeManager.CurrentUpgrades.UpgradeButtonsAbilities;
+    var links = UpgradeManager.CurrentUpgrades.UpgradeJointsAbilities;
     static GameSave Talents(params string[] ids) => new() { Meta = ids.ToDictionary(id => id, _ => 1) };
     static UpgradeManager Extracted(GameSave save)
     {
@@ -108,11 +110,42 @@ internal static class DemoLimitsChecks
         && !manager.IsWeaponBlueprintUnlocked(MainShipWeapon.Railgun),
         "The demo holds the Railgun back and keeps the other weapons");
 
+      // The Drone Swarm: its tab stays, after the systems that can be learned, with every
+      // talent marked. A save that already has it learned shows the same.
+      var withDrones = Talents("TR1", "PRL1", "DEY1", "LR1");
+      withDrones.Abilities = new() { ["Drones1"] = 1 };
+      foreach (var save in new[] { Talents("TR1", "PRL1", "DEY1", "LR1"), withDrones })
+      {
+        manager = Extracted(save);
+        Check(manager.UGM.ShipSystemsUnlocked && ShipSystems.IsDemoLocked(ShipSystems.DroneSwarmTab)
+          && ShipSystems.VisibleTabs.SequenceEqual(new[] { 1, 2, 3, ShipSystems.DroneSwarmTab }),
+          "The demo shows the Drone Swarm last, after the three systems it keeps");
+        Check(!ShipSystems.CanLearn(systems, "Drones1") && !ShipSystems.CanLearn(systems, "DroneSpeed1", _ => 3)
+          && !ShipSystems.IsLearnable(ShipSystems.DroneSwarmTab, kamikazeDrones: false)
+          && ShipSystems.CanLearn(systems, "CM1") && ShipSystems.CanLearn(systems, "GS1") && ShipSystems.CanLearn(systems, "CoreDrill1"),
+          "The demo holds the Drone Swarm back and keeps the other systems");
+        Check(systems.Where(pair => ShipSystems.TabOf(pair.Key) == ShipSystems.DroneSwarmTab)
+            .All(pair => pair.Value.State == UpgradeButton.UnlockState.DemoLocked)
+          && systems["CM1"].State == UpgradeButton.UnlockState.Unlocked && systems["CMC1"].State == UpgradeButton.UnlockState.Revealed
+          && links["DroneSpeed1"].State == UpgradeJoint.JointState.Unlocked,
+          "Every Drone Swarm talent shows as held back, with its links, and the other systems as usual");
+      }
+      int learned = systems["Drones1"].CurrentLevel;
+      manager.Upgrade(systems["DroneSpeed1"]);
+      manager = Extracted(Talents("TR1", "PRL1", "DEY1", "LR1"));
+      manager.Upgrade(systems["Drones1"]);
+      Check(learned == 1 && systems["Drones1"].CurrentLevel == 0 && systems["DroneSpeed1"].CurrentLevel == 0 && manager.UGA.Drones == 0,
+        "A held-back system talent can't be bought");
+
       DemoLimits.Override = false;
       manager = Extracted(Talents("TR1", "PRL1", "DEY1", "LR1", "BR1"));
       Check(PrestigeTalentLayout.CanLearn(tree, "EP1") && manager.UGM.ShipyardUnlocked && manager.ExpandSpaceLevel == 3
         && !PrestigeTalentLayout.DemoComplete(tree, 100) && Weaponry.IsAvailable(MainShipWeapon.Railgun),
         "Without the limits the third tier opens as usual");
+      Check(ShipSystems.VisibleTabs.SequenceEqual(new[] { ShipSystems.DroneSwarmTab, 1, 2, 3 })
+        && ShipSystems.CanLearn(systems, "Drones1") && systems["Drones1"].State == UpgradeButton.UnlockState.Unlocked
+        && systems["DroneSpeed1"].State == UpgradeButton.UnlockState.Revealed,
+        "Without the limits the Drone Swarm is the first system, ready to learn");
       manager.RespecPrestigeTalents();
     }
     finally
@@ -120,6 +153,6 @@ internal static class DemoLimitsChecks
       DemoLimits.Override = before;
       Demo.IsDemo = wasDemo; Demo.IsDev = wasDev;
     }
-    Console.WriteLine("Demo limit checks passed: two talent tiers with a preview, the point cap, held-back upgrades and the Railgun.");
+    Console.WriteLine("Demo limit checks passed: two talent tiers with a preview, the point cap, held-back upgrades, the Railgun and the Drone Swarm.");
   }
 }

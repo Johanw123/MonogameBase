@@ -24,7 +24,7 @@ throttling and ducking. The existing four saved silent impact assignments in
 
 Imports total about 1.5 MiB as mono 44.1 kHz 16-bit WAV. Leading silence and long
 tails are shortened, sub-bass and harsh highs filtered, and gain bounded by both
--23 dBFS RMS and -6 dBFS sample peak. Source paths and per-file measurements are
+-18 dBFS RMS and -1 dBFS sample peak. Source paths and per-file measurements are
 in [SOURCES.md](Content/SFX/Shapeform/SOURCES.md); the deterministic import script
 and selection manifest are under `tools/audio/`. These are processed asset-pack
 recordings, with no synthesized sound.
@@ -52,7 +52,7 @@ deliveries/merges. Intentional layers of one event remain intact.
 The bounded pending queue admits player actions ahead of background requests,
 even if automation filled it first. Repeated same-frame events coalesce without
 building a backlog. Quiet scenes retain full background gain. Dense activity
-lowers background gain smoothly, down to 22%; player sounds temporarily duck it
+lowers background gain smoothly, down to 40%; player sounds temporarily duck it
 to 35% of its current gain for 180 ms, then it recovers over about 120 ms.
 Pickup ducking is gentler. Limits and ducking apply to already playing tails,
 and the SFX setting updates active voices too. The optional refuel hum has a
@@ -60,6 +60,37 @@ separate two-voice cap and count-normalized gain that follows the background mix
 
 Audio updates continue during pause, intro and ending states. Leaving gameplay
 stops and disposes its active voices and discards pending requests.
+
+## Mix levels
+
+Both volume sliders default to 50%, and the mix is balanced there. The music
+mixer's master gain (0.4 in `RadioMixer.cs`) puts the music at about -28 LUFS
+at that setting. Effect levels below are the loudest 100 ms of a cue
+(K-weighted) at the 50% slider and full bus gain, relative to the music:
+
+| Role | Level against the music | Examples |
+| --- | --- | --- |
+| Set pieces and reveals | +3 to +13 dB | core fracture, time loop, railgun, signal and module reveals |
+| Player actions | +2 to +6 dB | manual cannon, upgrade purchase, equip, tractor belt, commands |
+| Repeated player input and UI | -3 to +1 dB | gem click, menu hover and click, window open/close |
+| Rewards and notifications | 0 to +6 dB, 8 dB less when busy | jackpot, salvage ready, prestige point, refuel request |
+| Automatic weapons and abilities | 0 to +7 dB, 8 dB less when busy | cannon fire and impacts, rockets, harpoon, drill |
+| Pickups and deliveries | -6 to 0 dB, 4 dB less when busy | gem pickup, merge, cargo |
+
+"Busy" is the background floor from the mix budgets above, which is the normal
+state from the mid game on. Tooltip, window-open and shard-click ticks are too
+short to reach these levels; they are set by peak instead.
+
+Cue volumes stay at or below 1.0 so the upper half of the effects slider still
+raises every sound (a voice cannot play above its file's level). Sources too
+quiet for that were raised with plain gain: the Shapeform set by 5 dB, and
+`gem.wav` (it peaked at -53 dBFS), `Abstract1.wav`, `swoosh_4.wav`,
+`hover_tooltip.wav`, `test3.wav`, `blip.wav` and the two Minimalist clicks by
+8 to 43 dB. Six imported sounds were re-saved louder under new hash names.
+
+The levels were set by measurement, not by ear: a recorded 34-minute run's sound
+log was replayed with the new values. Typical effects went from about 12 LU
+under the music to about 1 LU under, and are at or above it 38% of the time.
 
 ## Validation
 

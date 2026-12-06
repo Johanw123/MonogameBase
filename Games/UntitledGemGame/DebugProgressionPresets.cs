@@ -348,7 +348,7 @@ public static class DebugProgressionPresets
   private static ulong FillSystems(Upgrades upgrades, GameSave save, ulong cells, bool max)
   {
     bool kamikaze = Kamikaze(save);
-    foreach (var tab in ShipSystems.Tabs.Where((_, index) => ShipSystems.IsTabAvailable(index, kamikaze)))
+    foreach (var tab in ShipSystems.Tabs.Where((_, index) => ShipSystems.IsLearnable(index, kamikaze)))
       if (upgrades.UpgradeButtonsAbilities.TryGetValue(tab.Root, out var root) && !save.Abilities.ContainsKey(tab.Root)
         && (max || root.Data.LevelInfo[0].Cost <= cells))
       {

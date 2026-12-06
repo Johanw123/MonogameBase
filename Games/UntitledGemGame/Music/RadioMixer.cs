@@ -103,9 +103,10 @@ internal sealed class RadioMixer
         cursors[stem] = cursor + 2 == pcm.Length ? 0 : cursor + 2;
       }
       float envelope = Math.Min(1f, Math.Min(Position / (3f * RadioAudio.SampleRate), (endFrame - Position) / (float)fadeFrames));
-      // Keep headroom for summed instruments. The music slider is applied by
-      // the output voice, independently of the SFX mixer and its voice limits.
-      float gain = 0.7f * envelope;
+      // Keep headroom for summed instruments, and sit under the effects when both
+      // sliders are equal. The music slider is applied by the output voice,
+      // independently of the SFX mixer and its voice limits.
+      float gain = 0.4f * envelope;
       BinaryPrimitives.WriteInt16LittleEndian(destination.Slice(frame * 4, 2), (short)Math.Clamp((int)(left * gain), -32768, 32767));
       BinaryPrimitives.WriteInt16LittleEndian(destination.Slice(frame * 4 + 2, 2), (short)Math.Clamp((int)(right * gain), -32768, 32767));
     }

@@ -62,7 +62,7 @@ internal static class SoundMixChecks
         mixer.ProcessQueue(Tick(2 + frame / 60d, 1 / 60d));
       }
       Check(played.Count is >= 8 and <= 11, "Pickup rate is not limited across frames");
-      Check(mixer.AutomationGain <= 0.3f, "Dense pickup requests did not quiet the background mix");
+      Check(mixer.AutomationGain <= 0.45f, "Dense pickup requests did not quiet the background mix");
       mixer.StopAll();
 
       var autoEvents = new[] { SoundEvent.CannonFireAuto, SoundEvent.CannonImpact, SoundEvent.RocketLaunch,

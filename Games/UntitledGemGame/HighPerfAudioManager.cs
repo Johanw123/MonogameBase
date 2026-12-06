@@ -170,7 +170,7 @@ public sealed class HighPerfAudioManager
     clock = nextClock;
     duckGain = clock < duckUntil ? 0.35f : MathHelper.Lerp(duckGain, 1f, 1f - MathF.Exp(-dt / 0.12f));
     activity *= MathF.Exp(-dt);
-    float target = Math.Clamp(MathF.Sqrt(8f / Math.Max(8f, activity)), 0.22f, 1f);
+    float target = Math.Clamp(MathF.Sqrt(8f / Math.Max(8f, activity)), 0.4f, 1f);
     automationGain = MathHelper.Lerp(automationGain, target, 1f - MathF.Exp(-dt / (target < automationGain ? 0.06f : 0.6f)));
     foreach (var bus in buses) bus.Tokens = Math.Min(bus.Burst, bus.Tokens + dt * bus.Rate);
     Array.Clear(typeCounts);

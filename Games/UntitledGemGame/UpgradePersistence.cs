@@ -291,6 +291,8 @@ namespace UntitledGemGame
           // Normal purchase animations finish at Purchased, including a button's final level.
           UpgradeButton.UnlockState.MaxedOut or UpgradeButton.UnlockState.Purchased => UpgradeJoint.JointState.Purchased,
           UpgradeButton.UnlockState.Unlocked or UpgradeButton.UnlockState.Revealed => UpgradeJoint.JointState.Unlocked,
+          // A ship system the demo holds back keeps its links, so its tab still reads as a tree.
+          UpgradeButton.UnlockState.DemoLocked when systemTalents => UpgradeJoint.JointState.Unlocked,
           _ => UpgradeJoint.JointState.Hidden
         };
         // The renderer uses these fractions even when no animation is running.

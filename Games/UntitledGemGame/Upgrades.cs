@@ -749,6 +749,12 @@ namespace UntitledGemGame
       {
         state = UpgradeButton.UnlockState.DemoLocked;
       }
+      // Every talent of a ship system the demo holds back.
+      bool heldBackSystem = ShipSystems.IsDemoLockedNode(upgradeBtn.Data.ShortName);
+      if (heldBackSystem && state != UpgradeButton.UnlockState.Invisible)
+      {
+        state = UpgradeButton.UnlockState.DemoLocked;
+      }
 
       upgradeBtn.State = state;
 
@@ -826,9 +832,9 @@ namespace UntitledGemGame
             upgradeBtn.Button.Visual.IsEnabled = false;
             upgradeBtn.Button.Visual.Visible = true;
             SetBorderColor(upgradeBtn, borderColorHidden);
-            // A flagged node keeps its icon as a preview; the rest stay a mystery.
+            // A flagged node or system talent keeps its icon as a preview; the rest stay a mystery.
             SetHiddenIconColor(upgradeBtn.Button.Visual,
-              new Color(255, 255, 255, upgradeBtn.Data.LockedInDemo ? 0 : 255));
+              new Color(255, 255, 255, upgradeBtn.Data.LockedInDemo || heldBackSystem ? 0 : 255));
           }
           break;
         case UpgradeButton.UnlockState.SelectedInEditorMode:
@@ -3346,11 +3352,12 @@ namespace UntitledGemGame
 
         if (demoLocked)
         {
-          // Held-back weapons and flagged nodes say what they are; deep talent tiers only their name.
+          // Held-back weapons, systems and flagged nodes say what they are; deep talent tiers only their name.
           bool weaponNode = Weaponry.IsUnavailableNode(upgradeBtn.Data.ShortName);
+          bool described = weaponNode || upgradeBtn.Data.LockedInDemo || ShipSystems.IsDemoLockedNode(upgradeBtn.Data.ShortName);
           m_tooltipLabel.Text = Loc.T(upgradeName) + Environment.NewLine
             + (weaponNode ? Weaponry.UnavailableNote(upgradeBtn.Data.ShortName) : DemoLimits.FullGameNote);
-          m_tooltipDescription.Text = weaponNode || upgradeBtn.Data.LockedInDemo ? tooltip : $"???";
+          m_tooltipDescription.Text = described ? tooltip : $"???";
           m_tooltipPuchasedText.Visible = false;
 
           m_tooltipValueFrom.Text = "";

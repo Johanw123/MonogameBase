@@ -29,6 +29,8 @@ public static class Demo
 //    picks in the open tiers but not to fill them.
 //  - Upgrades: nodes flagged lockedindemo in upgrades_buttons.json (the late fleets and the
 //    warp drive) and every node of a held-back weapon.
+//  - Ship systems: the Drone Swarm. Its tab stays in the Systems window, last in the bar,
+//    with every talent marked as held back; it can't be brought online.
 //  - The run played after the points for the third tier are spent closes on the
 //    end-of-demo dialog (GameScreen.DemoEnd); play goes on after it.
 public static class DemoLimits
@@ -44,6 +46,8 @@ public static class DemoLimits
   // The locked tier shown in full: what the player would have reached next.
   public static bool PreviewsTier(int tier) => Active && tier == TalentTiers;
   public static bool LocksWeapon(MainShipWeapon weapon) => Active && weapon == MainShipWeapon.Railgun;
+  // A ship system tab (ShipSystems.Tabs).
+  public static bool LocksSystem(int tab) => Active && tab == ShipSystems.DroneSwarmTab;
   public static bool PointsExhausted(ulong earned) => Active && earned >= PrestigePoints;
 
   public static string FullGameNote => Loc.T("Available in the full game");

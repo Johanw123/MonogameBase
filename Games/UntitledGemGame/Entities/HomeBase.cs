@@ -818,6 +818,8 @@ namespace UntitledGemGame.Entities
       Console.WriteLine(
         $"Activating ability from upgrade: {upgradeName}"
           );
+      // A system the demo holds back never comes online, whatever asks for it.
+      if (ShipSystems.IsDemoLockedNode(upgradeName)) return;
 
       IHomeBaseAbility ability = upgradeName switch
       {

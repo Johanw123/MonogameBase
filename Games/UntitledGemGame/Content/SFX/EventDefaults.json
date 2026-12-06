@@ -62,7 +62,7 @@
   "CannonFireManual": [
     {
       "Path": "SFX/EventOverrides/CannonFireManual-36f76b6cbf653315.wav",
-      "Volume": 0.15,
+      "Volume": 0.5,
       "Pitch": -0.1,
       "PitchJitter": 0.04,
       "Priority": 2,
@@ -70,14 +70,14 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.15,
+      "FallbackVolume": 0.5,
       "Pan": 0
     }
   ],
   "CannonFireAuto": [
     {
       "Path": "SFX/EventOverrides/CannonFireAuto-36f76b6cbf653315.wav",
-      "Volume": 0.1,
+      "Volume": 0.4,
       "Pitch": 0,
       "PitchJitter": 0.15,
       "Priority": 0.4,
@@ -85,14 +85,14 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.1,
+      "FallbackVolume": 0.4,
       "Pan": 0
     }
   ],
   "RocketMiniImpact": [
     {
       "Path": "SFX/EventOverrides/RocketMiniImpact-320a11af21755c7e.wav",
-      "Volume": 0.22,
+      "Volume": 0.3,
       "Pitch": -0.1,
       "PitchJitter": 0.15,
       "Priority": 0.3,
@@ -107,7 +107,7 @@
   "RocketImpact": [
     {
       "Path": "SFX/EventOverrides/RocketImpact-9530184d69d9b41d.wav",
-      "Volume": 0.22,
+      "Volume": 0.5,
       "Pitch": 0.35,
       "PitchJitter": 0.15,
       "Priority": 0.6,
@@ -115,14 +115,14 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.22,
+      "FallbackVolume": 0.5,
       "Pan": 0
     }
   ],
   "RocketLaunch": [
     {
-      "Path": "SFX/EventOverrides/RocketLaunch-6227b9775c780f08.wav",
-      "Volume": 0.45,
+      "Path": "SFX/EventOverrides/RocketLaunch-0b7cb83d081cce39.wav",
+      "Volume": 0.5,
       "Pitch": 0,
       "PitchJitter": 0.08,
       "Priority": 0.6,
@@ -137,7 +137,7 @@
   "RocketClusterSplit": [
     {
       "Path": "SFX/EventOverrides/RocketClusterSplit-c5db2d3ab0e3df99.wav",
-      "Volume": 0.25,
+      "Volume": 0.7,
       "Pitch": 0,
       "PitchJitter": 0.1,
       "Priority": 0.3,
@@ -152,7 +152,7 @@
   "RailgunWindUp": [
     {
       "Path": "SFX/EventOverrides/RailgunWindUp-8be50ab2e187de1b.wav",
-      "Volume": 0.45,
+      "Volume": 0.8,
       "Pitch": -0.15,
       "PitchJitter": 0,
       "Priority": 1.56,
@@ -197,7 +197,7 @@
   "ArcHarpoonLaunch": [
     {
       "Path": "SFX/EventOverrides/ArcHarpoonLaunch-8a0a2dcf124305ad.wav",
-      "Volume": 0.35,
+      "Volume": 0.85,
       "Pitch": 0.51,
       "PitchJitter": 0,
       "Priority": 1,
@@ -205,14 +205,14 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.35,
+      "FallbackVolume": 0.85,
       "Pan": 0
     }
   ],
   "RefuelLoop": [
     {
       "Path": "SFX/EventOverrides/RefuelLoop-84d4cec309587ff5.wav",
-      "Volume": 0.25,
+      "Volume": 0.55,
       "Pitch": -0.6,
       "PitchJitter": 0,
       "Priority": 1,
@@ -227,7 +227,7 @@
   "RefuelStart": [
     {
       "Path": "SFX/EventOverrides/RefuelStart-be8873e8a7c73a86.wav",
-      "Volume": 0.05,
+      "Volume": 0.4,
       "Pitch": 0.48,
       "PitchJitter": 0,
       "Priority": 1,
@@ -235,14 +235,14 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.05,
+      "FallbackVolume": 0.4,
       "Pan": 0
     }
   ],
   "RefuelRequest": [
     {
       "Path": "SFX/EventOverrides/RefuelRequest-524a0f8823a04193.wav",
-      "Volume": 0.56,
+      "Volume": 0.8,
       "Pitch": -0.6,
       "PitchJitter": 0,
       "Priority": 1,
@@ -250,7 +250,7 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.56,
+      "FallbackVolume": 0.8,
       "Pan": 0
     }
   ],
@@ -287,7 +287,7 @@
   "UpgradeError": [
     {
       "Path": "SFX/EventOverrides/UpgradeError-065794a96aeb5a4d.wav",
-      "Volume": 0.4,
+      "Volume": 0.6,
       "Pitch": -0.12,
       "PitchJitter": 0,
       "Priority": 1,
@@ -295,14 +295,14 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.4,
+      "FallbackVolume": 0.6,
       "Pan": 0
     }
   ],
   "WindowClose": [
     {
-      "Path": "SFX/EventOverrides/WindowClose-6faf845164900839.wav",
-      "Volume": 0.55,
+      "Path": "SFX/EventOverrides/WindowClose-1a94fb7afddd4dce.wav",
+      "Volume": 0.25,
       "Pitch": 0,
       "PitchJitter": 0,
       "Priority": 1,
@@ -310,14 +310,14 @@
       "Preload": false,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.55,
+      "FallbackVolume": 0.25,
       "Pan": 0
     }
   ],
   "WindowOpen": [
     {
-      "Path": "SFX/EventOverrides/WindowOpen-11efd26162c18cfd.wav",
-      "Volume": 0.56,
+      "Path": "SFX/EventOverrides/WindowOpen-6b0855820f142f13.wav",
+      "Volume": 0.85,
       "Pitch": 0.01,
       "PitchJitter": 0,
       "Priority": 1,
@@ -325,7 +325,7 @@
       "Preload": false,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.56,
+      "FallbackVolume": 0.85,
       "Pan": 0
     }
   ],
@@ -391,8 +391,8 @@
   ],
   "ModuleUnequip": [
     {
-      "Path": "SFX/EventOverrides/ModuleUnequip-d98fbe7dc704a387.wav",
-      "Volume": 0.7,
+      "Path": "SFX/EventOverrides/ModuleUnequip-267c15aba71e4e99.wav",
+      "Volume": 0.55,
       "Pitch": -0.65,
       "PitchJitter": 0,
       "Priority": 1,
@@ -406,8 +406,8 @@
   ],
   "ModuleEquip": [
     {
-      "Path": "SFX/EventOverrides/ModuleEquip-d98fbe7dc704a387.wav",
-      "Volume": 0.9,
+      "Path": "SFX/EventOverrides/ModuleEquip-267c15aba71e4e99.wav",
+      "Volume": 0.75,
       "Pitch": 0,
       "PitchJitter": 0,
       "Priority": 1,
@@ -557,7 +557,7 @@
   "HarvesterDeliverCargo": [
     {
       "Path": "SFX/Shapeform/cargo.wav",
-      "Volume": 0.05,
+      "Volume": 0.22,
       "Pitch": 0,
       "PitchJitter": 0.08,
       "Priority": 1,
@@ -565,7 +565,7 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 0.05,
+      "FallbackVolume": 0.22,
       "Pan": 0
     }
   ],
@@ -721,8 +721,8 @@
   ],
   "CoreShardClick": [
     {
-      "Path": "SFX/EventOverrides/CoreShardClick-f4e448dbceee562c.wav",
-      "Volume": 1.1,
+      "Path": "SFX/EventOverrides/CoreShardClick-c2a6874a85a21847.wav",
+      "Volume": 0.95,
       "Pitch": 0.52,
       "PitchJitter": 0,
       "Priority": 1,
@@ -730,7 +730,7 @@
       "Preload": true,
       "Optional": false,
       "FallbackPath": null,
-      "FallbackVolume": 1.1,
+      "FallbackVolume": 0.95,
       "Pan": 0
     }
   ],

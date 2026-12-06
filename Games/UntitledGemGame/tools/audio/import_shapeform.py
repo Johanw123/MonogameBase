@@ -28,7 +28,7 @@ def main():
               "`tools/audio/shapeform-selections.json`.", "",
               "Processing: mono 44.1 kHz / 16-bit PCM; remove leading silence (keep 3 ms),",
               "45 Hz high-pass, gentle low-pass, limit long tails, 20 ms fade-out,",
-              "balance to at most -23 dBFS RMS and -6 dBFS sample peak.",
+              "balance to at most -18 dBFS RMS and -1 dBFS sample peak.",
               "The gain is linear; quiet transients retain their dynamics.", "",
               "| Game asset | Source recording (relative to library root) | Source / game duration | Game RMS |",
               "| --- | --- | --- | --- |"]
@@ -53,7 +53,7 @@ def main():
             samples[len(samples) - fade + i] *= (fade - 1 - i) / fade
         peak = max(abs(v) for v in samples)
         rms = math.sqrt(sum(v * v for v in samples) / len(samples))
-        gain = min(10 ** (-6 / 20) / peak, 10 ** (-23 / 20) / rms)
+        gain = min(10 ** (-1 / 20) / peak, 10 ** (-18 / 20) / rms)
         pcm = array.array("h", (round(v * gain * 32767) for v in samples))
         if sys.byteorder != "little":
             pcm.byteswap()

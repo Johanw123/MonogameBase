@@ -101,13 +101,25 @@ public static class ShipSystems
     _ => tab >= 0 && tab < Tabs.Length,
   };
 
+  // Held back by the demo (DemoLimits): the tab is shown, but none of it can be learned.
+  public static bool IsDemoLocked(int tab) => DemoLimits.LocksSystem(tab);
+
+  public static bool IsDemoLockedNode(string id) => IsDemoLocked(TabOf(id));
+
+  // A system this run can bring online.
+  public static bool IsLearnable(int tab) => IsLearnable(tab, PrestigeTalentEffects.KamikazeDrones);
+
+  public static bool IsLearnable(int tab, bool kamikazeDrones) => IsTabAvailable(tab, kamikazeDrones) && !IsDemoLocked(tab);
+
   // The drone system's core talent, whichever form it takes.
   public static string DroneSystemRoot(bool kamikazeDrones) => Tabs[kamikazeDrones ? KamikazeWingTab : DroneSwarmTab].Root;
 
-  // The tabs the panel shows, in order: the Kamikaze Wing in Drone Swarm's slot.
+  // The tabs the panel shows, in order: the Kamikaze Wing in Drone Swarm's slot, and a
+  // system the demo holds back after the ones that can be learned.
   public static int[] VisibleTabs => Enumerable.Range(0, Tabs.Length)
     .Where(tab => tab != KamikazeWingTab)
     .Select(tab => tab == DroneSwarmTab && !IsTabAvailable(tab) ? KamikazeWingTab : tab)
+    .OrderBy(IsDemoLocked)
     .ToArray();
 
   // A tab that can be shown: the replacement if it is the system that was swapped out.
@@ -222,7 +234,7 @@ public static class ShipSystems
   public static bool CanLearn(Dictionary<string, UpgradeButton> buttons, string id, Func<string, int> levelOf,
     bool? kamikazeDrones = null)
   {
-    if (Locate(id) is not var (tab, row, _) || !IsTabAvailable(tab, kamikazeDrones ?? PrestigeTalentEffects.KamikazeDrones)
+    if (Locate(id) is not var (tab, row, _) || !IsLearnable(tab, kamikazeDrones ?? PrestigeTalentEffects.KamikazeDrones)
       || !buttons.TryGetValue(id, out var button)) return false;
     bool prerequisite = string.IsNullOrEmpty(button.Data.BlockedBy) || levelOf(button.Data.BlockedBy) > 0;
     return prerequisite && Spent(buttons, levelOf, tab, row) >= (ulong)RowRequirement(row);
