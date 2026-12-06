@@ -41,6 +41,7 @@ The demo (`DemoLimits` in `Demo.cs`, on when `Demo.IsDemo` and not `Demo.IsDev`)
 - **Talents**: tiers 3-6 can't be learned and pay no free rewards (no Shipyard, signals or Expand Space 3+). Tier 3 shows in full with "FULL GAME"; tiers 4-6 show names only.
 - **Prestige points**: the ladder stops at 8 points ever earned (`DemoLimits.PrestigePoints`), enough for 8 of the 14 open talents.
 - **Upgrades**: Unlock Prospector, Unlock Trove Hunter, Warp Drive and Repair Warp Drive are flagged `lockedindemo`, which also keeps everything behind them out. The Railgun is held back like an unreleased weapon.
+- **Ship systems** (added 2026-12-07): the Drone Swarm is held back (`DemoLimits.LocksSystem`). Its tab shows last in the Systems window, every talent marked "Available in the full game"; Graviton Cascade, Genesis Pulse and Core Drill stay. The autoplay timings below were measured before this, with the Drone Swarm available.
 - **Ending**: once 5 points are spent (what tier 3 needs), the next extraction closes on the end-of-demo dialog, once per save. If all 8 points are earned before that, a run with tier 2 open ends on it too. Play goes on afterwards.
 
 Autoplay from a fresh save with `"demo": true` in the scene (stall rule, 5 min without a point in runs of 15+ min):
