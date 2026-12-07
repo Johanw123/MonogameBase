@@ -65,15 +65,15 @@ public static class SignalCatalog
 {
   public static readonly SignalDefinition[] Definitions =
   [
-    new(Loc.N("Ion Thrusters"), Loc.N("PROPULSION"), Loc.N("all harvester speed"), "Textures/scifi_icons/icon_accuracy/18_accuracy.png", false),
+    new(Loc.N("Ion Thrusters"), Loc.N("PROPULSION"), Loc.N("ship speed"), "Textures/scifi_icons/icon_accuracy/18_accuracy.png", false),
     new(Loc.N("Temporal Relay"), Loc.N("SHIP SYSTEMS"), Loc.N("all ship system cooldowns"), "Textures/scifi_icons/icon_accuracy/14_accuracy.png", true),
-    new(Loc.N("Cargo Compression"), Loc.N("LOGISTICS"), Loc.N("fleet cargo capacity"), "Textures/scifi_icons/icon_shield/4_shield.png", false),
+    new(Loc.N("Cargo Compression"), Loc.N("LOGISTICS"), Loc.N("ship cargo capacity"), "Textures/scifi_icons/icon_shield/4_shield.png", false),
     new(Loc.N("Prismatic Core"), Loc.N("REFINEMENT"), Loc.N("collected gem value"), "Textures/scifi_icons/icon_misc/17_misc.png", false),
-    new(Loc.N("Zero Point Cell"), Loc.N("ENERGY"), Loc.N("fleet fuel capacity"), "Textures/scifi_icons/icon_misc/8_misc.png", false),
-    new(Loc.N("Fusion Coupler"), Loc.N("REFUELING"), Loc.N("fleet refueling speed"), "Textures/scifi_icons/icon_misc/18_misc.png", false),
-    new(Loc.N("Tractor Array"), Loc.N("COLLECTION"), Loc.N("fleet collection radius"), "Textures/scifi_icons/icon_power/10_power.png", false),
+    new(Loc.N("Zero Point Cell"), Loc.N("ENERGY"), Loc.N("ship fuel capacity"), "Textures/scifi_icons/icon_misc/8_misc.png", false),
+    new(Loc.N("Fusion Coupler"), Loc.N("REFUELING"), Loc.N("ship refueling speed"), "Textures/scifi_icons/icon_misc/18_misc.png", false),
+    new(Loc.N("Tractor Array"), Loc.N("COLLECTION"), Loc.N("ship collection radius"), "Textures/scifi_icons/icon_power/10_power.png", false),
     new(Loc.N("Hair Trigger"), Loc.N("LEFT CLICK"), Loc.N("damage of shots fired by clicking"), "Textures/scifi_icons/icon_misc/14_misc.png", false),
-    new(Loc.N("Homeward Slipstream"), Loc.N("PROPULSION"), Loc.N("fleet return speed"), "Textures/scifi_icons/icon_arrow/16_arrow.png", false),
+    new(Loc.N("Homeward Slipstream"), Loc.N("PROPULSION"), Loc.N("ship return speed"), "Textures/scifi_icons/icon_arrow/16_arrow.png", false),
     new(Loc.N("Station Reach"), Loc.N("COLLECTION"), Loc.N("homebase collection radius"), "Textures/scifi_icons/icon_snipe/4_snipe.png", false),
     new(Loc.N("Survey Beam"), Loc.N("LEFT CLICK"), Loc.N("click collection radius"), "Textures/scifi_icons/icon_accuracy/14_accuracy.png", false),
     new(Loc.N("Autoloader"), Loc.N("WEAPONS"), Loc.N("fire rate of every main ship weapon"), "Textures/scifi_icons/icons_hexagon/11_hexagon.png", false),

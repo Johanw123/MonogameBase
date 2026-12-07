@@ -17,7 +17,7 @@
       "type": "bool",
       "currency": "purple",
       "base": "false",
-      "tooltip": "Unlocks fleet commands.",
+      "tooltip": "Unlocks fleet commands: abilities you trigger yourself, like Overdrive and Planet Cracker.",
       "icon": "Textures/scifi_icons/icon_power/11_power.png"
     },
     {
@@ -27,7 +27,7 @@
       "type": "bool",
       "currency": "purple",
       "base": "false",
-      "tooltip": "Double fleet cargo, but loaded ships burn fuel twice as fast.",
+      "tooltip": "Ships carry twice as much, but loaded ships burn fuel twice as fast.",
       "tooltip_extra": "Empty ships use fuel as normal.",
       "icon": "Textures/scifi_icons/icon_shield/4_shield.png"
     },
@@ -39,7 +39,7 @@
       "currency": "purple",
       "base": "false",
       "tooltip": "One free ship for every five of a type.",
-      "tooltip_extra": "Drones don't count as fleet ships.",
+      "tooltip_extra": "Drones don't count.",
       "icon": "Textures/scifi_icons/icon_snipe/17_snipe.png"
     },
     {
@@ -234,12 +234,12 @@
       "icon": "Textures/scifi_icons/icon_accuracy/14_accuracy.png"
     },
     {
-      "name": "All Harvester Speed",
+      "name": "All Ship Speed",
       "propname": "AllHarvesterSpeed",
       "shortname": "AHSM",
       "type": "float",
       "base": "1.0",
-      "tooltip": "All fleet ships fly faster.",
+      "tooltip": "All ships fly faster.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_accuracy/14_accuracy.png"
     },
@@ -249,7 +249,7 @@
       "shortname": "AHCM",
       "type": "float",
       "base": "1.0",
-      "tooltip": "All fleet ships carry more.",
+      "tooltip": "All ships carry more.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_shield/4_shield.png"
     },
@@ -259,7 +259,7 @@
       "shortname": "AHCRM",
       "type": "float",
       "base": "1.0",
-      "tooltip": "All fleet ships collect from farther away.",
+      "tooltip": "All ships collect from farther away.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_power/10_power.png"
     },
@@ -269,7 +269,7 @@
       "shortname": "AHMFM",
       "type": "float",
       "base": "1.0",
-      "tooltip": "All fleet ships hold more fuel.",
+      "tooltip": "All ships hold more fuel.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_misc/9_misc.png"
     },
@@ -279,7 +279,7 @@
       "shortname": "AHFEM",
       "type": "float",
       "base": "1.0",
-      "tooltip": "All fleet ships burn less fuel.",
+      "tooltip": "All ships burn less fuel.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_misc/8_misc.png"
     },
@@ -299,7 +299,7 @@
       "shortname": "AHVM",
       "type": "float",
       "base": "1.0",
-      "tooltip": "Multiplies the value of every fleet delivery.",
+      "tooltip": "Multiplies the value of everything your ships deliver.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_misc/17_misc.png"
     },
@@ -319,7 +319,7 @@
       "shortname": "RCM",
       "type": "bool",
       "base": "false",
-      "tooltip": "Every 50 fleet pickups, ships gain +75% speed and +25% range for 6 seconds.",
+      "tooltip": "Every 50 gems your ships pick up, they gain +75% speed and +25% range for 6 seconds.",
       "currency": "purple",
       "icon": "Textures/scifi_icons/icon_power/10_power.png"
     },
@@ -532,7 +532,7 @@
       "type": "bool",
       "currency": "purple",
       "base": "false",
-      "tooltip": "Each signal you own adds 1% weapon damage, up to 100%. Every 25 signals reach one layer deeper.",
+      "tooltip": "Each signal you own adds 1% weapon damage, up to 100%. Every 25 signals let weapons reach one layer deeper.",
       "tooltip_extra": "Every signal stack counts.",
       "icon": "Textures/scifi_icons/icon_ranger/10_ranger.png"
     },
@@ -610,7 +610,7 @@
       "currency": "purple",
       "base": "false",
       "tooltip": "Each gem you collect by hand charges the Railgun by 0.5%.",
-      "tooltip_extra": "Requires Railgun in the run tree. Every gem you collect by hand counts.",
+      "tooltip_extra": "Requires Railgun in the run tree.",
       "icon": "Textures/scifi_icons/icon_misc/14_misc.png"
     },
     {
@@ -632,7 +632,7 @@
       "currency": "purple",
       "base": "false",
       "tooltip": "Each gem you collect by hand adds 1% damage to the next Railgun round, up to 200%.",
-      "tooltip_extra": "The stored bonus goes into the next round the Railgun fires. Requires Railgun in the run tree.",
+      "tooltip_extra": "Requires Railgun in the run tree.",
       "icon": "Textures/scifi_icons/icons_hexagon/5_hexagon.png"
     },
     {
@@ -797,7 +797,7 @@
       "currency": "purple",
       "base": "false",
       "tooltip": "Molten craters and magma scars burn 50% longer, dealing 50% more damage, and twice as many can burn at once.",
-      "tooltip_extra": "When too many burn, the oldest goes out early with damage it had left. Gives Magma Detonation and Ionized Magma more to work with.",
+      "tooltip_extra": "When too many burn, the oldest goes out early and its remaining damage is lost. Gives Magma Detonation and Ionized Magma more to work with.",
       "icon": "Textures/scifi_icons/icon_potion/1_potion.png"
     },
     {
@@ -936,7 +936,7 @@
       "type": "bool",
       "currency": "purple",
       "base": "false",
-      "tooltip": "Returning fleet ships tow extra gems outside their holds: 25% of cargo capacity, with a minimum of 3.",
+      "tooltip": "Returning ships tow extra gems outside their holds: 25% of cargo capacity, with a minimum of 3.",
       "tooltip_extra": "Towed gems receive delivery bonuses and count toward Cargo Catapult. Shuttles bring them to their carrier.",
       "icon": "Textures/scifi_icons/icon_power/10_power.png"
     },
@@ -947,7 +947,7 @@
       "type": "bool",
       "currency": "purple",
       "base": "false",
-      "tooltip": "Once per trip, a fleet ship with a full hold launches it home as a pod and keeps collecting.",
+      "tooltip": "Once per trip, a ship with a full hold launches it home as a pod and keeps collecting.",
       "tooltip_extra": "The pod counts as a delivery. Shuttles do not launch pods.",
       "icon": "Textures/scifi_icons/icon_power/9_power.png"
     },
@@ -958,7 +958,7 @@
       "type": "bool",
       "currency": "purple",
       "base": "false",
-      "tooltip": "Fleet harvesters have infinite fuel and never stop to refuel.",
+      "tooltip": "Ships have infinite fuel and never stop to refuel.",
       "tooltip_extra": "Completes Fuel Tanks, Fleet Refuel, Dockside Reclamation and Emergency Autopilot for free each run.",
       "icon": "Textures/scifi_icons/icon_power/21_power.png"
     }

@@ -1,0 +1,90 @@
+{
+  "output": "renders/btb_21_run-gem-flood_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/01_TheDeep_80bpm/TheDeep_FULL_80bpm.wav",
+    "in": 33.0,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 8.0
+  },
+  "shots": [
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 484.818,
+      "dur": 7.5,
+      "focus": [
+        0.675,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 517.6,
+      "dur": 6.0,
+      "focus": [
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 523.6,
+      "dur": 6.75,
+      "focus": [
+        0.66,
+        0.5
+      ],
+      "focus_end": [
+        0.38,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 2.775,
+      "text": "Eight minutes into a run",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 3.0,
+      "dur": 2.85,
+      "text": "The core fractures and pulls\nevery loose gem back in",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 6.075,
+      "dur": 1.35,
+      "text": "Then it erupts",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 7.65,
+      "dur": 5.25,
+      "text": "Now I get to collect all of it",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 17.25,
+    "dur": 3.0,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

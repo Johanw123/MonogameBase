@@ -1,0 +1,115 @@
+{
+  "output": "renders/btb_20_run-first-90-seconds_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/05_NeonCityVibe_94bpm/NeonCityVibe_FULL_94bpm.wav",
+    "in": 10.2128,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 8.0
+  },
+  "shots": [
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 90.261,
+      "dur": 3.1833,
+      "focus": [
+        0.665,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 12.7,
+      "dur": 3.8333,
+      "focus": [
+        0.34,
+        0.5
+      ],
+      "focus_end": [
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 24.9,
+      "dur": 3.2,
+      "focus": [
+        0.645,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 66.5,
+      "dur": 3.1833,
+      "focus": [
+        0.65,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 87.708,
+      "dur": 10.2167,
+      "focus": [
+        0.665,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 3.183,
+      "text": "Breaking a planet's shell\n80 seconds into a run",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 3.183,
+      "dur": 3.833,
+      "text": "It starts with one ship\nand one planet",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 7.017,
+      "dur": 3.2,
+      "text": "Clicking the planet\nknocks gems loose",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 10.217,
+      "dur": 3.183,
+      "text": "My first Drifters\nstart collecting",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 13.4,
+      "dur": 5.745,
+      "text": "80 seconds in,\nthe shell breaks",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 20.433,
+    "dur": 3.183,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

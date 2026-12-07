@@ -481,7 +481,7 @@ public partial class RenderGuiSystem
     DrawTooltipHeader(batch, new Rectangle(x, y, width, height), title, null, GuiSkin.LockedTextColor);
     ShipyardLabel(Loc.T("Module Bays"),
       new Vector2(x + 24, y + 86), 26, GuiSkin.StatHeadingColor);
-    ShipyardLabel(Loc.T("Unlock in the meta upgrade tree"), new Vector2(x + 24, y + 128), 22, GuiSkin.MutedTextColor);
+    ShipyardLabel(Loc.T("Unlock in the Talents tab"), new Vector2(x + 24, y + 128), 22, GuiSkin.MutedTextColor);
   }
 
   // Draws the 4 mini hexagonal rarity pips for a ship's currently equipped modules.
@@ -519,11 +519,11 @@ public partial class RenderGuiSystem
       Harvester.HarvesterType.AdvancedHarvester => (BaseStats.AdvancedHarvesterSpeed, defaults.AdvancedHarvesterCapacity,
         Loc.T("Flies toward random available gems, collecting along the way.")),
       Harvester.HarvesterType.ExpertHarvester => (BaseStats.ExpertHarvesterSpeed, defaults.ExpertHarvesterCapacity,
-        Loc.T("Seeks gem clusters, with denser clusters more likely to be chosen.")),
+        Loc.T("Seeks gem clusters, favoring denser ones.")),
       Harvester.HarvesterType.UltimateHarvester => (BaseStats.UltimateHarvesterSpeed, defaults.UltimateHarvesterCapacity,
         Loc.T("Seeks dense nearby clusters, balancing gem count against travel distance.")),
       Harvester.HarvesterType.PerimeterHarvester => (BaseStats.PerimeterHarvesterSpeed, defaults.PerimeterHarvesterCapacity,
-        Loc.T("Patrols the edges of the play area, collecting gems along its route.")),
+        Loc.T("Patrols the edges of the field, collecting gems along its route.")),
       _ => (BaseStats.HarvesterSpeed, defaults.HarvesterCapacity,
         Loc.T("Flies toward random locations, collecting gems along its route."))
     };
@@ -660,7 +660,7 @@ public partial class RenderGuiSystem
     // Clean Elden-Ring style Ship Title + Role subtitle with trailing divider line
     ShipyardLabel(Loc.Upper(shipName), PanelNavigationLayout.SelectionHeading, 40, GuiSkin.StatHeadingColor);
     string roleText = UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab)
-      ? ShipyardRoles[selectedShipyardTab] : Loc.T("HARVESTER LOCKED");
+      ? ShipyardRoles[selectedShipyardTab] : Loc.T("SHIP LOCKED");
     ShipyardLabel(roleText, new Vector2(PanelNavigationLayout.SelectionHeading.X, PanelNavigationLayout.SelectionSubtitleY), 23,
       UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab) ? GuiSkin.MutedTextColor : GuiSkin.LockedTextColor);
     int roleW = (int)Measure2(roleText, Vector2.Zero, 23).X;
@@ -671,7 +671,7 @@ public partial class RenderGuiSystem
 
     if (!UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab))
     {
-      DrawShipyardLabelCentered(Loc.T("HARVESTER LOCKED"), new Vector2(outer.Center.X, outer.Y + 520), 40, GuiSkin.LockedTextColor);
+      DrawShipyardLabelCentered(Loc.T("SHIP LOCKED"), new Vector2(outer.Center.X, outer.Y + 520), 40, GuiSkin.LockedTextColor);
       DrawShipyardLabelCentered(Loc.F("Unlock {0} in the upgrade tree to access its modules.", shipName),
         new Vector2(outer.Center.X, outer.Y + 600), 30, GuiSkin.ButtonTextColor);
       DrawShipyardLabelCentered(Loc.T("Once discovered, this ship remains available here after prestige."),

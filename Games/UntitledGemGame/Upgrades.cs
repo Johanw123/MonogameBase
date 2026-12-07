@@ -3242,7 +3242,7 @@ namespace UntitledGemGame
             + StrategyName(UG.HarvesterCollectionStrategy + 1);
         }
 
-        tooltip = Loc.T("Upgrades how the harvesters and drones find their next position to move to.");
+        tooltip = Loc.T("Upgrades how ships and drones choose where to fly next.");
         tooltip += Environment.NewLine;
         tooltip += Environment.NewLine;
         tooltip += s;

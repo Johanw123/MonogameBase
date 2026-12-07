@@ -627,7 +627,7 @@
       "type": "bool",
       "base": "false",
       "tooltip": "Right-click the field to place an intake. A tractor belt carries the gems it catches to your home base.",
-      "tooltip_extra": "Hold right-click to drag the intake, and right-click again to place it anew. Each placement runs for 15 seconds; pods already on the belt still finish their trip. Pods carry 1 gem.",
+      "tooltip_extra": "Hold right-click to drag the intake, or right-click again to place it somewhere else. Each placement runs for 15 seconds; pods already on the belt still finish their trip. Pods carry 1 gem.",
       "currency": "red",
       "icon": "Textures/scifi_icons/icon_arrow/16_arrow.png"
     },
@@ -787,7 +787,7 @@
       "type": "bool",
       "base": "false",
       "currency": "red",
-      "tooltip": "Anchors a harpoon in the planet. Electric pulses down its cable damage the planet.",
+      "tooltip": "Anchors a harpoon in the planet. Electric pulses run down its cable and damage the planet.",
       "tooltip_extra": "Fire rate shortens both the reload and the time between pulses.",
       "icon": "Textures/scifi_icons/icon_power/8_power.png"
     },
@@ -997,7 +997,7 @@
       "shortname": "FMF",
       "type": "float",
       "base": "1.0",
-      "tooltip": "Fleet ships fly farther between refuels.",
+      "tooltip": "Ships fly farther between refuels.",
       "icon": "Textures/scifi_icons/icon_misc/9_misc.png"
     },
     {
@@ -1006,7 +1006,7 @@
       "shortname": "FCR",
       "type": "float",
       "base": "1.0",
-      "tooltip": "Fleet ships collect from farther away.",
+      "tooltip": "Ships collect from farther away.",
       "icon": "Textures/scifi_icons/icon_power/10_power.png"
     },
     {
@@ -1016,7 +1016,7 @@
       "type": "bool",
       "base": "false",
       "currency": "red",
-      "tooltip": "Fleet ships regain some fuel with every delivery.",
+      "tooltip": "Ships regain some fuel with every delivery.",
       "icon": "Textures/scifi_icons/icon_snipe/17_snipe.png"
     },
     {
@@ -1055,7 +1055,7 @@
       "type": "bool",
       "base": "false",
       "currency": "gold",
-      "tooltip": "Fleet deliveries are worth double.",
+      "tooltip": "Ships deliver double value.",
       "icon": "Textures/scifi_icons/icon_power/11_power.png"
     },
     {
@@ -1147,7 +1147,7 @@
       "type": "bool",
       "base": "false",
       "tooltip": "Every click also fires a plasma shell at the planet.",
-      "tooltip_extra": "Holding the button keeps firing. The shells count as cannon hits, and Lone Operator makes them five times as hard.",
+      "tooltip_extra": "Holding the button keeps firing. The shells count as cannon hits, and Lone Operator makes them hit five times as hard.",
       "currency": "gold",
       "icon": "Textures/scifi_icons/icon_ranger/5_ranger.png"
     },
@@ -1190,7 +1190,7 @@
       "type": "float",
       "base": "1.0",
       "currency": "red",
-      "tooltip": "Flak battery fires bursts more often.",
+      "tooltip": "The flak battery fires more often.",
       "icon": "Textures/scifi_icons/icons_hexagon/11_hexagon.png"
     },
     {
@@ -1240,7 +1240,7 @@
       "type": "bool",
       "base": "false",
       "currency": "gold",
-      "tooltip": "Fires a second burst right after each cycle.",
+      "tooltip": "Fires two bursts back to back instead of one.",
       "icon": "Textures/scifi_icons/icon_misc/12_misc.png"
     },
     {
@@ -1250,7 +1250,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Adds 5 percentage points to cannon critical chance per level.",
+      "tooltip": "+5% cannon crit chance per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1260,7 +1260,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Adds 1 to the cannon critical damage multiplier per level.",
+      "tooltip": "Cannon crits deal +1x damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1270,7 +1270,7 @@
       "type": "int",
       "base": "0",
       "currency": "red",
-      "tooltip": "Ricochet rounds bounce once more per level.",
+      "tooltip": "Ricochet rounds bounce once more per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1280,7 +1280,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Ricochets retain 15 percentage points more of the original damage per level.",
+      "tooltip": "Each bounce deals another 15% of the shot's damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1290,7 +1290,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Adds a wider impact blast dealing 20% of shell damage per level.",
+      "tooltip": "Shell impacts blast a wider area for 20% of the shell's damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1310,7 +1310,7 @@
       "type": "bool",
       "base": "false",
       "currency": "gold",
-      "tooltip": "Each shell impact sends a damaging shockwave around the planet for 50% of shell damage.",
+      "tooltip": "Each shell impact sends a shockwave around the planet for 50% of the shell's damage.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1320,7 +1320,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Overheat surges last 0.5 seconds longer per level.",
+      "tooltip": "Overheat surges last 0.5 seconds longer per rank.",
       "icon": "Textures/scifi_icons/icon_accuracy/6_accuracy.png"
     },
     {
@@ -1330,7 +1330,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Magma scars deal 25% more base damage per level.",
+      "tooltip": "Magma scars deal another 25% of the beam's damage per rank.",
       "icon": "Textures/scifi_icons/icon_accuracy/6_accuracy.png"
     },
     {
@@ -1340,7 +1340,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Thermal Lance adds another 25% of base gem value per level.",
+      "tooltip": "Thermal Lance gems are worth another 25% per rank.",
       "icon": "Textures/scifi_icons/icon_accuracy/6_accuracy.png"
     },
     {
@@ -1360,7 +1360,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Forked Current deals another 25% of pulse damage per level.",
+      "tooltip": "Forked Current deals another 25% of a pulse's damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1370,7 +1370,7 @@
       "type": "int",
       "base": "0",
       "currency": "red",
-      "tooltip": "Tectonic Winch tears out one additional pulse of damage per level.",
+      "tooltip": "Tectonic Winch tears off one more pulse's worth per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1380,7 +1380,7 @@
       "type": "bool",
       "base": "false",
       "currency": "gold",
-      "tooltip": "Doubles Tectonic Winch extraction damage, including Reinforced Winch bonuses.",
+      "tooltip": "Tectonic Winch tears off twice as much, including Reinforced Winch bonuses.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1390,7 +1390,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Orbital strikes deal another 15% of base rocket damage per level.",
+      "tooltip": "Orbital strikes deal another 15% of a rocket's damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1400,7 +1400,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Each cluster mini-rocket deals another 10% of base rocket damage per level.",
+      "tooltip": "Each mini-rocket deals another 10% of a rocket's damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1420,7 +1420,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Tectonic Shockwave deals another 25% of the round damage per level.",
+      "tooltip": "Tectonic Shockwave deals another 25% of the round's damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1430,7 +1430,7 @@
       "type": "float",
       "base": "0",
       "currency": "red",
-      "tooltip": "Railgun rounds deal 20% more base damage per level.",
+      "tooltip": "Railgun rounds deal 20% more damage per rank.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1440,7 +1440,7 @@
       "type": "bool",
       "base": "false",
       "currency": "gold",
-      "tooltip": "Doubles damage from harpoon pulses arcing to lodged conductor slugs. Requires Arc Harpoon.",
+      "tooltip": "Harpoon arcs to lodged slugs deal double damage. Requires Arc Harpoon.",
       "icon": "Textures/scifi_icons/icons_hexagon/12_hexagon.png"
     },
     {
@@ -1449,7 +1449,7 @@
       "shortname": "FDG",
       "type": "int",
       "base": "0",
-      "tooltip": "Fleet ships dig up buried gems with every gem they collect.",
+      "tooltip": "Ships dig up buried gems with every gem they collect.",
       "tooltip_extra": "When the field is full, the gems your weapons knock loose are buried instead of lost. Each rank digs up more per pickup.",
       "currency": "red",
       "icon": "Textures/scifi_icons/icon_power/10_power.png"
@@ -1482,7 +1482,7 @@
       "shortname": "FAB",
       "type": "float",
       "base": "1.0",
-      "tooltip": "Every fleet ship flies faster.",
+      "tooltip": "Every ship flies faster.",
       "icon": "Textures/scifi_icons/icon_arrow/16_arrow.png"
     },
     {
@@ -1491,7 +1491,7 @@
       "shortname": "FBH",
       "type": "float",
       "base": "1.0",
-      "tooltip": "Every fleet ship carries more gems.",
+      "tooltip": "Every ship carries more gems.",
       "icon": "Textures/scifi_icons/icon_shield/4_shield.png"
     },
     {

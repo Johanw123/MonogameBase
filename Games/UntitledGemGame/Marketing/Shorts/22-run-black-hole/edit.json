@@ -1,0 +1,87 @@
+{
+  "output": "renders/btb_22_run-black-hole_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/03_SpaceShip_90bpm/SpaceShip_FULL_90bpm.wav",
+    "in": 24.0,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 7.5
+  },
+  "shots": [
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 649.477,
+      "dur": 5.3333,
+      "focus": [
+        0.67,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 667.433,
+      "dur": 4.0,
+      "focus": [
+        0.198,
+        0.357
+      ],
+      "zoom": 1.4
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 684.25,
+      "dur": 6.0,
+      "focus": [
+        0.67,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 2.533,
+      "text": "Ten minutes in, I extract\nthe planet's core",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 2.733,
+      "dur": 2.467,
+      "text": "It collapses\ninto a black hole",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 5.333,
+      "dur": 4.0,
+      "text": "The run resets, and I spend\nprestige points on talents",
+      "size": 60,
+      "pos": 0.635
+    },
+    {
+      "at": 9.333,
+      "dur": 2.867,
+      "text": "Run two starts\non a fresh planet",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 12.333,
+    "dur": 3.0,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "output": "renders/btb_27_run-upgrade-tree_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/02 Paper Scraps/Paper Scraps.wav",
+    "in": 19.5918,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 9.0
+  },
+  "shots": [
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 640.4,
+      "dur": 2.45,
+      "focus": [
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 22.0,
+      "dur": 2.45,
+      "focus": [
+        0.47,
+        0.52
+      ],
+      "zoom": 1.4
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 62.5,
+      "dur": 2.45,
+      "focus": [
+        0.58,
+        0.5
+      ],
+      "zoom": 1.2
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 134.0,
+      "dur": 2.45,
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "focus_end": [
+        0.44,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 287.0,
+      "dur": 2.45,
+      "focus": [
+        0.43,
+        0.5
+      ],
+      "focus_end": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 511.3,
+      "dur": 3.05,
+      "focus": [
+        0.36,
+        0.5
+      ],
+      "focus_end": [
+        0.58,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 563.6,
+      "dur": 3.0667,
+      "focus": [
+        0.33,
+        0.5
+      ],
+      "focus_end": [
+        0.58,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 634.0,
+      "dur": 3.0667,
+      "focus": [
+        0.42,
+        0.5
+      ],
+      "focus_end": [
+        0.65,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 642.849,
+      "dur": 4.2833,
+      "focus": [
+        0.66,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 2.45,
+      "text": "Ten minutes of upgrades\nbuilt this",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 2.45,
+      "dur": 2.45,
+      "text": "0:12 into the run",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 4.9,
+      "dur": 2.45,
+      "text": "0:53",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 7.35,
+      "dur": 2.45,
+      "text": "2:04",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 9.8,
+      "dur": 2.45,
+      "text": "4:37",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 12.25,
+      "dur": 3.05,
+      "text": "8:21",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 15.3,
+      "dur": 3.067,
+      "text": "9:14",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 18.367,
+      "dur": 3.067,
+      "text": "10:24",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 22.65,
+    "dur": 3.067,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

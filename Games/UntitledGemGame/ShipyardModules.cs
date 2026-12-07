@@ -213,7 +213,7 @@ public static class ModuleCatalog
      Loc.N("Once per trip, sweep at double pickup radius before heading home, even past full cargo."),
      Loc.N("30% chance per pickup to pull in one more gem within 60 units."),
      Loc.N("10% chance for a delivery worth 8x its normal value."),
-     Loc.N("Warp back to the last collection endpoint after unloading."),
+     Loc.N("After unloading, warp back to where the ship stopped collecting."),
      Loc.N("Seek the most valuable available gem within 400 units."),
      Loc.N("Collect gems along a wide return trail, even with full cargo."),
      Loc.N("+50% cargo capacity."),

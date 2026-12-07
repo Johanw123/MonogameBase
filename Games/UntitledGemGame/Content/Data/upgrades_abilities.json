@@ -825,7 +825,7 @@
       "shortname": "KWD",
       "type": "float",
       "base": "1.0",
-      "tooltip": "Bigger blasts.",
+      "tooltip": "Bomber blasts deal more damage.",
       "currency": "blue",
       "icon": "Textures/scifi_icons/icon_snipe/14_snipe.png"
     },

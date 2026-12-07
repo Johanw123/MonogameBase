@@ -1,0 +1,96 @@
+{
+  "output": "renders/btb_23_run-genesis-pulse_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/01 Northern Lights/Northern Lights.wav",
+    "in": 20.2105,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 8.0
+  },
+  "shots": [
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 1152.3,
+      "dur": 5.05,
+      "focus": [
+        0.68,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 842.366,
+      "dur": 2.5333,
+      "focus": [
+        0.677,
+        0.3
+      ],
+      "zoom": 1.7
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 1007.6,
+      "dur": 3.7833,
+      "focus": [
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 1144.3,
+      "dur": 7.5833,
+      "focus": [
+        0.68,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 5.05,
+      "text": "Genesis Pulse seeds\nrings of fresh gems",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 5.05,
+      "dur": 2.533,
+      "text": "I unlocked it\n14 minutes in",
+      "size": 64,
+      "pos": 0.6
+    },
+    {
+      "at": 7.583,
+      "dur": 3.783,
+      "text": "Midas Pulse turned\nthis whole field gold",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 11.367,
+      "dur": 4.105,
+      "text": "And it pulses again\nevery few seconds",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 15.783,
+    "dur": 3.167,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

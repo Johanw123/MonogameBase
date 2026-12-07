@@ -1,0 +1,121 @@
+{
+  "output": "renders/btb_28_run-minute-1-vs-30_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/03 Futuristic Store/Futuristic Store.wav",
+    "in": 32.1649,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 7.0
+  },
+  "shots": [
+    {
+      "split": [
+        {
+          "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+          "in": 67.0,
+          "focus": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+          "in": 606.5,
+          "focus": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "dur": 4.95
+    },
+    {
+      "split": [
+        {
+          "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+          "in": 1227.0,
+          "focus": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+          "in": 1807.0,
+          "focus": [
+            0.52,
+            0.5
+          ]
+        }
+      ],
+      "dur": 4.95
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 1814.0,
+      "dur": 7.4167,
+      "focus": [
+        0.42,
+        0.5
+      ],
+      "focus_end": [
+        0.66,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 4.95,
+      "text": "1 minute in",
+      "size": 64,
+      "pos": 0.115
+    },
+    {
+      "at": 0.0,
+      "dur": 4.95,
+      "text": "10 minutes in",
+      "size": 64,
+      "pos": 0.525
+    },
+    {
+      "at": 4.95,
+      "dur": 4.95,
+      "text": "20 minutes in",
+      "size": 64,
+      "pos": 0.115
+    },
+    {
+      "at": 4.95,
+      "dur": 4.95,
+      "text": "30 minutes in",
+      "size": 64,
+      "pos": 0.525
+    },
+    {
+      "at": 9.9,
+      "dur": 3.093,
+      "text": "This is half an hour in",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 14.233,
+    "dur": 3.083,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

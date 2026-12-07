@@ -82,7 +82,7 @@ public static class Weaponry
       MainShipWeapon.Laser,
       Loc.N("Mining Laser"),
       "LZ1",
-      Loc.N("Locks a steady cutting beam onto the planet, streaming gems continuously and carving magma scars."),
+      Loc.N("Holds a cutting beam on the planet that melts gems loose in a steady stream and scars the surface."),
       [
         ["", "LZ1", ""],
         ["LZR1", "LZM1", "LZP1"],
@@ -121,7 +121,7 @@ public static class Weaponry
       MainShipWeapon.Railgun,
       Loc.N("Railgun"),
       "RG1",
-      Loc.N("Charges a massive hypervelocity slug that shatters deep crust layers into rich gem fragments."),
+      Loc.N("Charges up a hypervelocity slug that shatters deep crust layers and throws big gem clusters across the field."),
       [
         ["", "RG1", ""],
         ["RGR1", "RGF1", "RGP1"],

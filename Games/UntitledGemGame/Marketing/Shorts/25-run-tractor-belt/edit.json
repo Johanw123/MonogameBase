@@ -1,0 +1,83 @@
+{
+  "output": "renders/btb_25_run-tractor-belt_v1.mp4",
+  "layout": "fullscreen",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/04 Neon Wanderer/Neon Wanderer.wav",
+    "in": 8.0,
+    "gain_db": -6,
+    "fade_out": 0.7
+  },
+  "game_audio": {
+    "gain_db": 13.0
+  },
+  "shots": [
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 293.75,
+      "dur": 3.3333,
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 297.083,
+      "dur": 4.0,
+      "focus": [
+        0.55,
+        0.55
+      ],
+      "focus_end": [
+        0.31,
+        0.5
+      ]
+    },
+    {
+      "take": "~/Videos/btb-runs/2026-11-22_1500_baseline-1/session-01.mov",
+      "in": 1976.0,
+      "dur": 8.0,
+      "focus": [
+        0.45,
+        0.5
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "at": 0.0,
+      "dur": 3.333,
+      "text": "Right-click the field\nto place a Tractor Belt",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 3.333,
+      "dur": 4.0,
+      "text": "It carries every gem it catches\nback to my ship",
+      "size": 64,
+      "pos": 0.155
+    },
+    {
+      "at": 7.333,
+      "dur": 4.667,
+      "text": "33 minutes in,\neverything flows to the ship",
+      "size": 64,
+      "pos": 0.155
+    }
+  ],
+  "end_card": {
+    "at": 12.333,
+    "dur": 3.0,
+    "style": "card",
+    "title": "WISHLIST ON STEAM",
+    "sub": "Beyond the Belt",
+    "size": 72,
+    "dim": 0.3
+  }
+}

@@ -225,7 +225,7 @@ public partial class RenderGuiSystem
         ShipyardLabel(nextTrace, new Vector2(track.Right - nextW, 226), 21, discoveryAccent);
       }
 
-      ShipyardLabel(Loc.T("A sealed module awaits inspection. Reveal it directly to add it to your available modules."),
+      ShipyardLabel(Loc.T("You found a sealed module. Reveal it to add it to your available modules."),
         new Vector2(textX, 288), 21, GuiSkin.ButtonTextColor);
 
       string btnLabel = pending > 1

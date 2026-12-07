@@ -851,7 +851,7 @@ namespace UntitledGemGame.Entities
 
       var description = ability switch
       {
-        SpeedboostAbility sa => Loc.F("Increases harvester move speed by [fill #91D2FF]{0:0.##}% [fill #E1DAE9]for [fill #91D2FF]{1:0.##} [fill #E1DAE9]seconds.", 100 * sa.BonusMoveSpeed, ability.DurationTimeMax / 1000.0f),
+        SpeedboostAbility sa => Loc.F("Increases ship speed by [fill #91D2FF]{0:0.##}% [fill #E1DAE9]for [fill #91D2FF]{1:0.##} [fill #E1DAE9]seconds.", 100 * sa.BonusMoveSpeed, ability.DurationTimeMax / 1000.0f),
         MagnetAbility => Loc.F("Attracts gems within range with [fill #91D2FF]{0:0.##} [fill #E1DAE9]additional tractor pull strength for [fill #91D2FF]{1:0.##} [fill #E1DAE9]seconds.", MagnetAbility.AddedMagnetPower, ability.DurationTimeMax / 1000.0f),
         DroneAbility => Loc.F("[fill #91D2FF]{0} drones[fill #E1DAE9] · [fill #91D2FF]{1:0.##}s[fill #E1DAE9] lifetime\nReturn home and retire when full or when their time is up.", SignalStats.DroneCount, SignalStats.DroneLifetime)
           + Loc.F("\nCargo: {0} gems · Delivery value: {1:0.##}x", upgrades.DroneCapacity, upgrades.DroneDeliveryValue)
@@ -896,7 +896,7 @@ namespace UntitledGemGame.Entities
     {
       int strongest = UntitledGemGameGameScreen.Instance?.StrongestWeaponFirePower ?? SignalStats.FirePower(MainShipWeapon.Cannon);
       int depth = KamikazeWing.Depth(upgrades);
-      return Loc.F("Launches [fill #91D2FF]{0}[fill #E1DAE9] bombers that dive into the planet, each blasting [fill #91D2FF]{1}[fill #E1DAE9] damage, {2} deeper than your strongest weapon (fire power {3} -> {4}).",
+      return Loc.F("Launches [fill #91D2FF]{0}[fill #E1DAE9] bombers that dive into the planet, each dealing [fill #91D2FF]{1}[fill #E1DAE9] damage, {2} deeper than your strongest weapon (fire power {3} -> {4}).",
           KamikazeWing.Bombers(), KamikazeWing.Damage(upgrades, strongest),
           Loc.P(depth, "[fill #91D2FF]{0}[fill #E1DAE9] layer", "[fill #91D2FF]{0}[fill #E1DAE9] layers"),
           strongest, CoreDrill.Deeper(strongest, depth))
