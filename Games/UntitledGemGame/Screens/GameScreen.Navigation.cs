@@ -307,7 +307,7 @@ public partial class UntitledGemGameGameScreen
     float alpha = guide ? Math.Clamp((upgradeGuideAge - 0.6f) / 0.35f, 0f, 1f)
       : Math.Clamp(shipTerminalHoverAmount, 0f, 1f);
     float slide = (1f - alpha) * 14f;
-    string title = guide ? Loc.T("OPEN YOUR UPGRADES") : Loc.T("SHIP TERMINAL");
+    string title = guide ? Loc.T("Open your upgrades") : Loc.T("Ship terminal");
     string prompt = guide ? Loc.T("Click your ship to open upgrades")
       : Loc.T("Click to open upgrade terminal  (Tab)");
     const float titleSize = 28f;

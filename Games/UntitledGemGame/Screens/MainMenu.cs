@@ -205,7 +205,7 @@ namespace UntitledGemGame.Screens
         feedbackButton = (Gum.Forms.DefaultFromFileVisuals.DefaultFromFileButtonRuntime)
           GameMain.GumProject.GetComponentSave("Controls/ButtonMainMenu").ToGraphicalUiElement();
         feedbackButton.Name = "ButtonFeedback";
-        feedbackButton.SetProperty("Text", Loc.N("Leave Feedback"));
+        feedbackButton.SetProperty("Text", Loc.N("Leave feedback"));
         feedbackButton.WidthUnits = feedbackButton.HeightUnits = Gum.DataTypes.DimensionUnitType.Absolute;
         feedbackButton.Width = 308;
         feedbackButton.Height = 80;
@@ -295,7 +295,7 @@ namespace UntitledGemGame.Screens
       page.GetChildByNameRecursively("Heading").SetProperty("Text", lines[0]);
       page.GetChildByNameRecursively("Detail").SetProperty("Text", lines.Length > 1 ? lines[1] : "");
       confirmCancel.SetProperty("Text", Loc.N("Cancel"));
-      confirmStart.SetProperty("Text", Loc.N("New Game"));
+      confirmStart.SetProperty("Text", Loc.N("New game"));
       ChangeColumn(() => SetConfirmationShown(true));
     }
 
@@ -1148,9 +1148,9 @@ namespace UntitledGemGame.Screens
 
     private void ResetStartLabels()
     {
-      m_menuScreen.GetChildByNameRecursively("ButtonNewGame").SetProperty("Text", Loc.N("New Game"));
+      m_menuScreen.GetChildByNameRecursively("ButtonNewGame").SetProperty("Text", Loc.N("New game"));
       m_menuScreen.GetChildByNameRecursively("ButtonContinue").SetProperty("Text", Loc.N("Continue"));
-      confirmStart?.SetProperty("Text", Loc.N("New Game"));
+      confirmStart?.SetProperty("Text", Loc.N("New game"));
     }
 
     // The menu screen is reused, so leave it on its main page without a transition.

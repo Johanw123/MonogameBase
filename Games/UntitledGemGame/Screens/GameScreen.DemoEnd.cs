@@ -91,7 +91,7 @@ public partial class UntitledGemGameGameScreen
 
     float x = panel.X + 80;
     float width = panel.Width - 160;
-    DrawFittedHudText(Loc.T("END OF THE DEMO"), new Vector2(x, panel.Y + 64), width, 30f, PrestigePointColor);
+    DrawFittedHudText(Loc.T("End of the demo"), new Vector2(x, panel.Y + 64), width, 30f, PrestigePointColor);
     DrawFittedHudText(Loc.T("Thanks for playing!"), new Vector2(x, panel.Y + 124), width, 72f, Color.White);
     DrawFittedHudText(Loc.F("The full game picks up right here, with tier {0} and the Shipyard.", DemoLimits.TalentTiers + 1),
       new Vector2(x, panel.Y + 252), width, 36f, GuiSkin.ButtonTextColor);
@@ -105,7 +105,7 @@ public partial class UntitledGemGameGameScreen
     for (int i = DemoEndWishlist ? 0 : 1; i < 2; i++)
     {
       var button = EndingButton(i);
-      DrawFittedHudText(i == 0 ? Loc.T("Wishlist on Steam") : Loc.T("Continue Playing"),
+      DrawFittedHudText(i == 0 ? Loc.T("Wishlist on Steam") : Loc.T("Continue playing"),
         new Vector2(button.X + 28, button.Y + 28), button.Width - 56, 36f, Color.White);
     }
   }

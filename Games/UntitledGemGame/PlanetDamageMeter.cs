@@ -49,7 +49,7 @@ public sealed class PlanetDamageMeter
   // English display name, marked for the string table; translate it where shown.
   public static string Name(PlanetDamageSource source) => source switch
   {
-    PlanetDamageSource.ManualShots => Loc.N("Manual Shots"),
+    PlanetDamageSource.ManualShots => Loc.N("Manual shots"),
     PlanetDamageSource.AutoCannon => Loc.N("Plasma Repeater"),
     PlanetDamageSource.MiningLaser => Loc.N("Mining Laser"),
     PlanetDamageSource.MagmaScars => Loc.N("Magma Scars"),
@@ -58,14 +58,14 @@ public sealed class PlanetDamageMeter
     PlanetDamageSource.RocketPods => Loc.N("Rocket Pods"),
     PlanetDamageSource.Railgun => Loc.N("Railgun"),
     PlanetDamageSource.TectonicShockwave => Loc.N("Tectonic Shockwave"),
-    PlanetDamageSource.MoltenCraters => Loc.N("Molten Craters"),
+    PlanetDamageSource.MoltenCraters => Loc.N("Molten craters"),
     PlanetDamageSource.MagmaDetonation => Loc.N("Magma Detonation"),
     PlanetDamageSource.PlanetaryOverload => Loc.N("Planetary Overload"),
     PlanetDamageSource.KamikazeWing => Loc.N("Kamikaze Wing"),
     PlanetDamageSource.CoreDrill => Loc.N("Core Drill"),
     PlanetDamageSource.PlanetCracker => Loc.N("Planet Cracker"),
     PlanetDamageSource.CargoCatapult => Loc.N("Cargo Catapult"),
-    PlanetDamageSource.WeakPoints => Loc.N("Weak Points"),
+    PlanetDamageSource.WeakPoints => Loc.N("Weak points"),
     PlanetDamageSource.ResonantCore => Loc.N("Resonant Core"),
     PlanetDamageSource.IonizedMagma => Loc.N("Ionized Magma"),
     PlanetDamageSource.ArcLance => Loc.N("Arc Lance"),

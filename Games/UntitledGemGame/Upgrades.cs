@@ -2811,7 +2811,7 @@ namespace UntitledGemGame
 
       m_tooltipPuchasedText = new FontStashSharpText()
       {
-        Text = Loc.T("MAXED OUT"),
+        Text = Loc.T("Maxed out"),
         FontSize = 30,
         Visible = false,
         FillColor = greenColor,
@@ -3231,7 +3231,7 @@ namespace UntitledGemGame
       {
         if (purchased)
         {
-          s = Loc.F("Current Strategy: {0}", StrategyName(UG.HarvesterCollectionStrategy));
+          s = Loc.F("Current strategy: {0}", StrategyName(UG.HarvesterCollectionStrategy));
         }
         else
         {
@@ -3373,7 +3373,7 @@ namespace UntitledGemGame
         }
         else if (hidden)
         {
-          m_tooltipLabel.Text = Loc.T("HIDDEN");
+          m_tooltipLabel.Text = Loc.T("Hidden");
           m_tooltipDescription.Text = $"???";
 
           m_tooltipValueFrom.Text = "";
@@ -3399,7 +3399,7 @@ namespace UntitledGemGame
         if (maxedOut)
         {
           m_tooltipCost.Text = "";
-          m_tooltipPuchasedText.Text = Loc.T("MAXED OUT");
+          m_tooltipPuchasedText.Text = Loc.T("Maxed out");
           m_tooltipPuchasedText.Visible = true;
           ShowTooltipCostIcon(null);
           m_tooltipValueFrom.Text = "";
@@ -3550,7 +3550,7 @@ namespace UntitledGemGame
         }
 
         bool equippedSlot = HomeBase.Instance.AbilityButtons.Any(pair => pair.Value.Name == buttonName);
-        m_tooltipLabel.Text = emptySlot ? Loc.T("Empty System Slot") : HomeBase.Instance.GetAbilityName(ability);
+        m_tooltipLabel.Text = emptySlot ? Loc.T("Empty system slot") : HomeBase.Instance.GetAbilityName(ability);
         m_tooltipDescription.Text = emptySlot
           ? Loc.T("Choose an online ship system for this slot.")
           : HomeBase.Instance.GetAbilityDescription(ability) + (!equippedSlot ? ""

@@ -945,7 +945,7 @@ namespace UntitledGemGame.Entities
         GemSpawnerAbility => Loc.T("Genesis Pulse"),
         CoreDrillAbility => Loc.T("Core Drill"),
         KamikazeWingAbility => Loc.T("Kamikaze Wing"),
-        _ => Loc.T("Unknown Ability")
+        _ => Loc.T("Unknown ability")
       };
     }
 

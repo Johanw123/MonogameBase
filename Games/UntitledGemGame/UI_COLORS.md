@@ -21,7 +21,7 @@ locked rows `#0A141E`; avoid large purple or gold fills behind small text.
 Cyan and blue sit next to each other on the color wheel; amber supplies a warm
 counterpoint for value. All Upgrades, Talents, Systems, Shipyard and Signals panels share the yellow
 Upgrades accent. Rarity colors remain on module names and indicators.
-Keep labels such as MAX, LOCKED, CLAIMED and RULED OUT: color supplements them.
+Keep labels such as Max, Locked, Claimed and Ruled out: color supplements them.
 
 Contrast checks against the panel, elevated row and hover backgrounds give
 main text at least 9.78:1 and secondary text at least 5.72:1. Disabled text is

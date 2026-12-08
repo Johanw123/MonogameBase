@@ -141,8 +141,8 @@ retained; Ctrl+Tab opens debug controls with a **Show bottom HUD (comparison)**
 checkbox. Tab opens the last used panel (Upgrades initially), and Tab again or
 Escape closes it. Fleet commands still use 1–5. Clicking outside an open panel
 leaves it open; the close button still works. Main-ship clicks use normal gameplay.
-Upgrades includes a borderless Extract Core control with its charge bar and pending
-talent reward, beside the resource balances. Upgrade Cheapest and Spend All appear
+Upgrades includes a borderless Extract core control with its charge bar and pending
+talent reward, beside the resource balances. Upgrade cheapest and Spend all appear
 in the same header after Expand Space unlocks them, with their existing purchase
 rules and Core Shard exclusion. Desktop also has Pop out/Dock there.
 Systems and Shipyard share a medallion selector; Systems shows the selected name
@@ -193,7 +193,7 @@ Command Amplifier has five permanent +20% ranks costing 2/5/10/20/40 prestige
 points: Overdrive duration, the Planet Cracker beam, Fault Scan bursts, the
 System Surge bonus and collector speed/range increase; cooldowns and drone count
 stay fixed.
-Four MANUAL COMMANDS signals stack with the amplifier: Afterburner Reserve
+Four Manual commands signals stack with the amplifier: Afterburner Reserve
 (Overdrive duration), Surge Capacitor (System Surge recharge), Fault Line (Planet
 Cracker damage), and Swarm Uplink (collector delivery value); Fault Mapper (weak
 point bursts, also Fault Seeding's) boosts Fault Scan. They use the standard 5/8/12/20/35% rarity bonuses and roll once

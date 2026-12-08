@@ -47,7 +47,7 @@ public partial class UntitledGemGameGameScreen
     var button = HudLayout.FeedbackButton;
     bool open = PlaytestFeedback.IsInGameQuickOpen;
     bool hovered = GameplayInputEnabled && button.Contains(GameInput.UiCursor);
-    _renderGuiSystem.DrawHudButton(m_spriteBatch, button, Loc.T("FEEDBACK"),
+    _renderGuiSystem.DrawHudButton(m_spriteBatch, button, Loc.T("Feedback"),
       GuiSkin.PanelAccent, open, hovered, 0f);
   }
 }

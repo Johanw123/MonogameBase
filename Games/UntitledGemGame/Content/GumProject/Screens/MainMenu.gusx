@@ -144,7 +144,7 @@
     <Variable>
       <Type>string</Type>
       <Name>ButtonNewGame.Text</Name>
-      <Value xsi:type="xsd:string">New Game</Value>
+      <Value xsi:type="xsd:string">New game</Value>
       <SetsValue>true</SetsValue>
     </Variable>
     <Variable>

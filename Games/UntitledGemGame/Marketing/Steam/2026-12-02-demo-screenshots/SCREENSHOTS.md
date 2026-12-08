@@ -31,8 +31,14 @@ thumbnails are all gameplay.
   November set. They hold up at full size, but they are a little softer.
 - The recording predates Tidal Pull's new ring. Its old spiral is in none of these frames.
 - `07_weaponry` shows the line "Weapon modules are disabled in this version." and
-  `11_permanent_talents` shows the "FULL GAME" labels on later tiers. Both are what the demo
-  shows today.
+  `11_permanent_talents` shows the "FULL GAME" labels on later tiers. Both were what the demo
+  showed when the set was made. Since 2026-12-08 the Weaponry line reads "Each mount takes
+  three modules that add fire rate or fire power to its weapon." over "Available in the full
+  game", and the terminal frame no longer has coloured lights, so every frame here with the
+  ship terminal open predates that.
+- Also since 2026-12-08, titles and labels are no longer in capitals ("Graviton Cascade",
+  "Online • Equipped", "Tier 1"). Frames 6, 7, 10 and 11 show the old capitals. Callouts in
+  the field ("JACKPOT!") are unchanged.
 - Steam asks for at least five gameplay screenshots, 1920×1080 or larger, 16:9
   (checked 25 October 2026, not re-checked).
 

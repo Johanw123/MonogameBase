@@ -8,7 +8,7 @@ namespace UntitledGemGame;
 // holding the extraction control in Upgrades or the HUD.
 public static class CoreExtraction
 {
-  public static string Name => Loc.T("Extract Core");
+  public static string Name => Loc.T("Extract core");
   public const float HoldSeconds = 1.5f;
 
   public static bool CanEscape(bool warpDriveRepaired, bool escapedThisRun)

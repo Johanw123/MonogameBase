@@ -252,7 +252,7 @@ public partial class UntitledGemGameGameScreen
   {
     var collection = m_gameState.Collection;
     FillCollectionRows();
-    DrawMeterTable(CollectionPanelBounds(), CollectionPanelCloseButton, Loc.T("COLLECTION"),
+    DrawMeterTable(CollectionPanelBounds(), CollectionPanelCloseButton, Loc.T("Collection"),
       Loc.T("No gems collected yet"), collection.TotalPerMinute, collection.TotalThisRun);
   }
 
@@ -260,7 +260,7 @@ public partial class UntitledGemGameGameScreen
   {
     var damage = m_gameState.Damage;
     FillDamageRows();
-    DrawMeterTable(DamagePanelBounds(), DamagePanelCloseButton, Loc.T("DAMAGE"),
+    DrawMeterTable(DamagePanelBounds(), DamagePanelCloseButton, Loc.T("Damage"),
       Loc.T("No damage yet"), damage.TotalPerMinute, damage.TotalThisRun);
   }
 
@@ -292,9 +292,9 @@ public partial class UntitledGemGameGameScreen
     m_spriteBatch.End();
 
     DrawFittedHudText(title, new Vector2(left, bounds.Y + 18), Math.Max(80, closeBtn.Left - left - 12), 36f, GuiSkin.StatHeadingColor);
-    DrawFittedHudText(Loc.T("SOURCE"), new Vector2(left, columns + 6), 200, 24f, GuiSkin.MutedTextColor);
-    DrawRightHudText(Loc.T("PER MIN"), minuteRight, columns + 6, 24f, GuiSkin.MutedTextColor);
-    DrawRightHudText(Loc.T("THIS RUN"), right, columns + 6, 24f, GuiSkin.MutedTextColor);
+    DrawFittedHudText(Loc.T("Source"), new Vector2(left, columns + 6), 200, 24f, GuiSkin.MutedTextColor);
+    DrawRightHudText(Loc.T("Per min"), minuteRight, columns + 6, 24f, GuiSkin.MutedTextColor);
+    DrawRightHudText(Loc.T("This run"), right, columns + 6, 24f, GuiSkin.MutedTextColor);
     float total = totalTop + 10;
     DrawFittedHudText(Loc.T("Total"), new Vector2(left, total), 200, 30f, GuiSkin.StatHeadingColor);
     DrawRightHudText(DamageText(minuteTotal), minuteRight, total, 30f, GuiSkin.StatValueColor);

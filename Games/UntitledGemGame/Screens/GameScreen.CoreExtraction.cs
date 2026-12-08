@@ -160,7 +160,7 @@ public partial class UntitledGemGameGameScreen
       GuiSkin.AlertMark(m_spriteBatch, new Point(panel.Right, panel.Top), 40);
     m_spriteBatch.End();
 
-    string rewardText = WarpEscapeReady ? Loc.T("ESCAPE") : $"+{NumberFormatter.AbbreviateBigNumber(ShownPrestigePoints)}";
+    string rewardText = WarpEscapeReady ? Loc.T("Escape") : $"+{NumberFormatter.AbbreviateBigNumber(ShownPrestigePoints)}";
     float rewardWidth = Measure2(rewardText, Vector2.Zero, 30f).X;
     Color rewardColor = paying ? GuiSkin.ConfirmAccent : GuiSkin.PrestigeAccent;
     if (hold > 0f || (ready && hovered))
@@ -187,7 +187,7 @@ public partial class UntitledGemGameGameScreen
 
     var lines = _extractTooltipLines;
     lines.Clear();
-    lines.Add((Loc.T("EXTRACT THE PLANET'S CORE"), 34f, GuiSkin.EpicRarity));
+    lines.Add((Loc.T("Extract the planet's core"), 34f, GuiSkin.EpicRarity));
     if (WarpEscapeReady)
     {
       lines.Add((Loc.T("Warp drive repaired. The core can power your escape."), 27f, GuiSkin.ButtonTextColor));

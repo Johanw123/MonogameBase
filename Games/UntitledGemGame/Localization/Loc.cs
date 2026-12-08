@@ -47,9 +47,6 @@ public static class Loc
   // Marks English text for the string table without translating it yet.
   public static string N(string english) => english;
 
-  // Upper case by the rules of the current language (Turkish dotted i, for example).
-  public static string Upper(string text) => text?.ToUpper(Culture);
-
   // A counted noun phrase: Loc.P(cells, "{0} power cell", "{0} power cells"). The key is
   // "one|other"; a translation lists its language's forms in GameLanguage.PluralForms order.
   public static string P(long count, string one, string other)

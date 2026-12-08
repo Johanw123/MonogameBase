@@ -93,10 +93,10 @@ public static class PlaytestFeedback
 
   public static readonly string[] SurveyQuestions =
   [
-    Loc.N("Overall Fun & Enjoyment"),
-    Loc.N("Pacing & Progression"),
-    Loc.N("Visuals & UI Clarity"),
-    Loc.N("Performance & Controls")
+    Loc.N("Overall fun & enjoyment"),
+    Loc.N("Pacing & progression"),
+    Loc.N("Visuals & UI clarity"),
+    Loc.N("Performance & controls")
   ];
 
   private static readonly HttpClient SharedHttpClient = new()
@@ -730,8 +730,8 @@ public static class PlaytestFeedback
 
     // Header & titles
     string title = Mode == FeedbackMode.InGameQuick
-      ? Loc.T("QUICK FEEDBACK")
-      : Loc.T("FEEDBACK");
+      ? Loc.T("Quick feedback")
+      : Loc.T("Feedback");
     DrawCenteredText(title, panel.Center.X, panel.Y + GuiSkin.PanelHeaderHeight / 2f, 42f, GuiSkin.StatHeadingColor);
 
     if (Mode == FeedbackMode.MainMenuSurvey)
@@ -756,7 +756,7 @@ public static class PlaytestFeedback
         }
       }
 
-      DrawFittedText(Loc.T("Additional Comments / Bug Reports / Suggestions"),
+      DrawFittedText(Loc.T("Additional comments / bug reports / suggestions"),
         new Vector2(textBox.X, textBox.Y - 46), textBox.Width - 220, 28f, GuiSkin.StatHeadingColor);
     }
     else
@@ -789,7 +789,7 @@ public static class PlaytestFeedback
 
     DrawCenteredText(Loc.T("Cancel"), cancelBtn.Center.X, cancelBtn.Center.Y, 34f,
       cancelHovered ? Color.White : GuiSkin.ButtonTextColor);
-    DrawCenteredText(isSubmitting ? Loc.T("Sending...") : Loc.T("Send Feedback"),
+    DrawCenteredText(isSubmitting ? Loc.T("Sending...") : Loc.T("Send feedback"),
       sendBtn.Center.X, sendBtn.Center.Y, 34f,
       canSend ? Color.White : GuiSkin.DisabledTextColor);
   }

@@ -381,7 +381,7 @@ internal static partial class MenuTheme
           Set(defaults, "SliderSfxVolume.X", 0f, "float");
           Set(defaults, "ComboBoxResolution.Width", 680f, "float");
           Set(defaults, "ComboBoxLanguage.Width", 680f, "float");
-          Set(defaults, "TextInstance3.Text", Loc.N("Windowed Resolution"), "string");
+          Set(defaults, "TextInstance3.Text", Loc.N("Windowed resolution"), "string");
           Set(defaults, "PanelButtons.StackSpacing", 24f, "float");
           Set(defaults, "PanelButtons.Y", 1148f, "float");
           Set(defaults, "PanelButtons.YOrigin", RenderingLibrary.Graphics.VerticalAlignment.Top, "VerticalAlignment");

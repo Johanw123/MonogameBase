@@ -15,7 +15,7 @@ public partial class RenderGuiSystem
   private SignalProgression Signals => UpgradeManager.Instance.Signals;
   private bool signalChoicesVisible => Signals.PendingChoices.Count == 3;
   private double signalRevealStarted;
-  // English rarity names, shown upper-cased in the current language (SignalRarityLabel).
+  // English rarity names, shown in the current language (SignalRarityLabel).
   private static readonly (string Name, GuiColor Role)[] SignalRarityRoles =
   [
     (Loc.N("Common"), GuiColor.Text),
@@ -26,7 +26,7 @@ public partial class RenderGuiSystem
   ];
   private static (string Name, Color Color) SignalRarity(int index)
     => (SignalRarityRoles[index].Name, GuiPalette.Get(SignalRarityRoles[index].Role));
-  private static string SignalRarityLabel(int rarity) => Loc.Upper(Loc.T(SignalRarity(rarity).Name));
+  private static string SignalRarityLabel(int rarity) => Loc.T(SignalRarity(rarity).Name);
   private static SignalDefinition[] SignalPreviews => SignalCatalog.Definitions;
   private int signalCollectionPage;
   private static int SignalCollectionColumns => Math.Max(1, (SignalPanel.Width - 96) / 352);
@@ -713,7 +713,7 @@ public partial class RenderGuiSystem
       DrawCleanHorizDivider(batch, panel.X + 48, footerDividerY, panel.Width - 96, SignalAccent * 0.55f);
       batch.End();
 
-      string heading = Loc.Upper(Loc.T("Discovered signals"));
+      string heading = Loc.T("Discovered signals");
       FontManager.RenderFieldFont(nameof(ContentDirectory.Fonts.Roboto_Regular_ttf),
         heading, new Vector2(panel.X + 48, panel.Y + 34), SignalAccent, Color.Black, 38);
       FontManager.RenderFieldFont(nameof(ContentDirectory.Fonts.Roboto_Regular_ttf),
@@ -784,7 +784,7 @@ public partial class RenderGuiSystem
           revealed, hover, dissolve, selectionFlash, isSelected);
         if (!revealed)
         {
-          SignalLabel(Loc.T("DECODING SIGNAL..."), card.Center.X, card.Center.Y, 28, GuiSkin.MutedTextColor);
+          SignalLabel(Loc.T("Decoding signal..."), card.Center.X, card.Center.Y, 28, GuiSkin.MutedTextColor);
           continue;
         }
         if (!selecting)

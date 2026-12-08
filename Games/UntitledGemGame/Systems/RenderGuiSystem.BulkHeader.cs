@@ -63,7 +63,7 @@ public partial class RenderGuiSystem
     batch.End();
     if (BulkUpgradeButtonsShown)
       for (int index = 0; index < 2; index++)
-        DrawHeaderActionLabel(UpgradesBulkButton(index), index == 0 ? Loc.T("Upgrade Cheapest") : Loc.T("Spend All"),
+        DrawHeaderActionLabel(UpgradesBulkButton(index), index == 0 ? Loc.T("Upgrade cheapest") : Loc.T("Spend all"),
           enabled ? GuiSkin.ButtonTextColor : GuiSkin.MutedTextColor);
 #if !KNI_WEB
     DrawHeaderActionLabel(PopoutButton, popoutError == null ? IsDetached ? Loc.T("Dock") : Loc.T("Pop out")

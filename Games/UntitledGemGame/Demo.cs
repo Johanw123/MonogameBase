@@ -17,7 +17,11 @@ public static class Demo
 #endif
   // Read at startup. Disable all Steam initialization and relaunch attempts.
   public static bool DisableSteam = false;
-  public static string VersionLabel => IsDemo ? Loc.F("v{0} DEMO", Version) : "v" + Version;
+  public static string VersionLabel => IsDemo ? Loc.F("v{0} demo", Version) : "v" + Version;
+  // The line on content this build shows but holds back from everyone who plays it (an
+  // unreleased weapon, weapon modules). It stays on screen as a preview, so the demo points
+  // at the full game instead of talking about versions.
+  public static string HeldBackNote => IsDemo ? DemoLimits.FullGameNote : Loc.T("Not available in this version");
 }
 
 // What the demo holds back. It plays the loop through the first two talent tiers, so a

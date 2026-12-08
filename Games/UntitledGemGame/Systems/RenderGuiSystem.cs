@@ -1050,7 +1050,7 @@ public partial class RenderGuiSystem
     batch.End();
 
     const string font = nameof(ContentDirectory.Fonts.Roboto_Regular_ttf);
-    FontManager.RenderFieldFont(font, Loc.Upper(Loc.T("Upgrades")),
+    FontManager.RenderFieldFont(font, Loc.T("Upgrades"),
       new Vector2(panel.X + 48, panel.Y + 34), GuiSkin.PanelAccent, Color.Black, 38);
     DrawFittedSystemText(Loc.T("WASD / arrows or right / middle drag to pan  •  Scroll wheel to zoom"),
       new Vector2(panel.X + 48, panel.Y + 88), Math.Max(400, UpgradesExtractButton.Left - panel.X - 100), 24, GuiSkin.MutedTextColor);
@@ -1602,7 +1602,7 @@ public partial class RenderGuiSystem
     var mousePos = new Vector2(GumService.Default.Cursor.X, GumService.Default.Cursor.Y);
     var layout = HudLayout.BulkUpgradeButton(0);
     bool contains = new RectangleF(layout.X, layout.Y, layout.Width, layout.Height).Contains(mousePos);
-    DrawHudButton(m_spriteBatch, layout, Loc.T("Upgrade Cheapest"),
+    DrawHudButton(m_spriteBatch, layout, Loc.T("Upgrade cheapest"),
       HudLayout.UpgradeAccent, false, contains, m_animateButtonClickCheapestUpgrade);
   }
 
@@ -1613,7 +1613,7 @@ public partial class RenderGuiSystem
     var mousePos = new Vector2(GumService.Default.Cursor.X, GumService.Default.Cursor.Y);
     var layout = HudLayout.BulkUpgradeButton(1);
     bool contains = new RectangleF(layout.X, layout.Y, layout.Width, layout.Height).Contains(mousePos);
-    DrawHudButton(m_spriteBatch, layout, Loc.T("Spend All"),
+    DrawHudButton(m_spriteBatch, layout, Loc.T("Spend all"),
       HudLayout.UpgradeAccent, false, contains, m_animateButtonClickCheapestUpgrade);
   }
 

@@ -199,7 +199,7 @@ public partial class RenderGuiSystem
       ulong spent = ShipSystems.Spent(buttons, m_systemTab, row);
       int required = ShipSystems.RowRequirement(row);
       bool open = !heldBack && spent >= (ulong)required;
-      DrawFittedSystemText(row == 0 ? Loc.T("CORE") : Loc.F("TIER {0}", row), new Vector2(spineX + 30, y - 28), 240, 26,
+      DrawFittedSystemText(row == 0 ? Loc.T("Core") : Loc.F("Tier {0}", row), new Vector2(spineX + 30, y - 28), 240, 26,
         open ? tab.Accent : GuiSkin.MutedTextColor);
       if (heldBack) continue;
       DrawFittedSystemText(row == 0 ? Loc.T("Bring online") : open ? Loc.T("Open") : Loc.F("Spend {0} above  •  {1}/{0}", required, spent),
@@ -244,14 +244,14 @@ public partial class RenderGuiSystem
   {
     var box = ShipSystems.Readout;
     float x = box.X + 44, width = box.Width - 84, y = box.Y + 8;
-    DrawFittedSystemText(Loc.Upper(Loc.T(tab.Name)), new Vector2(x, y), width, 42, tab.Accent);
+    DrawFittedSystemText(Loc.T(tab.Name), new Vector2(x, y), width, 42, tab.Accent);
     y += 58;
     var ability = HomeBase.Instance?.Abilities.FirstOrDefault(a => HomeBase.GetAbilityUpgradeId(a) == tab.Root);
     bool equipped = ability != null && HomeBase.Instance.ActiveAbilities.Contains(ability);
     bool heldBack = ShipSystems.IsDemoLocked(m_systemTab);
     string status = heldBack ? DemoLimits.FullGameNote
-      : ability == null ? Loc.F("OFFLINE  •  learn {0} to bring it online", Loc.T(tab.Name))
-      : equipped ? Loc.T("ONLINE  •  EQUIPPED") : Loc.T("ONLINE  •  NOT EQUIPPED");
+      : ability == null ? Loc.F("Offline  •  Learn {0} to bring it online", Loc.T(tab.Name))
+      : equipped ? Loc.T("Online  •  Equipped") : Loc.T("Online  •  Not equipped");
     var statusColor = ability == null || heldBack ? GuiSkin.LockedTextColor : GuiSkin.ConfirmAccent;
 
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
@@ -269,7 +269,7 @@ public partial class RenderGuiSystem
 
     // A held-back system has no telemetry: its readout ends at the description.
     if (!heldBack)
-      DrawFittedSystemText(Loc.Upper(Loc.T("System Telemetry")), new Vector2(x, y), width, 20, tab.Accent * 0.9f);
+      DrawFittedSystemText(Loc.T("System telemetry"), new Vector2(x, y), width, 20, tab.Accent * 0.9f);
     y += 30;
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     if (!heldBack)
@@ -330,7 +330,7 @@ public partial class RenderGuiSystem
       LayoutFittedSystemText(Loc.T(button.Data.UpgradeDefinition.Name), new Vector2(left, middle - 30), width, capstone ? 24 : 22,
         locked ? GuiSkin.MutedTextColor : capstone ? tab.Accent : GuiSkin.ButtonTextColor);
       ulong cost = button.GetNextLevelCost();
-      string rank = button.IsMaxLevel ? Loc.F("MAX  {0}/{1}", button.CurrentLevel, button.Data.NumLevels)
+      string rank = button.IsMaxLevel ? Loc.F("Max  {0}/{1}", button.CurrentLevel, button.Data.NumLevels)
         : Loc.P((long)cost, "{0} cell", "{0} cells") + $"  •  {button.CurrentLevel}/{button.Data.NumLevels}";
       LayoutFittedSystemText(rank, new Vector2(left, middle + 2), width, 19, locked ? GuiSkin.MutedTextColor : button.IsMaxLevel ? GuiSkin.ConfirmAccent : tab.Accent);
     }

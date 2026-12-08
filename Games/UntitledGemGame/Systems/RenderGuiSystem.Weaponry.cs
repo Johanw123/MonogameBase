@@ -443,7 +443,7 @@ public partial class RenderGuiSystem
   private void DrawWeaponHeading(SpriteBatch batch, Weaponry.Tab tab, Point cursor)
   {
     var heading = PanelNavigationLayout.SelectionHeading;
-    ShipyardLabel(Loc.Upper(Loc.T(tab.Name)), heading, 40, GuiSkin.StatHeadingColor);
+    ShipyardLabel(Loc.T(tab.Name), heading, 40, GuiSkin.StatHeadingColor);
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     DrawCleanHorizDivider(batch, (int)heading.X, PanelNavigationLayout.SelectionSubtitleY + 14, 660, GuiSkin.PanelAccent);
     batch.End();
@@ -456,15 +456,17 @@ public partial class RenderGuiSystem
   {
     var col = Weaponry.ShowcaseColumn;
     int width = WeaponSupportCatalog.All.Length * (WeaponInventorySocket + 40) - 40;
-    ShipyardLabel(Loc.Upper(Loc.T("Weapon modules")), new Vector2(col.X, WeaponBottomTop), 24, GuiSkin.PanelAccent);
+    ShipyardLabel(Loc.T("Weapon modules"), new Vector2(col.X, WeaponBottomTop), 24, GuiSkin.PanelAccent);
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     Color line = weaponDragging && draggedSupportSource >= 0 ? GuiSkin.ConfirmAccent : GuiSkin.PanelAccent;
     DrawCleanHorizDivider(batch, col.X, WeaponBottomTop + 44, Math.Max(width, 560), line);
     batch.End();
     if (!WeaponSupportCatalog.Enabled)
     {
-      ShipyardLabel(Loc.T("Weapon modules are disabled in this version."),
-        new Vector2(col.X, WeaponBottomTop + 80), 24, GuiSkin.MutedTextColor);
+      // Held back: what modules do, then where to get them, like a held-back weapon's tab.
+      float noteY = DrawWrappedText(WeaponSupportCatalog.Preview, new Vector2(col.X, WeaponBottomTop + 76),
+        Math.Max(width, 560), 24, 34, GuiSkin.ButtonTextColor, 3);
+      ShipyardLabel(Demo.HeldBackNote, new Vector2(col.X, noteY + 10), 24, GuiSkin.MutedTextColor);
       return;
     }
     for (int i = 0; i < WeaponSupportCatalog.All.Length; i++)
@@ -727,7 +729,7 @@ public partial class RenderGuiSystem
   {
     var tree = Weaponry.TreeColumn;
     float x = tree.X + 24, width = tree.Width - 48;
-    ShipyardLabel(Loc.T("Upgrade Tree"), new Vector2(x, 360), 46, GuiSkin.StatHeadingColor);
+    ShipyardLabel(Loc.T("Upgrade tree"), new Vector2(x, 360), 46, GuiSkin.StatHeadingColor);
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     DrawCleanHorizDivider(batch, (int)x, 434, (int)width, Color.Lerp(GuiSkin.StatHeadingColor, GuiSkin.PanelAccent, 0.3f) * 0.72f);
     batch.End();
@@ -783,8 +785,7 @@ public partial class RenderGuiSystem
   {
     if (!WeaponSupportCatalog.Enabled)
     {
-      SetWeaponHover(Loc.T("Support socket"), Loc.T("Weapon modules are disabled in this version."),
-        Loc.T("Unavailable"), GuiSkin.MutedTextColor);
+      SetWeaponHover(Loc.T("Support socket"), WeaponSupportCatalog.Preview, Demo.HeldBackNote, GuiSkin.MutedTextColor);
       return;
     }
     SetWeaponHover(WeaponSupportCatalog.Name(module), WeaponSupportCatalog.Description(module),

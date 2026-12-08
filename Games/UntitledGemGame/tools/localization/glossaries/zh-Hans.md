@@ -28,7 +28,7 @@ No spaces between Chinese words. Multipliers keep "x" (3x). Plural keys use one 
 | upgrade | 升级 | upgrade tree = 升级树; run tree = 轮内升级树 |
 | rank | 级 | per rank = 每级 |
 | talent | 天赋 | |
-| tier | 阶 | TIER {0} = 第{0}阶 |
+| tier | 阶 | Tier {0} = 第{0}阶 |
 | capstone | 终极天赋 | |
 | prestige | 声望 | prestige points = 声望点数; meta upgrade tree = 声望升级树 |
 | extract the core / extraction | 提取星核 / 提取 | |

@@ -18,8 +18,6 @@ public partial class RenderGuiSystem
   private bool terminalTargetHasFrame;
   private const float TerminalOpenSeconds = 0.27f;
   private const float TerminalCloseSeconds = 0.21f;
-  private static readonly Color TerminalAmber = new(255, 175, 55);
-  private static readonly Color TerminalGreen = new(70, 235, 145);
   private const int TabAlertSize = 34;
   private const int TabAlertGap = 10;
 
@@ -294,14 +292,10 @@ public partial class RenderGuiSystem
     DrawRectOutline(batch, pixel, bezel, 3, rimHighlight * 0.85f);
     DrawRectOutline(batch, pixel, new Rectangle(bezel.X + 8, bezel.Y + 8, bezel.Width - 16, bezel.Height - 16), 1, accent * 0.22f);
 
-    // Top bezel rail above the navigation tab strip with Synty status LEDs (amber + cyan) and telemetry vents.
+    // Top bezel rail above the navigation tab strip. The casing carries no lights: a lit
+    // mark on this frame would read as a state, and nothing here has one to show.
     var topRail = new Rectangle(panel.X, bezel.Y + 6, panel.Width, strip.Y - bezel.Y - 8);
     batch.Draw(pixel, topRail, new Color(11, 18, 28, 250));
-    batch.Draw(pixel, new Rectangle(topRail.X + 12, topRail.Center.Y - 4, 18, 8), TerminalAmber);
-    batch.Draw(pixel, new Rectangle(topRail.X + 38, topRail.Center.Y - 4, 18, 8), accent);
-    batch.Draw(pixel, new Rectangle(topRail.X + 64, topRail.Center.Y - 4, 10, 8), TerminalGreen * 0.85f);
-    for (int i = 0; i < 12; i++)
-      batch.Draw(pixel, new Rectangle(topRail.Right - 220 + i * 14, topRail.Center.Y - 3, 8, 6), accent * (i < 9 ? 0.35f : 0.15f));
 
     // Side armor gussets flanking the screen.
     int sideY = panel.Y + 48;
@@ -311,32 +305,10 @@ public partial class RenderGuiSystem
     batch.Draw(pixel, new Rectangle(bezel.X + 13, sideY + 32, 4, sideH - 64), accent * 0.24f);
     batch.Draw(pixel, new Rectangle(bezel.Right - 17, sideY + 32, 4, sideH - 64), accent * 0.24f);
 
-    // Bottom hardware console deck (matching SM_Prop_ControlPanel_04's illuminated button strip).
+    // Bottom console deck (the plain strip of SM_Prop_ControlPanel_04).
     var deck = new Rectangle(panel.X, panel.Bottom + 4, panel.Width, bezel.Bottom - panel.Bottom - 12);
     batch.Draw(pixel, deck, new Color(10, 16, 26, 252));
     DrawRectOutline(batch, pixel, deck, 1, accent * 0.25f);
-
-    // Left hardware button bank (amber/cyan/green console switches).
-    Color[] leftButtons = [TerminalAmber, accent, TerminalAmber * 0.85f, TerminalGreen, accent * 0.75f];
-    for (int i = 0; i < leftButtons.Length; i++)
-    {
-      var btn = new Rectangle(deck.X + 24 + i * 52, deck.Center.Y - 7, 38, 14);
-      batch.Draw(pixel, new Rectangle(btn.X - 2, btn.Y - 2, btn.Width + 4, btn.Height + 4), new Color(5, 9, 15, 255));
-      batch.Draw(pixel, btn, leftButtons[i] * 0.85f);
-    }
-
-    // Center optical telemetry bar.
-    int centerBarW = 460;
-    var centerBar = new Rectangle(deck.Center.X - centerBarW / 2, deck.Center.Y - 4, centerBarW, 8);
-    batch.Draw(pixel, centerBar, accent * 0.18f);
-    batch.Draw(pixel, new Rectangle(centerBar.X + 40, centerBar.Y + 2, centerBarW - 80, 4), accent * 0.65f);
-
-    // Right status indicator pips.
-    for (int i = 0; i < 6; i++)
-    {
-      var pip = new Rectangle(deck.Right - 240 + i * 34, deck.Center.Y - 5, 22, 10);
-      batch.Draw(pixel, pip, (i % 2 == 0 ? accent : TerminalAmber) * 0.6f);
-    }
 
     // Corner mounting bolts.
     ReadOnlySpan<Point> bolts =
@@ -482,10 +454,6 @@ public partial class RenderGuiSystem
       var pixel = GuiSkin.Pixel(batch.GraphicsDevice);
       batch.Draw(pixel, badgeRect, new Color(8, 14, 23, 215));
       DrawRectOutline(batch, pixel, badgeRect, 1, accent * 0.32f);
-      float time = BaseGame.Time != null ? (float)BaseGame.Time.TotalGameTime.TotalSeconds : 0f;
-      float blink = 0.65f + 0.35f * MathF.Sin(time * 4.5f);
-      batch.Draw(pixel, new Rectangle(badgeRect.X + 16, badgeRect.Center.Y - 6, 12, 12), TerminalGreen * blink);
-      batch.Draw(pixel, new Rectangle(badgeRect.X + 34, badgeRect.Center.Y - 6, 8, 12), TerminalAmber * 0.85f);
 
       var close = GuiSkin.PanelCloseButtonBounds(frame, size: 56, marginX: 36, marginY: 24);
       GuiSkin.CloseButton(batch, close, accent, close.Contains(cursor));
@@ -496,11 +464,11 @@ public partial class RenderGuiSystem
 
     if (!IsDetached)
     {
-      string badgeText = Loc.T("SHIP TERMINAL  •  TAB TO CLOSE");
+      string badgeText = Loc.T("Ship terminal  •  Tab to close");
       const float badgeFontSize = 21f;
       var badgeMeasure = Measure2(badgeText, Vector2.Zero, badgeFontSize);
       FontManager.RenderFieldFont(SystemFont, badgeText,
-        new Vector2(badgeRect.X + 56, badgeRect.Center.Y - badgeMeasure.Y * 0.5f + 1f),
+        new Vector2(badgeRect.Center.X - badgeMeasure.X * 0.5f, badgeRect.Center.Y - badgeMeasure.Y * 0.5f + 1f),
         GuiSkin.MutedTextColor, Color.Black, badgeFontSize);
     }
 

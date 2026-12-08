@@ -108,15 +108,15 @@ public sealed class GemCollectionMeter
   // English display name, marked for the string table; translate it where shown.
   public static string Name(GemCollectionSource source) => source switch
   {
-    GemCollectionSource.ManualClicks => Loc.N("Manual Clicks"),
+    GemCollectionSource.ManualClicks => Loc.N("Manual clicks"),
     GemCollectionSource.HomeBase => Loc.N("Home Base"),
     GemCollectionSource.Drifter => Loc.N("Drifter"),
     GemCollectionSource.Seeker => Loc.N("Seeker"),
     GemCollectionSource.Prospector => Loc.N("Prospector"),
     GemCollectionSource.TroveHunter => Loc.N("Trove Hunter"),
     GemCollectionSource.Rimrunner => Loc.N("Rimrunner"),
-    GemCollectionSource.CollectorDrones => Loc.N("Collector Drones"),
-    GemCollectionSource.PassiveIncome => Loc.N("Passive Income"),
+    GemCollectionSource.CollectorDrones => Loc.N("Collector drones"),
+    GemCollectionSource.PassiveIncome => Loc.N("Passive income"),
     GemCollectionSource.TractorBelt => Loc.N("Tractor Belt"),
     _ => source.ToString(),
   };
@@ -130,7 +130,7 @@ public sealed class GemCollectionMeter
   // Module methods are named for their module, so they read from its catalog entry.
   private static string OwnName(GemCollectionMethod method) => method switch
   {
-    GemCollectionMethod.ManualClick => Loc.N("Manual Clicks"),
+    GemCollectionMethod.ManualClick => Loc.N("Manual clicks"),
     GemCollectionMethod.TractorBelt => Loc.N("Tractor Belt"),
     GemCollectionMethod.TractorTails => Loc.N("Tractor Tails"),
     GemCollectionMethod.ChainCollection => Loc.N("Chain Collection"),

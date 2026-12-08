@@ -155,7 +155,7 @@ public static class Weaponry
 
   // Weapons that are implemented but held back from this version (still being balanced).
   // Outside dev builds their tab shows in Weaponry with no unlock button, every node reads
-  // "Not available in this version" and the blueprint never counts as unlocked. Dev builds
+  // Demo.HeldBackNote and the blueprint never counts as unlocked. Dev builds
   // (Demo.IsDev) can unlock and use them as normal. Remove a weapon here to release it.
   public static readonly HashSet<MainShipWeapon> UnreleasedWeapons = [MainShipWeapon.Flak];
 
@@ -169,8 +169,7 @@ public static class Weaponry
 
   // Why a weapon can't be had in this build, for its tab and its nodes.
   public static string UnavailableNote(MainShipWeapon weapon)
-    => IsReleased(weapon) && DemoLimits.LocksWeapon(weapon) ? DemoLimits.FullGameNote
-      : Loc.T("Not available in this version");
+    => IsReleased(weapon) && DemoLimits.LocksWeapon(weapon) ? DemoLimits.FullGameNote : Demo.HeldBackNote;
 
   public static string UnavailableNote(string shortName) => UnavailableNote(Tabs[TabOf(shortName)].Weapon);
 

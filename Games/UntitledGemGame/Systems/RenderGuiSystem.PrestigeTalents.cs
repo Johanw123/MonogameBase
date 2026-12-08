@@ -131,14 +131,14 @@ public partial class RenderGuiSystem
     string points = Loc.F("{0} available   •   {1} allocated",
       NumberFormatter.AbbreviateBigNumber(UpgradeManager.Instance.CurrentPrestigePoints),
       NumberFormatter.AbbreviateBigNumber(allocated));
-    DrawPrestigeText(Loc.Upper(points), new Vector2(spineX + 60, 174), GuiSkin.StatHeadingColor, 34);
+    DrawPrestigeText(points, new Vector2(spineX + 60, 174), GuiSkin.StatHeadingColor, 34);
     DrawPrestigeText(TalentsReadOnly
         ? Loc.T("This run's talents. You choose talents between runs, after extracting the core.")
         : Loc.T("Spend points in upper tiers to unlock the tiers below. Each tier you reach grants free rewards. Right-click a talent to unlearn it."),
       new Vector2(spineX, 220), GuiSkin.MutedTextColor, 22);
 
     // Top-right header: Single column heading for Free Rewards (instead of repeating on all 6 rows)
-    DrawPrestigeText(Loc.Upper(Loc.T("Free rewards")), new Vector2(freeHeaderX, 178), FreeAccent, 30);
+    DrawPrestigeText(Loc.T("Free rewards"), new Vector2(freeHeaderX, 178), FreeAccent, 30);
     DrawPrestigeText(Loc.T("Claimed on tier unlock"), new Vector2(freeHeaderX, 220), GuiSkin.MutedTextColor, 21);
 
     for (int index = 0; index < PrestigeTalentLayout.Tiers.Length; index++)
@@ -147,11 +147,11 @@ public partial class RenderGuiSystem
       ulong earlier = PrestigeTalentLayout.SpentPoints(buttons, index);
       bool held = DemoLimits.LocksTier(index);
       bool unlocked = !held && (index == 0 || earlier >= (ulong)tier.RequiredEarlierPoints);
-      string title = Loc.F("TIER {0}", index + 1);
-      string requirement = held ? Loc.T("FULL GAME")
-        : index == 0 ? Loc.T("OPEN")
-        : unlocked ? Loc.F("UNLOCKED  •  {0}/{1}", earlier, tier.RequiredEarlierPoints)
-        : Loc.F("SPEND {0} ABOVE  •  {1}/{0}", tier.RequiredEarlierPoints, earlier);
+      string title = Loc.F("Tier {0}", index + 1);
+      string requirement = held ? Loc.T("Full game")
+        : index == 0 ? Loc.T("Open")
+        : unlocked ? Loc.F("Unlocked  •  {0}/{1}", earlier, tier.RequiredEarlierPoints)
+        : Loc.F("Spend {0} above  •  {1}/{0}", tier.RequiredEarlierPoints, earlier);
       DrawPrestigeText(title, new Vector2(labelX, tier.Y + 12),
         unlocked ? GuiSkin.StatHeadingColor : GuiSkin.MutedTextColor, 28);
       // The demo's next tier lights up once the points for it are spent: this is the wall.
@@ -199,15 +199,15 @@ public partial class RenderGuiSystem
 
       bool claimed = free && button.CurrentLevel > 0;
       string excludedBy = free ? null : PrestigeTalentLayout.ExcludedBy(buttons, button.Data.ShortName);
-      string rank = held ? Loc.T("FULL GAME")
+      string rank = held ? Loc.T("Full game")
         : free
-          ? claimed ? Loc.T("CLAIMED")
-          : PrestigeTalentLayout.IsUnlocked(buttons, button.Data.ShortName) ? Loc.T("AFTER EXTRACTION") : Loc.T("REACH TIER")
+          ? claimed ? Loc.T("Claimed")
+          : PrestigeTalentLayout.IsUnlocked(buttons, button.Data.ShortName) ? Loc.T("After extraction") : Loc.T("Reach tier")
         // The neighbour across an either/or slash needs no name.
         : excludedBy != null && PrestigeTalentLayout.AreEitherOrNeighbours(excludedBy, button.Data.ShortName)
-          ? Loc.T("RULED OUT")
-        : excludedBy != null ? Loc.F("RULED OUT BY {0}", Loc.Upper(Loc.T(buttons[excludedBy].Data.UpgradeDefinition.Name)))
-        : button.IsMaxLevel ? Loc.F("MAX  {0}/{1}", button.CurrentLevel, button.Data.NumLevels)
+          ? Loc.T("Ruled out")
+        : excludedBy != null ? Loc.F("Ruled out by {0}", Loc.T(buttons[excludedBy].Data.UpgradeDefinition.Name))
+        : button.IsMaxLevel ? Loc.F("Max  {0}/{1}", button.CurrentLevel, button.Data.NumLevels)
         : Loc.P((long)button.GetNextLevelCost(), "{0} point", "{0} points") + $"  •  {button.CurrentLevel}/{button.Data.NumLevels}";
       float rankSize = 17f;
       measured = Measure2(rank, Vector2.Zero, rankSize);

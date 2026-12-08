@@ -91,7 +91,7 @@ public partial class RenderGuiSystem
     bool clicked = mouse.WasButtonPressed(MouseButton.Left);
     var keys = KeyboardExtended.GetState();
 
-    // When no popup is open, only the inline "Reveal Discovery" button above Available Modules starts a reveal.
+    // When no popup is open, only the inline "Reveal" button above Available Modules starts a reveal.
     if (revealingModule == ShipModule.None)
     {
       if (ModuleInventory.PendingReveals.Count > 0 && clicked && DiscoveryRevealButton.Contains(SalvageCursor))
@@ -151,46 +151,40 @@ public partial class RenderGuiSystem
   }
 
   // Draws the inline Module Discovery progress strip and direct Reveal button above Available Modules.
+  // With every module found and revealed the strip has nothing left to report and is not drawn:
+  // the count beside "Available modules" already reads "Module collection complete".
   private void DrawInlineModuleDiscovery(SpriteBatch batch, Vector2 cursorPosition)
   {
     int pending = ModuleInventory.PendingReveals.Count;
     bool complete = ModuleInventory.CollectionComplete;
+    if (complete && pending == 0) return;
     float progress = ModuleInventory.DiscoveryThresholdSeconds > 0
       ? (float)Math.Clamp(ModuleInventory.DiscoveryProgressSeconds / ModuleInventory.DiscoveryThresholdSeconds, 0, 1) : 0;
     var rarity = ModuleInventory.DiscoveryRarity;
     Color discoveryAccent = rarity.HasValue ? ModuleRarityColor(rarity.Value) : GuiSkin.PanelAccent;
-    Color socketAccent = pending > 0 ? GuiSkin.ConfirmAccent : complete ? GuiSkin.ConfirmAccent * 0.75f : discoveryAccent;
+    Color socketAccent = pending > 0 ? GuiSkin.ConfirmAccent : discoveryAccent;
 
     var socket = new Rectangle(AvailableLeft, 222, 92, 92);
     int textX = AvailableLeft + 116;
     int barWidth = pending > 0
       ? DiscoveryRevealButton.Left - 36 - textX
       : DiscoveryContentRight - textX;
-    var track = new Rectangle(textX, 264, barWidth, 14);
+    // Waiting modules get a title and the bar only, so the pair sits centred on the socket;
+    // a search has a third line under the bar.
+    int titleY = pending > 0 ? 236 : 222;
+    var track = new Rectangle(textX, titleY + 42, barWidth, 14);
     float time = (float)BaseGame.Time.TotalGameTime.TotalSeconds;
 
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     var pixel = GuiSkin.Pixel(batch.GraphicsDevice);
 
-    if (pending > 0 || !complete)
-    {
-      float spinSpeed = pending > 0 ? 1.15f : 0.45f;
-      GuiSkin.DrawRotatedCentered(batch, "synty_hud_ring_calibration", new Vector2(socket.Center.X, socket.Center.Y),
-        socket.Width + 18, time * spinSpeed, socketAccent * (pending > 0 ? 0.82f : 0.48f));
-    }
-    GuiSkin.DrawHexSocket(batch, socket, socketAccent, active: pending > 0 || complete);
-
-    if (complete && pending == 0)
-    {
-      GuiSkin.DrawHexPip(batch, new Rectangle(socket.Center.X - 14, socket.Center.Y - 14, 28, 28), GuiSkin.ConfirmAccent, true);
-    }
+    float spinSpeed = pending > 0 ? 1.15f : 0.45f;
+    GuiSkin.DrawRotatedCentered(batch, "synty_hud_ring_calibration", new Vector2(socket.Center.X, socket.Center.Y),
+      socket.Width + 18, time * spinSpeed, socketAccent * (pending > 0 ? 0.82f : 0.48f));
+    GuiSkin.DrawHexSocket(batch, socket, socketAccent, active: pending > 0);
 
     batch.Draw(pixel, track, GuiSkin.PanelColor);
-    if (complete && pending == 0)
-    {
-      GuiSkin.ProgressFill(batch, track, 0f, 1f, GuiSkin.ConfirmAccent * 0.65f);
-    }
-    else if (pending > 0 && (complete || progress <= 0f))
+    if (pending > 0 && (complete || progress <= 0f))
     {
       GuiSkin.ProgressFill(batch, track, 0f, 1f, GuiSkin.ConfirmAccent);
     }
@@ -203,51 +197,35 @@ public partial class RenderGuiSystem
     batch.Draw(pixel, new Rectangle(AvailableLeft, 334, AvailableWidth, 1), GuiSkin.BorderColor * 0.28f);
     batch.End();
 
-    if (!(complete && pending == 0))
-    {
-      DrawShipyardLabelCentered(pending > 0 ? "!" : "?", new Vector2(socket.Center.X, socket.Center.Y), 40,
-        pending > 0 ? GuiSkin.ConfirmAccent : discoveryAccent);
-    }
+    DrawShipyardLabelCentered(pending > 0 ? "!" : "?", new Vector2(socket.Center.X, socket.Center.Y), 40,
+      pending > 0 ? GuiSkin.ConfirmAccent : discoveryAccent);
 
     if (pending > 0)
     {
+      // The title says what waits and the button says what to do about it; nothing repeats either.
       string readyTitle = pending == 1
-        ? Loc.T("SEALED MODULE READY TO REVEAL")
-        : Loc.Upper(Loc.P(pending, "{0} sealed module ready to reveal", "{0} sealed modules ready to reveal"));
-      ShipyardLabel(readyTitle, new Vector2(textX, 222), 26, GuiSkin.ConfirmAccent);
+        ? Loc.T("Sealed module found")
+        : Loc.P(pending, "{0} sealed module found", "{0} sealed modules found");
+      ShipyardLabel(readyTitle, new Vector2(textX, titleY), 26, GuiSkin.ConfirmAccent);
 
       if (!complete && progress > 0f)
       {
         string nextTrace = rarity.HasValue
-          ? Loc.F("{0} TRACE • {1}%", ModuleRarityLabel(rarity.Value), (int)MathF.Round(progress * 100))
+          ? Loc.F("{0} trace • {1}%", ModuleRarityName(rarity.Value), (int)MathF.Round(progress * 100))
           : $"{(int)MathF.Round(progress * 100)}%";
         float nextW = Measure2(nextTrace, Vector2.Zero, 21).X;
-        ShipyardLabel(nextTrace, new Vector2(track.Right - nextW, 226), 21, discoveryAccent);
+        ShipyardLabel(nextTrace, new Vector2(track.Right - nextW, titleY + 4), 21, discoveryAccent);
       }
 
-      ShipyardLabel(Loc.T("You found a sealed module. Reveal it to add it to your available modules."),
-        new Vector2(textX, 288), 21, GuiSkin.ButtonTextColor);
-
-      string btnLabel = pending > 1
-        ? Loc.F("Reveal Discovery ({0})", pending)
-        : Loc.T("Reveal Discovery");
       bool btnHover = revealingModule == ShipModule.None && DiscoveryRevealButton.Contains(cursorPosition);
-      DrawHudButton(batch, DiscoveryRevealButton, btnLabel, GuiSkin.ConfirmAccent,
+      DrawHudButton(batch, DiscoveryRevealButton, Loc.T("Reveal"), GuiSkin.ConfirmAccent,
         true, btnHover, 0f, badge: true, confirm: true);
-    }
-    else if (complete)
-    {
-      ShipyardLabel(Loc.T("MODULE DISCOVERY COMPLETE"), new Vector2(textX, 222), 26, GuiSkin.ConfirmAccent);
-      string pct = "100%";
-      float pctW = Measure2(pct, Vector2.Zero, 23).X;
-      ShipyardLabel(pct, new Vector2(track.Right - pctW, 224), 23, GuiSkin.ConfirmAccent);
-      ShipyardLabel(Loc.T("Every module has been discovered"), new Vector2(textX, 288), 21, GuiSkin.MutedTextColor);
     }
     else
     {
       string traceTitle = rarity.HasValue
-        ? Loc.F("{0} MODULE TRACE", ModuleRarityLabel(rarity.Value))
-        : Loc.T("SEARCHING FOR A TRACE");
+        ? Loc.F("{0} module trace", ModuleRarityName(rarity.Value))
+        : Loc.T("Searching for a trace");
       ShipyardLabel(traceTitle, new Vector2(textX, 222), 26, discoveryAccent);
 
       string stage = progress < 0.2f ? Loc.T("Searching the debris")
@@ -307,7 +285,7 @@ public partial class RenderGuiSystem
     GuiSkin.CloseButton(batch, revealCloseBtn, accent, revealCloseBtn.Contains(SalvageCursor));
     batch.End();
 
-    RevealLabel(ready ? Loc.T("MODULE DISCOVERED") : Loc.T("UNKNOWN MODULE RECOVERED"), panel.Y + 32, 32, accent);
+    RevealLabel(ready ? Loc.T("Module discovered") : Loc.T("Unknown module recovered"), panel.Y + 32, 32, accent);
 
     // 2. Holographic rings, scanner reticle, quantum sparks, and breach shockwaves.
     DrawModuleRevealEffects(batch, center, rarity, progress);
@@ -361,10 +339,10 @@ public partial class RenderGuiSystem
     QueueModuleIcon(revealingModule, new Rectangle((int)center.X - iconSize / 2, (int)center.Y - iconSize / 2, iconSize, iconSize));
     FlushIcons(batch, SamplerState.PointClamp);
 
-    string rarityText = ModuleRarityLabel(revealingModule);
+    string rarityText = ModuleRarityName(revealingModule);
     float rarityW = Measure2(rarityText, Vector2.Zero, 26).X;
     RevealLabel(rarityText, panel.Y + 462, 26, accent);
-    RevealLabel(Loc.Upper(Loc.T(ModuleCatalog.Names[(int)revealingModule])), panel.Y + 504, 42, GuiSkin.StatHeadingColor);
+    RevealLabel(Loc.T(ModuleCatalog.Names[(int)revealingModule]), panel.Y + 504, 42, GuiSkin.StatHeadingColor);
 
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
     GuiSkin.DrawHexPip(batch, new Rectangle(panel.Center.X - (int)(rarityW / 2) - 28, panel.Y + 468, 16, 16), accent, true);
@@ -390,14 +368,14 @@ public partial class RenderGuiSystem
 
     if (ModuleInventory.PendingReveals.Count > 1)
     {
-      DrawHudButton(batch, RevealContinue, Loc.F("Reveal Next ({0})", ModuleInventory.PendingReveals.Count - 1),
+      DrawHudButton(batch, RevealContinue, Loc.F("Reveal next ({0})", ModuleInventory.PendingReveals.Count - 1),
         accent, true, RevealContinue.Contains(SalvageCursor), 0, confirm: true);
       DrawHudButton(batch, RevealShipyard, Loc.T("Done"),
         accent, false, RevealShipyard.Contains(SalvageCursor), 0);
     }
     else
     {
-      DrawHudButton(batch, RevealSingleButton, Loc.T("Claim Module"),
+      DrawHudButton(batch, RevealSingleButton, Loc.T("Claim module"),
         accent, true, RevealSingleButton.Contains(SalvageCursor), 0, confirm: true);
     }
   }

@@ -144,9 +144,9 @@ public partial class UntitledGemGameGameScreen
         new Vector2(panel.X + 33 - keyMeasure.X / 2f, panel.Y + 33 - keyMeasure.Y / 2f),
         enabled && unlocked ? Color.White : GuiSkin.MutedTextColor, Color.Black, 24f);
 
-      string status = !unlocked ? Loc.T("LOCKED")
-        : active ? Loc.F("ACTIVE · {0:0.0}s", ManualAbilities.RemainingDuration(i))
-        : ready ? Loc.F("READY · {0:0}s", definition.Cooldown)
+      string status = !unlocked ? Loc.T("Locked")
+        : active ? Loc.F("Active · {0:0.0}s", ManualAbilities.RemainingDuration(i))
+        : ready ? Loc.F("Ready · {0:0}s", definition.Cooldown)
         : Loc.F("{0:0}s cooldown", Math.Ceiling(ManualAbilities.RemainingCooldown(i)));
       float statusWidth = Measure2(status, Vector2.Zero, 20f).X;
 

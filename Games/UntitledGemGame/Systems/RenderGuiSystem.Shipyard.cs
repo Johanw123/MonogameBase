@@ -44,9 +44,6 @@ public partial class RenderGuiSystem
   private static readonly string[] ShipyardNames =
     [Loc.N("Drifter"), Loc.N("Seeker"), Loc.N("Prospector"), Loc.N("Trove Hunter"), Loc.N("Rimrunner")];
 
-  private static readonly string[] ShipyardRoles =
-    ["Class-I Patrol Scout", "Class-II Gem Seeker", "Class-III Cluster Miner", "Class-IV Apex Excavator", "Perimeter Interceptor"];
-
   // Visual positions for each ship type; equipment indices stay tied to their type.
   private static readonly int[] ShipyardTabPositions = [0, 1, 3, 4, 2];
 
@@ -61,7 +58,7 @@ public partial class RenderGuiSystem
   private static Rectangle ModuleSlot(int slot)
     => new(1440, 524 + slot * 172, 148, 148);
 
-  // Inline Reveal Discovery button in the top-right discovery progress section above Available Modules.
+  // Inline Reveal button in the top-right discovery progress section above Available modules.
   private static int DiscoveryContentRight => Math.Min(AvailableLeft + AvailableWidth, ShipyardCloseButton.Left - 24);
   private static Rectangle DiscoveryRevealButton => new(DiscoveryContentRight - 380, 244, 380, 76);
   private static Rectangle DiscoveryTab => DiscoveryRevealButton;
@@ -292,9 +289,7 @@ public partial class RenderGuiSystem
     _ => rarity.ToString()
   };
 
-  private static string ModuleRarityLabel(ModuleRarity rarity) => Loc.Upper(ModuleRarityName(rarity));
-
-  private static string ModuleRarityLabel(ShipModule module) => ModuleRarityLabel(ModuleCatalog.Rarities[(int)module]);
+  private static string ModuleRarityName(ShipModule module) => ModuleRarityName(ModuleCatalog.Rarities[(int)module]);
 
   private static void DrawShipyardShip(SpriteBatch batch, int index, Rectangle bounds)
   {
@@ -458,7 +453,7 @@ public partial class RenderGuiSystem
     if (y + height > ShipyardPanel.Bottom) y = (int)cursor.Y - height - 24;
     y = Math.Max(ShipyardPanel.Top, y);
     Color modColor = ModuleColor(module);
-    DrawTooltipHeader(batch, new Rectangle(x, y, width, height), title, ModuleRarityLabel(module), modColor);
+    DrawTooltipHeader(batch, new Rectangle(x, y, width, height), title, ModuleRarityName(module), modColor);
     for (int i = 0; i < lines.Count; i++)
       ShipyardLabel(lines[i], new Vector2(x + TooltipLayout.Padding,
         y + TooltipLayout.BodyTop + titleExtra + i * TooltipLayout.BodyLineHeight),
@@ -476,7 +471,7 @@ public partial class RenderGuiSystem
     int y = (int)cursor.Y + 32;
     if (y + height > ShipyardPanel.Bottom) y = (int)cursor.Y - height - 24;
     y = Math.Max(ShipyardPanel.Top, y);
-    var title = WrapTooltipText(Loc.F("SLOT {0} / LOCKED", slot + 1),
+    var title = WrapTooltipText(Loc.F("Slot {0} / Locked", slot + 1),
       width - TooltipLayout.Padding * 2, TooltipLayout.TitleSize);
     DrawTooltipHeader(batch, new Rectangle(x, y, width, height), title, null, GuiSkin.LockedTextColor);
     ShipyardLabel(Loc.T("Module Bays"),
@@ -550,7 +545,8 @@ public partial class RenderGuiSystem
     return (currentSpeed, speedBonus, currentCapacity, capacityBonus, currentFuel, fuelBonus, currentRange, rangeBonus, strategy);
   }
 
-  private void DrawWrappedText(string text, Vector2 pos, float width, float fontSize, float lineStep, Color color, int maxLines = 4)
+  // Returns the y under the last line drawn, for whatever follows the text.
+  private float DrawWrappedText(string text, Vector2 pos, float width, float fontSize, float lineStep, Color color, int maxLines = 4)
   {
     string line = "";
     int drawn = 0;
@@ -562,13 +558,17 @@ public partial class RenderGuiSystem
         ShipyardLabel(line, pos, fontSize, color);
         pos.Y += lineStep;
         drawn++;
-        if (drawn >= maxLines) return;
+        if (drawn >= maxLines) return pos.Y;
         line = word;
       }
       else line = next;
     }
     if (line.Length > 0 && drawn < maxLines)
+    {
       ShipyardLabel(line, pos, fontSize, color);
+      pos.Y += lineStep;
+    }
+    return pos.Y;
   }
 
   // Panel dividers use plain strokes without ornamental dots.
@@ -657,21 +657,24 @@ public partial class RenderGuiSystem
 
     string shipName = Loc.T(ShipyardNames[selectedShipyardTab]);
 
-    // Clean Elden-Ring style Ship Title + Role subtitle with trailing divider line
-    ShipyardLabel(Loc.Upper(shipName), PanelNavigationLayout.SelectionHeading, 40, GuiSkin.StatHeadingColor);
-    string roleText = UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab)
-      ? ShipyardRoles[selectedShipyardTab] : Loc.T("SHIP LOCKED");
-    ShipyardLabel(roleText, new Vector2(PanelNavigationLayout.SelectionHeading.X, PanelNavigationLayout.SelectionSubtitleY), 23,
-      UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab) ? GuiSkin.MutedTextColor : GuiSkin.LockedTextColor);
-    int roleW = (int)Measure2(roleText, Vector2.Zero, 23).X;
+    // The ship's name over a divider, as in Weaponry. A locked ship says so at the start of that line.
+    ShipyardLabel(shipName, PanelNavigationLayout.SelectionHeading, 40, GuiSkin.StatHeadingColor);
+    int dividerInset = 0;
+    if (!UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab))
+    {
+      string locked = Loc.T("Ship locked");
+      ShipyardLabel(locked, new Vector2(PanelNavigationLayout.SelectionHeading.X, PanelNavigationLayout.SelectionSubtitleY), 23,
+        GuiSkin.LockedTextColor);
+      dividerInset = (int)Measure2(locked, Vector2.Zero, 23).X + 44;
+    }
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
-    DrawCleanHorizDivider(batch, (int)PanelNavigationLayout.SelectionHeading.X + roleW + 44,
-      PanelNavigationLayout.SelectionSubtitleY + 14, Math.Max(120, 660 - roleW), GuiSkin.PanelAccent);
+    DrawCleanHorizDivider(batch, (int)PanelNavigationLayout.SelectionHeading.X + dividerInset,
+      PanelNavigationLayout.SelectionSubtitleY + 14, Math.Max(120, 704 - dividerInset), GuiSkin.PanelAccent);
     batch.End();
 
     if (!UpgradeManager.Instance.IsHarvesterDiscovered(selectedShipyardTab))
     {
-      DrawShipyardLabelCentered(Loc.T("SHIP LOCKED"), new Vector2(outer.Center.X, outer.Y + 520), 40, GuiSkin.LockedTextColor);
+      DrawShipyardLabelCentered(Loc.T("Ship locked"), new Vector2(outer.Center.X, outer.Y + 520), 40, GuiSkin.LockedTextColor);
       DrawShipyardLabelCentered(Loc.F("Unlock {0} in the upgrade tree to access its modules.", shipName),
         new Vector2(outer.Center.X, outer.Y + 600), 30, GuiSkin.ButtonTextColor);
       DrawShipyardLabelCentered(Loc.T("Once discovered, this ship remains available here after prestige."),
@@ -745,8 +748,8 @@ public partial class RenderGuiSystem
       }
     }
 
-    // 5. Right Side: "Available Modules" Heading + Clean Horizontal Divider Line + Unboxed Hex Module Grid
-    ShipyardLabel(Loc.T("Available Modules"), new Vector2(AvailableLeft, 360), 46, GuiSkin.StatHeadingColor);
+    // 5. Right Side: "Available modules" Heading + Clean Horizontal Divider Line + Unboxed Hex Module Grid
+    ShipyardLabel(Loc.T("Available modules"), new Vector2(AvailableLeft, 360), 46, GuiSkin.StatHeadingColor);
     string collCount = ModuleInventory.CollectionComplete && ModuleInventory.PendingReveals.Count == 0
       ? Loc.T("Module collection complete")
       : Loc.F("Module collection ({0}/{1})", ModuleInventory.RevealedCount, ModuleCatalog.Names.Length - 1);
@@ -804,21 +807,21 @@ public partial class RenderGuiSystem
     batch.End();
 
     // Bottom Column 1 (X = 240 .. 736): Live Ship Stats with Bonuses
-    ShipyardLabel(Loc.Upper(Loc.T("Ship stats")), new Vector2(240, bottomTop), 24, GuiSkin.PanelAccent);
+    ShipyardLabel(Loc.T("Ship stats"), new Vector2(240, bottomTop), 24, GuiSkin.PanelAccent);
 
     DrawCleanStatRow(batch, new Rectangle(240, bottomTop + 68, 496, 50),
-      Loc.Upper(Loc.T("Speed:")), $"{speed:0}", Loc.T("units/s"), GuiSkin.PanelAccent, speedBonus);
+      Loc.T("Speed:"), $"{speed:0}", Loc.T("units/s"), GuiSkin.PanelAccent, speedBonus);
     DrawCleanStatRow(batch, new Rectangle(240, bottomTop + 136, 496, 50),
-      Loc.Upper(Loc.T("Cargo:")), $"{capacity:0}", Loc.T("gems"), GuiSkin.ConfirmAccent, capacityBonus);
+      Loc.T("Cargo:"), $"{capacity:0}", Loc.T("gems"), GuiSkin.ConfirmAccent, capacityBonus);
     DrawCleanStatRow(batch, new Rectangle(240, bottomTop + 204, 496, 50),
-      Loc.Upper(Loc.T("Fuel:")), $"{fuel:0}", "", GuiSkin.UpgradeAccent, fuelBonus);
+      Loc.T("Fuel:"), $"{fuel:0}", "", GuiSkin.UpgradeAccent, fuelBonus);
     DrawCleanStatRow(batch, new Rectangle(240, bottomTop + 272, 496, 50),
-      Loc.Upper(Loc.T("Range:")), $"{range:0}", Loc.T("units"), GuiSkin.RareRarity, rangeBonus);
+      Loc.T("Range:"), $"{range:0}", Loc.T("units"), GuiSkin.RareRarity, rangeBonus);
 
     ShipyardLabel(Loc.T("Includes upgrades, signals, and equipped modules"), new Vector2(240, bottomTop + 340), 20, GuiSkin.MutedTextColor);
 
     // Bottom Column 2 (X = 824 .. 1760): Gem Targeting Protocol
-    ShipyardLabel(Loc.Upper(Loc.T("Gem targeting")), new Vector2(824, bottomTop), 24, GuiSkin.PanelAccent);
+    ShipyardLabel(Loc.T("Gem targeting"), new Vector2(824, bottomTop), 24, GuiSkin.PanelAccent);
 
     DrawWrappedText(strategy, new Vector2(824, bottomTop + 68), 900, 26, 38, GuiSkin.ButtonTextColor, 3);
     ShipyardLabel($"{Loc.T("Modules apply to every ship of this type")}. {Loc.T("Changes apply on the next trip.")}",

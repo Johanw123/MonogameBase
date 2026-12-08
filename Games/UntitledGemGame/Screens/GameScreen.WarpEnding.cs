@@ -320,7 +320,7 @@ public partial class UntitledGemGameGameScreen
 
     float x = panel.X + 80;
     float width = panel.Width - 160;
-    DrawFittedHudText(Loc.T("YOU ESCAPED"), new Vector2(x, panel.Y + 64), width, 30f, Color.LightCyan);
+    DrawFittedHudText(Loc.T("You escaped"), new Vector2(x, panel.Y + 64), width, 30f, Color.LightCyan);
     DrawFittedHudText(Loc.T("Thanks for playing!"), new Vector2(x, panel.Y + 124), width, 72f, Color.White);
     DrawFittedHudText(Loc.T("The core powered your repaired warp drive."), new Vector2(x, panel.Y + 252), width, 36f, GuiSkin.ButtonTextColor);
     DrawFittedHudText(Loc.T("You escaped the black hole and broke free of the time loop."), new Vector2(x, panel.Y + 306), width, 36f, GuiSkin.ButtonTextColor);
@@ -329,7 +329,7 @@ public partial class UntitledGemGameGameScreen
     for (int i = 0; i < 2; i++)
     {
       var button = EndingButton(i);
-      DrawFittedHudText(i == 0 ? Loc.T("Main Menu") : Loc.T("Continue Playing"),
+      DrawFittedHudText(i == 0 ? Loc.T("Main menu") : Loc.T("Continue playing"),
         new Vector2(button.X + 28, button.Y + 28), button.Width - 56, 36f, Color.White);
     }
   }

@@ -102,7 +102,7 @@
     <Variable>
       <Type>string</Type>
       <Name>ButtonExitMainMenu.Text</Name>
-      <Value xsi:type="xsd:string">Exit to Main Menu</Value>
+      <Value xsi:type="xsd:string">Exit to main menu</Value>
       <SetsValue>true</SetsValue>
     </Variable>
     <Variable>

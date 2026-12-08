@@ -20,9 +20,9 @@ public partial class UntitledGemGameGameScreen
       : DamagePerMinute / CoreFracture.Threshold(m_gameState.CoreFractures);
     double prestige = m_gameState.PrestigeEcho + m_gameState.PrestigeProgress;
     DrawWakeBar(ship + new Vector2(-260, -28), core,
-      shell ? Loc.T("SHELL") : Loc.T("CORE SHATTER"), FractureColor);
+      shell ? Loc.T("Shell") : Loc.T("Core shatter"), FractureColor);
     DrawWakeBar(ship + new Vector2(-260, 28), prestige,
-      Loc.T("PRESTIGE"), PrestigePointColor);
+      Loc.T("Prestige"), PrestigePointColor);
   }
 
   private void DrawWakeBar(Vector2 center, double progress, string label, Color color)
@@ -41,7 +41,8 @@ public partial class UntitledGemGameGameScreen
     if (fill > 0)
       m_shapeBatch.FillRectangle(start, new Vector2(width * fill, height), color * 0.85f);
     m_shapeBatch.End();
-    DrawCenteredNotification(label, center.X, center.Y - 23, 14f,
+    // 16, not 14: the labels are lower-case now, and their letters would shrink by a quarter.
+    DrawCenteredNotification(label, center.X, center.Y - 23, 16f,
       color * 0.8f, Color.Black);
   }
 }

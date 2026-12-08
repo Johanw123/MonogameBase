@@ -10,6 +10,8 @@ public static class WeaponSupportCatalog
   // Disabled for this playtest/demo version; keep sockets visible in Weaponry.
   public static bool Enabled => false;
   public const int SlotsPerMount = 3;
+  // What the padlocked sockets are for, shown while modules are held back (three is SlotsPerMount).
+  public static string Preview => Loc.T("Each mount takes three modules that add fire rate or fire power to its weapon.");
   public static readonly WeaponSupportModule[] All =
     [WeaponSupportModule.Accelerator, WeaponSupportModule.Payload, WeaponSupportModule.Overcharger];
   public static string Name(WeaponSupportModule module) => module switch

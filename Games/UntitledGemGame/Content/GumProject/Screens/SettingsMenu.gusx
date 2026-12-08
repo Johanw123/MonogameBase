@@ -119,7 +119,7 @@
     <Variable>
       <Type>string</Type>
       <Name>CheckBoxFixedTimeStep.Text</Name>
-      <Value xsi:type="xsd:string">Locked Framerate</Value>
+      <Value xsi:type="xsd:string">Locked framerate</Value>
       <SetsValue>true</SetsValue>
     </Variable>
     <Variable>
@@ -559,7 +559,7 @@
     <Variable>
       <Type>string</Type>
       <Name>TextInstance1.Text</Name>
-      <Value xsi:type="xsd:string">Music Volume</Value>
+      <Value xsi:type="xsd:string">Music volume</Value>
       <SetsValue>true</SetsValue>
     </Variable>
     <Variable>
@@ -577,7 +577,7 @@
     <Variable>
       <Type>string</Type>
       <Name>TextInstance2.Text</Name>
-      <Value xsi:type="xsd:string">SFX Volume</Value>
+      <Value xsi:type="xsd:string">SFX volume</Value>
       <SetsValue>true</SetsValue>
     </Variable>
     <Variable>
