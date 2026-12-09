@@ -71,10 +71,18 @@ public class Builder : ContentBuilder
     contentCollection.IncludeCopy<WildcardRule>("Fonts/*.ttf");
     contentCollection.IncludeCopy<WildcardRule>("Fonts/GeneratedFonts/*.*");
 
+#if WEB
+    // Shaders are compiled by web/ShaderBuilder. The browser also needs the Asian faces
+    // and every translation, which the desktop game reads from its install folder.
+    contentCollection.IncludeCopy<WildcardRule>("Fonts/*.otf");
+    contentCollection.IncludeCopy<WildcardRule>("Fonts/Licenses/*");
+    contentCollection.IncludeCopy<WildcardRule>("Localization/*.json");
+#else
     if (OperatingSystem.IsWindows())
     {
       contentCollection.Include<WildcardRule>("Shaders/*.fx");
     }
+#endif
 
     // The radio decodes its own Ogg stems onto one shared PCM clock. Ship only
     // prepared files, not the purchased WAV masters, intros or trailer cuts.

@@ -488,7 +488,7 @@ public partial class AudioManager
     if (m_disableSound)
       return;
 
-#if !KNI_WEB
+#if !WEB
     // Recorded runs leave music out of the footage; the editor adds it later.
     if (!UntitledGemGame.Capture.RunRecording.Active)
 #endif
@@ -546,7 +546,7 @@ public partial class AudioManager
   public void Update(GameTime gameTime, bool musicInMenu, bool musicPaused = false)
   {
     m_soundManager.MasterVolume = m_settings?.SfxVolume ?? 0f;
-#if KNI_WEB
+#if WEB
     if (!UntitledGemGame.Web.WebBootstrap.AudioActivated) return;
 #endif
     bool previewing = GameMain.VolumeSliderHeld;

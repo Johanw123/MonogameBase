@@ -37,7 +37,7 @@ public partial class RenderGuiSystem
   {
     get
     {
-#if !KNI_WEB
+#if !WEB
       if (UntitledGemGame.Capture.CaptureSession.Active) return GameInput.UiCursor;
       if (IsDetached)
         return Vector2.Transform(GameInput.Mouse.Position.ToVector2(), popout.InputTransform());

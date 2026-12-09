@@ -76,7 +76,7 @@ namespace UntitledGemGame
       {
         if (m_instance?._settings == null) return;
         m_instance._settings.DamagePanelOpen = value;
-#if !KNI_WEB
+#if !WEB
         // Capture sessions stage their own settings; never write over the player's.
         if (Capture.CaptureSession.Active) return;
 #endif
@@ -91,7 +91,7 @@ namespace UntitledGemGame
       {
         if (m_instance?._settings == null) return;
         m_instance._settings.CollectionPanelOpen = value;
-#if !KNI_WEB
+#if !WEB
         // Capture sessions stage their own settings; never write over the player's.
         if (Capture.CaptureSession.Active) return;
 #endif
@@ -105,13 +105,13 @@ namespace UntitledGemGame
     protected override bool ShouldCaptureTextInput => PlaytestFeedback.IsOpen || SoundEffectsLabCapturesInput;
 
     internal static bool SoundEffectsLabCapturesInput =>
-#if !KNI_WEB
+#if !WEB
       m_instance?.soundEffectsLab?.CapturesInput == true || (Demo.IsDev && DebugGuiSprites.CapturesInput);
 #else
       false;
 #endif
 
-#if !KNI_WEB
+#if !WEB
     private DebugSoundEffects soundEffectsLab;
     internal static void OpenSoundEffectsLab()
     {
@@ -125,7 +125,7 @@ namespace UntitledGemGame
 
     static GameMain()
     {
-#if !KNI_WEB
+#if !WEB
       UpgradePopoutWindow.ConfigureTransparency();
 #endif
     }
@@ -133,7 +133,7 @@ namespace UntitledGemGame
     public GameMain()
     {
       Exiting += CloseUpgradePopout;
-#if !KNI_WEB
+#if !WEB
       if (Capture.CaptureSession.Active)
       {
         // Offscreen capture: fixed window, no frame limiting, never reads or writes Settings.json.
@@ -178,26 +178,10 @@ namespace UntitledGemGame
 #endif
 
       Init("UntitledGemGame", width, height, targetFps: 120.0f, fixedTimeStep: isFixedTimeStep, fullscreen: isFullscreen, isBorderless);
-#if KNI_WEB
-      // KNI's HiDef profile caps shader metadata at SM3. Our browser effects
-      // use SM4 metadata, supported by its WebGL2 FL10_0 device profile.
-      _graphics.GraphicsProfile = GraphicsProfile.FL10_0;
-#else
       // BaseGame creates the device with VSync off; apply the player's setting (on by default)
       // before the device exists. The settings checkbox changes it while running.
       _graphics.SynchronizeWithVerticalRetrace = _settings.IsVSync;
-#endif
     }
-
-#if KNI_WEB
-    internal void ResizeBrowser(int width, int height)
-    {
-      if (_graphics.PreferredBackBufferWidth == width && _graphics.PreferredBackBufferHeight == height) return;
-      _graphics.PreferredBackBufferWidth = width;
-      _graphics.PreferredBackBufferHeight = height;
-      _graphics.ApplyChanges();
-    }
-#endif
 
     private bool returnToMainMenuPending;
     private bool initialMenuPending;
@@ -206,7 +190,7 @@ namespace UntitledGemGame
 
     protected override void LoadContent()
     {
-#if KNI_WEB
+#if WEB
       FontManager.InitFontManager(GraphicsDevice);
 #endif
       base.LoadContent();
@@ -217,13 +201,13 @@ namespace UntitledGemGame
     protected override void Initialize()
     {
       m_instance = this;
-#if !KNI_WEB
+#if !WEB
       sealWindowAlpha = UpgradePopoutWindow.UsesTransparentSurfaces;
 #endif
 
       base.Initialize();
       PlaytestFeedback.BindWindow(Window);
-#if !KNI_WEB
+#if !WEB
       if (!Capture.CaptureSession.Active)
       {
         soundEffectsLab = new DebugSoundEffects(Window);
@@ -265,6 +249,9 @@ namespace UntitledGemGame
 
       Loc.SetLanguage(Loc.Resolve(_settings.Language, PlatformServices.GameLanguage));
 
+#if WEB
+      Web.WebBootstrap.InstallGumFiles();
+#endif
       GumProject = GumService.Default.Initialize(
         this,
         "GumProject/BeyondTheBelt.gumx");
@@ -329,7 +316,7 @@ namespace UntitledGemGame
       m_comboBoxResolution = m_settingsMenu.GetChildByNameRecursively("ComboBoxResolution") as DefaultFromFileComboBoxRuntime;
       m_comboBoxResolution.FormsControl.ListBox.VisualTemplate = new VisualTemplate(() =>
         GumProject.GetComponentSave("Controls/ListBoxItem").ToGraphicalUiElement());
-#if !KNI_WEB
+#if !WEB
       var uniqueResolutions = GraphicsDevice.Adapter.SupportedDisplayModes
           .ToArray()
           .Select(m => new { m.Width, m.Height })
@@ -394,7 +381,7 @@ namespace UntitledGemGame
       m_checkboxBorderless.Click += OnBorderlessCheckboxClicked;
       m_checkboxVSync.Click += OnVSyncCheckboxClicked;
       m_checkboxFixedTimeStep.Click += OnFixedTimeStepCheckboxClicked;
-#if KNI_WEB
+#if WEB
       m_comboBoxResolution.FormsControl.ListBox.Items.Add($"{Web.WebBootstrap.CanvasWidth} x {Web.WebBootstrap.CanvasHeight}");
       m_comboBoxResolution.FormsControl.SelectedIndex = 0;
       m_comboBoxResolution.FormsControl.IsEnabled = false;
@@ -420,7 +407,7 @@ namespace UntitledGemGame
 
         RefreshSettingsGuiValues();
 
-#if !KNI_WEB
+#if !WEB
         OnResolutionChanged(this, null);
 #else
         IsFixedTimeStep = _settings.IsFixedTimeStep;
@@ -464,7 +451,7 @@ namespace UntitledGemGame
         SwapMenu("CreditsMenu");
       };
 
-#if !KNI_WEB
+#if !WEB
       m_comboBoxResolution.FormsControl.IsEnabled = true;
       m_checkboxBorderless.FormsControl.IsEnabled = _settings.IsFullscreen;
 #endif
@@ -474,7 +461,7 @@ namespace UntitledGemGame
       ApplyResolutionChanged();
     }
 
-#if !KNI_WEB
+#if !WEB
     internal ScreenManager CaptureScreens => _screenManager;
 #endif
 
@@ -660,7 +647,7 @@ namespace UntitledGemGame
       m_checkboxVSync.FormsControl.IsChecked = settings.IsVSync;
       m_checkboxFixedTimeStep.FormsControl.IsChecked = settings.IsFixedTimeStep;
 
-#if !KNI_WEB
+#if !WEB
       var uniqueResolutions = GraphicsDevice.Adapter.SupportedDisplayModes
           .ToArray()
           .Select(m => new { m.Width, m.Height })
@@ -903,14 +890,14 @@ namespace UntitledGemGame
 
     protected override void Update(GameTime gameTime)
     {
-#if !KNI_WEB
+#if !WEB
       if (Capture.CaptureSession.Active)
         gameTime = captureTime = Capture.CaptureSession.BeginUpdate(this);
 #endif
       MenuTerminalTransition.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
       PlaytestFeedback.RecordSessionTime(gameTime);
       PlatformServices.Update();
-#if !KNI_WEB
+#if !WEB
       soundEffectsLab?.Update();
 #endif
       if (initialMenuPending && startupFrameDrawn)
@@ -931,7 +918,7 @@ namespace UntitledGemGame
         LoadInitialScreen(_screenManager);
       }
 
-#if !KNI_WEB
+#if !WEB
       TweenHelper.UpdateSetup(gameTime);
       Capture.RunRecording.EndFrame();
       if (Capture.RunRecording.QuitRequested) Exit();
@@ -1034,19 +1021,26 @@ namespace UntitledGemGame
         GumService.Default.CanvasHeight - list.Height - 24) - (list.Parent?.AbsoluteTop ?? 0);
     }
 
-#if !KNI_WEB
+#if WEB
+    // The browser canvas has an alpha channel, and the page shows through where it is not opaque.
+    private const bool sealWindowAlpha = true;
+#else
     private bool sealWindowAlpha;
-    private BlendState opaqueWindowAlpha;
 #endif
+    private BlendState opaqueWindowAlpha;
 
-#if !KNI_WEB
+#if !WEB
     // Draw-time animation must follow the capture clock, not the wall clock.
     private GameTime captureTime;
 #endif
 
     protected override void Draw(GameTime gameTime)
     {
-#if !KNI_WEB
+#if WEB
+      // Once per browser frame: loading messages, save persistence.
+      Web.WebBootstrap.EndFrame();
+#endif
+#if !WEB
       if (Capture.CaptureSession.Active && captureTime != null)
         gameTime = captureTime;
       if (Capture.CaptureSession.Active)
@@ -1073,7 +1067,6 @@ namespace UntitledGemGame
       GuiThemeRuntime.Refresh();
       VisualEffects.Prepare(gameTime, BaseGame.BoxingViewportAdapter.VirtualWidth, BaseGame.BoxingViewportAdapter.VirtualHeight);
       base.Draw(gameTime);
-#if !KNI_WEB
       if (sealWindowAlpha)
       {
         // EGL transparency is enabled for SDL's whole video backend. Preserve
@@ -1093,6 +1086,7 @@ namespace UntitledGemGame
         _spriteBatch.End();
         GraphicsDevice.Viewport = viewport;
       }
+#if !WEB
       if (Capture.CaptureSession.Active)
         Capture.CaptureSession.EndDraw(this);
 #endif
@@ -1101,10 +1095,10 @@ namespace UntitledGemGame
     private void CloseUpgradePopout(object sender, EventArgs args)
     {
       AudioManager.Instance.StopMusic();
-#if !KNI_WEB
+      opaqueWindowAlpha?.Dispose();
+#if !WEB
       RenderGuiSystem.Instance?.DockUpgrades();
       popoutBatch?.Dispose();
-      opaqueWindowAlpha?.Dispose();
       soundEffectsLab?.Dispose();
 #endif
     }
@@ -1115,7 +1109,7 @@ namespace UntitledGemGame
     {
       // Uses its own render target, so it runs while the just-cleared HUD target is still empty.
       RenderGuiSystem.Instance?.PrepareShipShowcase(GraphicsDevice);
-#if KNI_WEB
+#if WEB
       // The HUD is drawn into a render target, whose viewport can differ from
       // the startup window and change when the browser resizes.
       var textRenderer = FontManager.GetTextRenderer(nameof(ContentDirectory.Fonts.Roboto_Regular_ttf));
@@ -1125,7 +1119,7 @@ namespace UntitledGemGame
         textRenderer.UseScreenSpace = false;
       }
 #endif
-#if !KNI_WEB
+#if !WEB
       if (RenderGuiSystem.Instance?.IsDetached == true)
       {
         popoutBatch ??= new SpriteBatch(GraphicsDevice);
@@ -1134,7 +1128,7 @@ namespace UntitledGemGame
 #endif
       PositionResolutionDropdown();
       PositionResolutionDropdown(m_comboBoxLanguage);
-#if KNI_WEB
+#if WEB
       using (Web.WebHudRenderScope.Begin())
 #endif
       {
@@ -1148,7 +1142,7 @@ namespace UntitledGemGame
     {
       _imGuiRenderer.BeginLayout(gameTime);
       ImGuiContent?.Invoke();
-#if !KNI_WEB
+#if !WEB
       soundEffectsLab?.Draw();
       if (Demo.IsDev)
       {

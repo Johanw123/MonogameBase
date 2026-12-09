@@ -115,12 +115,18 @@ namespace JapeFramework
 
     public BaseGame()
     {
+#if WEB
+      Content = new WebContentManager(Services);
+#endif
       _screenManager = new ScreenManager();
       Components.Add(_screenManager);
     }
 
     public BaseGame(string gameName, int bufferWidht = 1920, int bufferHeight = 1080, float targetFps = 60.0f, bool fixedTimeStep = true, bool fullscreen = false)
     {
+#if WEB
+      Content = new WebContentManager(Services);
+#endif
       _screenManager = new ScreenManager();
       Components.Add(_screenManager);
       Init(gameName, bufferWidht, bufferHeight, targetFps, fixedTimeStep, fullscreen);
@@ -136,8 +142,15 @@ namespace JapeFramework
       //VirtualWidthGui = bufferWidht * HudScaler;
       //VirtualHeightGui = bufferHeight * HudScaler;
 
+#if WEB
+      // The browser renders the world and HUD targets at 1080p; HUD layout and
+      // input stay in the same 4K virtual coordinates as desktop.
+      VirtualWidth = 1920;
+      VirtualHeight = 1080;
+#else
       VirtualWidth = 3840;
       VirtualHeight = 2160;
+#endif
 
       // VirtualWidthGui = 3840;
       // VirtualHeightGui = 2160;
@@ -146,8 +159,13 @@ namespace JapeFramework
       // VirtualHeight = 1620;
 
 
+#if WEB
+      VirtualWidthGui = 3840;
+      VirtualHeightGui = 2160;
+#else
       VirtualWidthGui = VirtualWidth;
       VirtualHeightGui = VirtualHeight;
+#endif
 
 
       // if (fullscreen)
@@ -196,7 +214,11 @@ namespace JapeFramework
       );
 
       _renderTargetHud?.Dispose();
+#if WEB
+      _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui / 2, VirtualHeightGui / 2, false, SurfaceFormat, DepthFormat);
+#else
       _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui, VirtualHeightGui, UseHudMipMaps, SurfaceFormat, DepthFormat);
+#endif
 
       SetVirtualResolution(width, height);
       // HudCamera = new OrthographicCamera(BoxingViewportAdapterGui);
@@ -328,7 +350,7 @@ namespace JapeFramework
 
       // if (supportImGui)
       {
-#if !KNI_WEB
+#if !WEB
         _imGuiRenderer = new ImGuiRenderer(this);
         _imGuiRenderer.RebuildFontAtlas();
 #endif
@@ -339,7 +361,11 @@ namespace JapeFramework
 
       // _renderTarget = new RenderTarget2D(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, true, SurfaceFormat, DepthFormat);
       _renderTargetImgui = new RenderTarget2D(GraphicsDevice, rtWidth, rtHeight, false, SurfaceFormat, DepthFormat);
+#if WEB
+      _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui / 2, VirtualHeightGui / 2, false, SurfaceFormat, DepthFormat);
+#else
       _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui, VirtualHeightGui, UseHudMipMaps, SurfaceFormat, DepthFormat);
+#endif
 
       renderTarget1 = new RenderTarget2D(GraphicsDevice, rtWidth, rtHeight, false, SurfaceFormat, DepthFormat);
       renderTarget2 = new RenderTarget2D(GraphicsDevice, rtWidth, rtHeight, false, SurfaceFormat, DepthFormat);
@@ -363,7 +389,7 @@ namespace JapeFramework
     {
       _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-#if !KNI_WEB
+#if !WEB
       FontManager.InitFontManager(GraphicsDevice);
 #endif
 
@@ -379,10 +405,13 @@ namespace JapeFramework
 
       LoadInitialScreen(_screenManager);
 
-#if !KNI_WEB
-      var pp = GraphicsDevice.PresentationParameters;
       bloom = new Bloom(GraphicsDevice, _spriteBatch);
-      bloom.LoadContent(Content, pp);
+#if WEB
+      // The canvas follows the page and can change size at any time, while the scene is
+      // always drawn at the same size. Bloom works from the scene so it looks the same.
+      bloom.LoadContent(renderTarget1.Width, renderTarget1.Height);
+#else
+      bloom.LoadContent(Content, GraphicsDevice.PresentationParameters);
 #endif
 
       // var fx = AssetManager.LoadAsync<Effect>("JFContent/Shaders/Slug/SlugShader.fx", true);
@@ -441,7 +470,7 @@ namespace JapeFramework
 
     private void DrawTextCenter(SpriteBatch spriteBatch, string text)
     {
-#if !KNI_WEB
+#if !WEB
       var font = FontManager.GetDefaultFont(150);
       var text_size = font.MeasureString(text);
       var pos_x = GraphicsDevice.Viewport.Width / 2.0f - text_size.X / 2.0f;
@@ -524,7 +553,6 @@ namespace JapeFramework
         _spriteBatch.End();
       }
 
-#if !KNI_WEB
       if (DrawBlurFilter)
       {
         var width = GraphicsDevice.Viewport.Width;
@@ -535,7 +563,6 @@ namespace JapeFramework
       //{
       //  m_fastBlurFilter.Draw(_spriteBatch, renderTarget2, viewMatrix);
       //}
-#endif
 
       if (DimmingFactor is > 0.0f and <= 1.0f)
       {
@@ -573,7 +600,7 @@ namespace JapeFramework
       DrawFramerate(drawStart, updateMilliseconds);
     }
 
-#if KNI_WEB
+#if WEB
     public bool ShouldDrawImGui => false;
 #else
     public bool ShouldDrawImGui => DrawImGuiEnabled && IsImGuiSPlatformSupported;
@@ -615,7 +642,7 @@ namespace JapeFramework
 
     private void DrawLoadingAssets()
     {
-#if !KNI_WEB
+#if !WEB
       if (!showLoadingScreen && AssetManager.IsLoadingContent())
       {
 
@@ -652,7 +679,7 @@ namespace JapeFramework
 
     private void DrawFramerate(long drawStart, double updateMilliseconds)
     {
-#if !KNI_WEB
+#if !WEB
       if (!m_draw_framerate || _performanceView == 0 || !ShouldDrawFramerateCounter) return;
       long now = Stopwatch.GetTimestamp();
       var metrics = GraphicsDevice.Metrics; // Snapshot before the overlay adds its own draws.

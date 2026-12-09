@@ -77,7 +77,7 @@ public static partial class GuiSkin
   internal static IEnumerable<bool> PreloadSteps(GraphicsDevice device)
   {
     EnsureInitialized();
-#if !KNI_WEB
+#if !WEB
     var folder = System.IO.Path.Combine(AppContext.BaseDirectory, "Content", "Menu");
     if (System.IO.Directory.Exists(folder))
       foreach (var file in System.IO.Directory.EnumerateFiles(folder, "*.png"))
@@ -108,7 +108,7 @@ public static partial class GuiSkin
       }
       return texture;
     }
-    using var stream = TitleContainer.OpenStream("Content/Menu/" + name + ".png");
+    using var stream = JapeFramework.TitleFiles.OpenStream("Content/Menu/" + name + ".png");
     texture = Texture2D.FromStream(device, stream);
     // Gum consumes the original straight-alpha PNGs. SpriteBatch's normal HUD
     // blend is premultiplied, so retain a separate converted texture for it.

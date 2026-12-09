@@ -1481,7 +1481,7 @@ namespace UntitledGemGame
 
       GameMain.AddCustomImGuiContent(DrawImGuiContent);
 
-      // #if KNI_WEB
+      // #if WEB
       // UpdateJsonUpgrades(Upgrades.JsonUpgradesAsset);
       // UpdateJsonUpgradeButtons(Upgrades.JsonUpgradeButtonsAsset);
       // #endif
@@ -1788,7 +1788,7 @@ namespace UntitledGemGame
           // ImGui.Text("BlueGems: " + blueGem);
         }
 
-#if !KNI_WEB
+#if !WEB
         FontManager.RenderFieldFont(nameof(ContentDirectory.Fonts.Roboto_Regular_ttf), $"EDIT MODE ENABLED", new Vector2(10, 0), Color.Yellow, Color.Black, 35);
 #endif
       }
@@ -2002,7 +2002,7 @@ namespace UntitledGemGame
 
       Console.WriteLine("Upgrade: " + upgradeName);
       m_gameState.Spend(upgradeData.UpgradeDefinition.Currency, currentLevelInfo.Cost);
-#if !KNI_WEB
+#if !WEB
       Capture.RunRecording.Purchase(
         CurrentUpgrades.UpgradeButtonsMeta.ContainsValue(upgradeButton) ? "talent" : systemTalent ? "system" : "buy",
         upgradeName, upgradeData.UpgradeDefinition.Name, upgradeButton.CurrentLevel + 1,
@@ -2319,7 +2319,7 @@ namespace UntitledGemGame
         if (refundButton.CurrentLevel < prevLevel)
         {
           AudioManager.Instance.PlaySound(SoundEvent.UpgradeRefund);
-#if !KNI_WEB
+#if !WEB
           // Logged with the level left after the refund.
           Capture.RunRecording.Purchase("refund", curOverButtonName, refundButton.Data.UpgradeDefinition.Name,
             refundButton.CurrentLevel, 0, refundButton.Data.UpgradeDefinition.Currency);

@@ -78,19 +78,8 @@ public class SdfLineRenderer
         if (_lineCount >= _maxLines) Flush();
 
         bool isPulseActive = pulseProgress >= -0.2f && pulseProgress <= 1.2f;
-        float baseGlowPadding =
-#if KNI_WEB
-          Math.Min(BaseGlowPadding, 10f);
-#else
-          BaseGlowPadding;
-#endif
-        float pulseExtraPadding = isPulseActive ?
-#if KNI_WEB
-          Math.Min(PulseExtraPadding, 6f)
-#else
-          PulseExtraPadding
-#endif
-          : 0f;
+        float baseGlowPadding = BaseGlowPadding;
+        float pulseExtraPadding = isPulseActive ? PulseExtraPadding : 0f;
         float padding = thickness + baseGlowPadding + pulseExtraPadding;
         if (!RenderVisibility.Intersects(Math.Min(start.X, end.X) - padding,
             Math.Min(start.Y, end.Y) - padding, Math.Max(start.X, end.X) + padding,

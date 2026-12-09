@@ -12,7 +12,6 @@
     <Compile Remove="SpatialBaseline/**" />
     <Compile Remove="PlatformChecks/**" />
     <Compile Remove="PreloadChecks/**" />
-    <Compile Remove="WebChecks/**" />
     <Compile Remove="MusicChecks/**" />
     <ProjectReference Include="SpatialBaseline/SpatialBaseline.csproj" Aliases="SpatialBaseline" />
     <!-- Test the built game without starting its graphics/content pipeline. -->

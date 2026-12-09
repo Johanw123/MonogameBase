@@ -149,7 +149,7 @@ additional rendering package is needed. The two GLSL files are embedded in the
 desktop executable so publishing includes them.
 
 This prototype is **desktop-only**. Browser controls explain that limitation;
-KNI/WebGL rendering and other MonoGame backends need a verified draw adapter.
+WebGL2 and other MonoGame backends need a verified draw adapter.
 Particles are cosmetic: they do not collide, sort by depth or affect game rules.
 
 ## Checks

@@ -132,7 +132,7 @@ public partial class UntitledGemGameGameScreen
       || PlanetShelled || shellShattering || fractureCooldown > 0f
       || m_upgradeManager.UpdatingButtons || m_upgradeManager.UpgradeGuiEditMode)
       return;
-#if !KNI_WEB
+#if !WEB
     // Capture scenes can keep a weapon showcase free of surprise fractures.
     if (Capture.CaptureSession.Active && !Capture.CaptureSession.Scene.AutoFractures) return;
 #endif

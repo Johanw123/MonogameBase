@@ -1,4 +1,3 @@
-using Assimp;
 using AsyncContent;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,6 +10,17 @@ using JapeFramework;
 public class BlurFilter
 {
   private Effect m_blurEffect;
+
+  // Made once; this is drawn every frame while a menu or the terminal is open.
+  private readonly BlendState m_blendState = new()
+  {
+    ColorBlendFunction = BlendFunction.ReverseSubtract,
+    AlphaBlendFunction = BlendFunction.Subtract,
+    ColorSourceBlend = Blend.SourceColor,
+    ColorDestinationBlend = Blend.DestinationColor,
+    AlphaSourceBlend = Blend.InverseSourceAlpha,
+    AlphaDestinationBlend = Blend.InverseSourceAlpha
+  };
 
   public BlurFilter()
   {
@@ -106,19 +116,7 @@ public class BlurFilter
 
     //SetBlurEffectParameters(1.0f / width, 0);
 
-    var blendState = new BlendState
-    {
-      ColorBlendFunction = BlendFunction.ReverseSubtract,
-      AlphaBlendFunction = BlendFunction.Subtract,
-      ColorSourceBlend = Blend.SourceColor,
-      ColorDestinationBlend = Blend.DestinationColor,
-      AlphaSourceBlend = Blend.InverseSourceAlpha,
-      AlphaDestinationBlend = Blend.InverseSourceAlpha
-    };
-
-    // blendState = BlendState.AlphaBlend;
-
-    spriteBatch.Begin(effect: m_blurEffect, blendState: blendState, samplerState: SamplerState.PointClamp);
+    spriteBatch.Begin(effect: m_blurEffect, blendState: m_blendState, samplerState: SamplerState.PointClamp);
     spriteBatch.Draw(baseTexture, Vector2.Zero, Color.White);
     spriteBatch.End();
   }

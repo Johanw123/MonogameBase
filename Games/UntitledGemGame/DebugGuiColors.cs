@@ -38,7 +38,7 @@ internal sealed class DebugGuiColors
     if (!ImGui.CollapsingHeader("HUD / GUI colors")) return;
     ImGui.PushID("gui-colors");
     ImGui.TextWrapped("Changes preview live. Save as default keeps this palette for future launches and builds. Revert restores your last saved palette; Original palette previews the game's original colors.");
-#if !KNI_WEB
+#if !WEB
     string content = Demo.IsDev ? DebugSoundEffects.FindSourceContentDirectory() : null;
     ImGui.BeginDisabled(content == null);
     if (ImGui.Button("Save as default"))
@@ -56,7 +56,7 @@ internal sealed class DebugGuiColors
     if (ImGui.Button("Revert to saved")) { GuiPalette.Revert(); status = "Saved palette restored."; }
     ImGui.SameLine();
     if (ImGui.Button("Original palette")) { GuiPalette.ResetOriginal(); status = "Original palette previewed. Save to make it the default."; }
-#if !KNI_WEB
+#if !WEB
     if (Demo.IsDev)
     {
       ImGui.SameLine();
@@ -106,7 +106,7 @@ internal sealed class DebugGuiColors
       }
       ImGui.PopID();
     }
-#if !KNI_WEB
+#if !WEB
     if (Demo.IsDev)
     {
       ImGui.SeparatorText("Borders & background sprites");

@@ -1,118 +1,127 @@
-# Web export
+# Web build
 
-The browser build uses KNI/BlazorGL and the current game source. Install the
-.NET 10 SDK and a Windows .NET 8 runtime for the KNI content compiler.
-The `wasm-tools` workload is optional for this interpreted build.
+The browser build runs on MonoGame's WebGL2 platform (MonoGame 3.8.7-preview.1,
+`MonoGame.Framework.Native` + `MonoGame.Runtime.Browser.WebGL2`). It compiles the same
+game and JapeFramework sources as the desktop build with `WEB` defined. Desktop stays
+on its own MonoGame version and is not affected by anything in this folder.
 
-On Windows, export from the game directory:
+MonoGame's own notes on the platform: <https://docs.monogame.net/articles/getting_started/web.html>.
 
-```powershell
-dotnet publish web/UntitledGemGame.web.csproj -c Release -m:1 -o web/export
-```
+## Requirements
 
-On Linux, install Wine and Windows .NET 8 in the prefix used for MonoGame
-shader compilation, then run:
+- .NET 10 SDK with the `wasm-tools` workload.
+- Python 3 (the export script zips the result with it).
 
-```sh
-MGFXC_WINE_PATH="$HOME/.winemonogame" ./export-web.sh
-```
-
-The script also detects an existing `$HOME/.winemonogame` prefix. KNI's
-shader and audio tools require Windows native libraries; running MGCB directly
-under Linux .NET fails on `d3dcompiler_47.dll`. The build runs the same KNI
-compiler through Wine on Linux. The prefix must contain 64-bit Windows .NET 8
-and Microsoft's `d3dcompiler_47.dll`.
-
-`./export-web.sh` also creates **`web/beyond-the-belt-itch.zip`**. Upload that
-ZIP to itch.io and mark it as an HTML build. It keeps `index.html` at the root
-and includes `_framework`, `_content`, and `Content`. It omits duplicate `.br`
-and `.gz` compression copies and directory entries to stay within itch.io's
-1,000-file limit. The uncompressed originals remain available to the browser.
-
-After publishing on Windows, or to package an existing publish without rebuilding:
+On a system where the SDK is owned by the package manager (Arch), the workload cannot be
+installed without root. A private SDK works and leaves the system one alone:
 
 ```sh
-dotnet web/ContentBuilder/bin/Release/net10.0/ContentBuilder.dll --package-itch web/export/wwwroot web/beyond-the-belt-itch.zip
+mkdir -p ~/.local/share/dotnet-wasm
+curl -fsSL https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.114/dotnet-sdk-10.0.114-linux-x64.tar.gz \
+  | tar -xz -C ~/.local/share/dotnet-wasm
+DOTNET_ROOT=~/.local/share/dotnet-wasm ~/.local/share/dotnet-wasm/dotnet workload install wasm-tools
 ```
 
-For other hosts, upload the **contents of `web/export/wwwroot`**. Paths use a
-relative base so the game can also be hosted under a subdirectory.
+`export-web.sh` uses that SDK when the one on `PATH` has no `wasm-tools`. Set
+`WEB_DOTNET_ROOT` to point it somewhere else.
 
-To test locally, serve the output over HTTP:
+## Export
+
+From the game directory:
 
 ```sh
-python -m http.server 8080 --directory web/export/wwwroot
+./export-web.sh
 ```
 
-Open `http://localhost:8080`. Click in the game to allow browser audio.
-Check New Game, collecting gems, upgrades and abilities, settings, changing
-languages, resizing the browser, and reloading to continue saved progress.
-Progress and preferences are stored in localStorage on the hosting origin.
+This builds the content, publishes a Release build with ahead-of-time compilation to
+`web/export/wwwroot`, and writes `web/beyond-the-belt-web.zip`. It takes five to seven
+minutes, because the whole game is compiled to WebAssembly, and its memory use peaked at
+7.3 GB when measured. Close games and other heavy programs first.
 
-The content build derives the asset list from the desktop content collection
-and adds WebGL effects and browser font/translation files. It packs raw files
-and compiled XNBs into `Content/assets.zip`. Startup downloads this bundle
-asynchronously, reports progress, and unpacks it into the browser's virtual
-filesystem in batches. The browser TitleContainer reads those files locally;
-it never runs KNI's synchronous HTTP requests during the game loop. The radio's
-compressed Ogg stems are bundled too, then decoded a few chunks at a time so
-loading yields to browser paints. The itch packager omits the individual
-files already in the bundle, so the upload does not duplicate them.
+Extra arguments go to `dotnet publish`. `-p:SkipWebContent=true` reuses the content from
+the last build, which is the quick way to rebuild after a code-only change.
 
-Gameplay textures and shaders initialize at most once per browser frame.
-New Game/Continue construct the upgrade UI in small batches and warm the gem
-pool between frames, with a four-millisecond work budget and loading status.
-The web build skips the forced startup garbage collection and BaseGame's
-cosmetic 1.5-second loading delay. Desktop initialization drains the same setup
-steps immediately and retains its garbage collection.
+## Test locally
 
-Shader and audio compilation must succeed before the export can be used.
-`SkipWebContent=true` reuses previously compiled assets and rebuilds the bundle;
-it cannot create a playable export when those compiled assets are missing.
+The files must be served over HTTP; opening `index.html` from disk does not work.
 
-Shaders use an explicit `__KNIFX__` branch with the full SM4 profile. KNI uses
-that profile for reflection and translates its GL shaders through SM3. Using
-the desktop `level_9_1` fallback instead restricts the generated pixel shader
-to SM2 limits and prevents the game's more complex effects from compiling.
-The browser graphics device uses KNI's `FL10_0` profile to accept the SM4
-metadata; `HiDef` accepts only SM3. This requires WebGL2 with support for
-textures of at least 8192 pixels. The PC device keeps its existing profile.
-KNI's browser blend-state mapper also rejects `Max`, so web glows use additive
-blending; overlapping Arc Harpoon segments may appear brighter than on PC.
+```sh
+python3 -m http.server 8080 --directory web/export/wwwroot
+```
 
-Browser support uses the same framework source through `Framework/Framework.csproj`
-with a browser asset loader and field-font adapters. Web HUD and tooltip text
-use the existing combined outline/fill shader pass: KNI caches vertex bindings
-per vertex shader, so separate passes with different active color inputs can
-reuse the outline color for the fill. Tooltip sizes use actual font metrics
-and wrapping, as on desktop. `Generators/UpgradesGenerator.csproj` builds the
-shared upgrade generator into a separate output directory. Both avoid sharing
-`bin`/`obj` files with the desktop projects. The GumService alias accounts for
-the namespace difference between the desktop Gum and KNI Gum releases.
+Open <http://localhost:8080>. Click the game once so the browser allows audio.
 
-## Verification limits in the restricted agent environment
+For a quicker, slower-running build while working on code, publish Debug. It skips the
+ahead-of-time compile, so it builds in about a minute but runs far below real speed:
 
-The managed Release publish and browser startup/persistence unit checks were
-verified using cached dependencies. This sandbox prohibits the sockets needed
-by Wine and a live browser. A complete shader/audio content compilation and a
-live browser playtest still need to be run outside that sandbox.
+```sh
+dotnet publish web/UntitledGemGame.Web.csproj -c Debug -o web/export -p:SkipWebContent=true
+```
 
-### Menu rendering performance
+Judge performance only on the Release export.
 
-The browser framework variant (`Framework/BaseGame.cs`) allocates world and HUD
-render targets at 1920×1080. HUD layout and input remain at 3840×2160: a scoped
-half-scale camera, sprite transform and field-font adapter scale drawing only.
-The camera and screen-layer settings restore after drawing, including exceptions.
-Desktop keeps its existing 4K targets and shader effects.
+## Upload to itch.io
 
-Both builds cull custom borders and link segments against their actual draw
-matrix, cache link geometry (invalidating moved endpoints/midpoints), and reuse
-glow blend states. Link animations advance even while their segments are culled.
-Browser text also caches bounds and skips layout/drawing for offscreen labels.
-The browser shader branches use tight static glows, hover highlights and simple
-purchase pulses instead of procedural border particles and wobbling link glows.
+Upload `web/beyond-the-belt-web.zip`, set the project's kind to HTML and tick "This file
+will be played in the browser". The ZIP has `index.html` at its root and leaves out the
+`.br`/`.gz` copies to stay under itch.io's 1,000-file limit. The script stops with an
+error if the build grows past that.
 
-After changing shaders, run the full `./export-web.sh`: `SkipWebContent=true`
-retains old shader XNBs and cannot validate the new visual effects. Test the
-resulting itch ZIP in a browser, including panning, zooming, hover/tooltips,
-talents, systems, HUD commands and resizing/fullscreen.
+For any other static host, upload the contents of `web/export/wwwroot`. All URLs are
+relative, so the game also works from a subdirectory.
+
+## How it fits together
+
+| Path | What it is |
+| --- | --- |
+| `UntitledGemGame.Web.csproj` | The browser project. Compiles `../**/*.cs` with `WEB`. |
+| `Program.cs`, `WebBootstrap.cs` | Entry point and the glue to the host page: canvas size, loading messages, saves. |
+| `WebFontCreator.cs` | Menu font rasterizer in managed code (FreeType has no browser build). |
+| `WebHudRenderScope.cs` | Draws the 4K HUD layout into a 1080p target. |
+| `wwwroot/index.html` | Host page: loading and error panels, `localStorage` saves. |
+| `Framework/`, `Shapes/`, `Generators/` | JapeFramework, Apos.Shapes and the upgrade generator built for the browser, apart from the desktop `bin`/`obj`. |
+| `ContentBuilder/` | The shared rules in `../ContentBuilder/Builder/Builder.cs`, run for WebGL2 with compression. |
+| `ShaderBuilder/` | Compiles `Content/Shaders/**/*.fx` to `.mgfx` with ShadowDusk. Desktop compiles them at run time; a browser cannot. |
+| `BuildContent.targets` | Runs both tools into `wwwroot/Content` before the web project builds. |
+
+## What differs from desktop
+
+- The world and HUD render at 1920×1080 instead of 3840×2160. HUD layout and input keep
+  the 4K coordinates (`RenderQuality`, `HudLayout.RenderTransform`, `WebHudRenderScope`).
+- No Steam, capture mode, pop-out upgrade window, sound or sprite labs, or ImGui tools.
+- No GPU particles: `GpuParticleGlRenderer` talks to desktop OpenGL directly.
+- Bloom is sized from the 1080p scene instead of the window, because the canvas follows
+  the page and can change size at any time.
+- The canvas has an alpha channel and the page shows through wherever it is not opaque.
+  The blur behind the pause menu and the terminal lowers alpha, so `GameMain.Draw`
+  always ends by making the canvas opaque (desktop only does this for transparent
+  windows).
+- Single-threaded: content loads synchronously and the simulation does not use
+  `Parallel.For`.
+- Progress and settings are kept in the browser's `localStorage` for the hosting origin.
+  The game writes its normal files to the in-memory file system and `WebBootstrap` copies
+  them out once a second and when the tab is hidden.
+- All content under `wwwroot/Content` is downloaded before the game starts.
+
+## Workarounds for the platform preview
+
+MonoGame 3.8.7-preview.1 has two problems the build works around. Check them again
+when moving to a newer MonoGame, and remove the workaround if it is fixed.
+
+- **The asset stream ignores the read offset.** `TitleContainer.OpenStream` returns a
+  stream whose `Read(buffer, offset, count)` always writes at the start of the buffer.
+  Anything that fills a buffer in pieces gets corrupt data: NVorbis fails with "Could not
+  load the specified container", and MonoGame's own LZ4 decoder makes `Content.Load` fail
+  with "Could not load ... asset!" for compressed content. `JapeFramework/TitleFiles.cs`
+  hands out in-memory copies instead, `WebContentManager` does the same for `Content.Load`,
+  and `WebBootstrap.InstallGumFiles` for Gum. In shared code, open game files with
+  `TitleFiles.OpenStream`, not `TitleContainer.OpenStream`.
+- **Pixel shaders default to medium precision.** Desktop OpenGL ignores that, WebGL does
+  not: with 16-bit floats the scrolling background broke up into blocks. `ShaderBuilder`
+  rewrites the compiled shaders to ask for high precision. MonoGame's built-in effects
+  (SpriteBatch and so on) still use medium precision.
+
+## Known limits of the platform preview
+
+From MonoGame's notes for 3.8.7-preview.1: no mouse lock, no extra mouse buttons, no
+gamepad vibration, and a lost WebGL context cannot be recovered without a reload.

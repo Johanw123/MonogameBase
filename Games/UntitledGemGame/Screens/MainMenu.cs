@@ -85,7 +85,9 @@ namespace UntitledGemGame.Screens
     internal static void OpenStorePage()
     {
       if (Platform.GameServices.Platform.OpenStorePage(StoreAppId)) return;
-#if !KNI_WEB
+#if WEB
+      UntitledGemGame.Web.WebBootstrap.OpenUrl($"https://store.steampowered.com/app/{StoreAppId}/");
+#else
       Platform.DesktopBrowser.Open($"https://store.steampowered.com/app/{StoreAppId}/");
 #endif
     }
@@ -196,7 +198,6 @@ namespace UntitledGemGame.Screens
       wishlistButton.Anchor(Anchor.BottomLeft);
       wishlistButton.X = 180;
       wishlistButton.Y = -124;
-      wishlistButton.FormsControl.IsEnabled = !OperatingSystem.IsBrowser();
       wishlistButton.Click += WishlistClicked;
 
       feedbackButton = m_menuScreen.GetChildByNameRecursively("ButtonFeedback") as Gum.Forms.DefaultFromFileVisuals.DefaultFromFileButtonRuntime;
@@ -784,7 +785,7 @@ namespace UntitledGemGame.Screens
 
     private GpuParticleSystem GetParticleSystem()
     {
-#if KNI_WEB
+#if WEB
       return null;
 #else
       if (m_gpuParticles != null) return m_gpuParticles;
@@ -867,7 +868,7 @@ namespace UntitledGemGame.Screens
       preparationFrameAvailable = false;
       GameplayPreloader.Update();
       if (!GameplayPreloader.Ready) return;
-#if !KNI_WEB
+#if !WEB
       // Capture stages its own world after the asset batch; leave its singletons alone.
       if (Capture.CaptureSession.Active) return;
 #endif
@@ -897,7 +898,7 @@ namespace UntitledGemGame.Screens
           preparationSteps = null;
           break;
         }
-#if KNI_WEB
+#if WEB
         if (pendingStart.HasValue) UntitledGemGame.Web.WebBootstrap.SetLoading(preparationSteps.Current);
 #endif
       } while (System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds < 2);
@@ -995,7 +996,7 @@ namespace UntitledGemGame.Screens
         || (!PlaytestFeedback.IsOpen && KeyboardExtended.GetState().WasKeyPressed(Keys.Escape))))
       {
         pendingStart = null;
-#if KNI_WEB
+#if WEB
         UntitledGemGame.Web.WebBootstrap.SetLoading(null);
 #endif
         ResetStartLabels();
@@ -1003,7 +1004,7 @@ namespace UntitledGemGame.Screens
           m_menuScreen.GetChildByNameRecursively("VersionLabel").SetProperty("Text", Loc.N("Unable to load game assets. Please restart the game."));
       }
       UpdatePreparation();
-#if KNI_WEB
+#if WEB
       if (pendingStart.HasValue && !GameplayPreloader.Ready)
         UntitledGemGame.Web.WebBootstrap.SetLoading("Preparing game assets…", GameplayPreloader.Progress);
 #endif
@@ -1020,7 +1021,7 @@ namespace UntitledGemGame.Screens
         if (!MenuTerminalTransition.Exiting)
         {
           MenuTerminalTransition.BeginExit(m_menuScreen);
-#if KNI_WEB
+#if WEB
           UntitledGemGame.Web.WebBootstrap.SetLoading(null);
 #endif
         }
@@ -1044,7 +1045,7 @@ namespace UntitledGemGame.Screens
         GumService.Default.Cursor.VisualPushed = null;
         GumService.Default.Cursor.VisualOver = null;
       }
-#if !KNI_WEB
+#if !WEB
       if (Capture.CaptureSession.Active && Capture.CaptureSession.Pointer.Visible && !MenuTerminalTransition.Exiting)
       {
         bool clicked = Capture.CaptureSession.Pointer.Left && !m_prevCaptureLeft;
@@ -1208,7 +1209,7 @@ namespace UntitledGemGame.Screens
       ScreenManager.ReplaceScreen(gameScreen);
     }
 
-#if !KNI_WEB
+#if !WEB
     public Vector2 Measure2(string Text, Vector2 position, float FontSize)
     {
       var r = FontManager.GetTextRenderer("Roboto_Regular_ttf");
@@ -1263,7 +1264,7 @@ namespace UntitledGemGame.Screens
       var width = GameMain.Instance.GraphicsDevice.Viewport.Width;
       var height = GameMain.Instance.GraphicsDevice.Viewport.Height;
 
-#if !KNI_WEB
+#if !WEB
       //FIXME: This needs to be here or text gets wonky, timing issue so could probably be moved but gotta be the correct timing
       var textRenderer = FontManager.GetTextRenderer(nameof(ContentDirectory.Fonts.Roboto_Regular_ttf));
       textRenderer.SetOrtographicProjection(width, height);

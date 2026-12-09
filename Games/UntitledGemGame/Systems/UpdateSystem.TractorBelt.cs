@@ -21,7 +21,7 @@ namespace UntitledGemGame.Systems
       if (belt.HandleInput(rightPressed, rightHeld, inputEnabled, pointer, stats))
       {
         AudioManager.Instance.PlaySound(SoundEvent.TractorBeltPlace);
-#if !KNI_WEB
+#if !WEB
         Capture.RunRecording.Input("belt");
 #endif
       }

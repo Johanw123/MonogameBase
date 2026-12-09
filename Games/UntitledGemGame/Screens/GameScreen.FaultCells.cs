@@ -148,7 +148,7 @@ public partial class UntitledGemGameGameScreen
     if (cellPopupTime < 0f || GameMain.IsPaused || RenderGuiSystem.Instance.DrawingPopout
       || RenderGuiSystem.Instance.IsOverlayVisible) return;
     var ship = m_camera.WorldToScreen(HomeBasePos);
-#if KNI_WEB
+#if WEB
     ship *= 2f; // World target pixels to logical HUD coordinates.
 #endif
     float alpha = Math.Min(Math.Clamp(cellPopupTime / 0.15f, 0f, 1f),

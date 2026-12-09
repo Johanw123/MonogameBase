@@ -149,12 +149,12 @@ public static class VisualEffects
   {
     try
     {
-#if !KNI_WEB
+#if !WEB
       string source = Demo.IsDev ? DebugSoundEffects.FindSourceContentDirectory() : null;
       using var stream = source != null ? File.OpenRead(Path.Combine(source, ManifestPath))
-        : TitleContainer.OpenStream("Content/" + ManifestPath);
+        : JapeFramework.TitleFiles.OpenStream("Content/" + ManifestPath);
 #else
-      using var stream = TitleContainer.OpenStream("Content/" + ManifestPath);
+      using var stream = JapeFramework.TitleFiles.OpenStream("Content/" + ManifestPath);
 #endif
       Settings = Read(stream);
       saved = Settings.Copy();

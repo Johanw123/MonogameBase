@@ -2,7 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-#if KNI_WEB
+#if WEB
 // The unsupported browser constructor always throws before assigning desktop resources.
 #pragma warning disable CS0649
 #endif
@@ -42,7 +42,7 @@ public sealed class GpuParticleSystem : IDisposable
   private readonly EffectTechnique clearTechnique, spawnTechnique, updateTechnique, bindTechnique;
   private readonly EffectParameter spawnRange, spawnPositionVelocity, spawnSpeedLifetime,
     spawnSizeShape, spawnSpreadColor, simulationStep, simulationAcceleration, positionMap, velocityMap;
-#if !KNI_WEB
+#if !WEB
   private GpuParticleGlRenderer renderer;
   private bool rebuildRenderer;
 #endif
@@ -82,7 +82,7 @@ public sealed class GpuParticleSystem : IDisposable
   {
     ArgumentNullException.ThrowIfNull(graphics);
     ArgumentNullException.ThrowIfNull(sourceEffect);
-#if KNI_WEB
+#if WEB
     throw new PlatformNotSupportedException("GPU particles currently target MonoGame DesktopGL.");
 #else
     if (textureSize < 1 || textureSize > 1024) throw new ArgumentOutOfRangeException(nameof(textureSize));
@@ -127,7 +127,7 @@ public sealed class GpuParticleSystem : IDisposable
   private void OnDeviceReset(object sender, EventArgs args)
   {
     Clear();
-#if !KNI_WEB
+#if !WEB
     rebuildRenderer = true;
 #endif
   }
@@ -186,7 +186,7 @@ public sealed class GpuParticleSystem : IDisposable
     if (pendingCount == 0 && (pendingTime == 0 || ActiveRows == 0)) return;
     if (!float.IsFinite(Drag) || Drag < 0 || !float.IsFinite(Acceleration.X) || !float.IsFinite(Acceleration.Y))
       throw new InvalidOperationException("Acceleration must be finite and drag finite and nonnegative.");
-#if !KNI_WEB
+#if !WEB
     if (rebuildRenderer)
     {
       renderer.Dispose();
@@ -344,7 +344,7 @@ public sealed class GpuParticleSystem : IDisposable
     velocityMap.SetValue(velocities[readIndex]);
     Apply(bindTechnique);
     graphics.DrawUserPrimitives(PrimitiveType.TriangleList, BindingTriangle, 0, 1);
-#if !KNI_WEB
+#if !WEB
     renderer.Draw(viewProjection, TextureSize, graphics.RenderTargetCount > 0, drawRanges.AsSpan(0, rangeCount));
 #endif
     DrawCallsLastFrame = rangeCount;
@@ -358,7 +358,7 @@ public sealed class GpuParticleSystem : IDisposable
     graphics.DeviceReset -= OnDeviceReset;
     foreach (var target in positions) target?.Dispose();
     foreach (var target in velocities) target?.Dispose();
-#if !KNI_WEB
+#if !WEB
     renderer?.Dispose();
 #endif
     effect?.Dispose();
@@ -381,7 +381,7 @@ public sealed class GpuParticleSystem : IDisposable
     public DeviceState(GpuParticleSystem owner, bool changesTargets)
     {
       device = owner.graphics;
-#if KNI_WEB
+#if WEB
       targets = changesTargets ? device.GetRenderTargets() : null;
 #else
       targets = changesTargets ? owner.savedTargets[device.RenderTargetCount] : null;

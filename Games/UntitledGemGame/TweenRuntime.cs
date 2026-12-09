@@ -1,4 +1,4 @@
-#if !KNI_WEB
+#if !WEB
 using System;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.Xna.Framework;

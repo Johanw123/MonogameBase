@@ -8,7 +8,7 @@ public static class HudLayout
 {
   // Geometry and input stay in virtual HUD coordinates on both platforms.
   public static Matrix RenderTransform =>
-#if KNI_WEB
+#if WEB
     Matrix.CreateScale(0.5f);
 #else
     Matrix.Identity;

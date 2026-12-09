@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 
 
-#if !KNI_WEB
+#if !WEB
 // using AsepriteDotNet.Aseprite;
 // using AsepriteDotNet.Aseprite.Types;
 // using AsepriteDotNet.IO;
@@ -172,7 +172,7 @@ namespace ContentSourceGenerator
         Environment.NewLine;
 
 
-#if !KNI_WEB
+#if !WEB
         // if (extra == "_aseprite")
         // {
         //   var fileName = Path.Combine(contentPath, nodeChild.FullPath);

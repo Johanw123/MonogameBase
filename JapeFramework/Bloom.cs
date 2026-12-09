@@ -34,7 +34,11 @@ namespace BloomPostprocess
         }
 
         // L O A D 
-        public void LoadContent(ContentManager Content, PresentationParameters pp)
+        public void LoadContent(ContentManager Content, PresentationParameters pp) =>
+            LoadContent(pp.BackBufferWidth, pp.BackBufferHeight);
+
+        // width, height: the size bloom is worked out for; its own targets are half of it.
+        public void LoadContent(int width, int height)
         {
             bloomExtractEffect = AssetManager.LoadAsync<Effect>("Shaders/BloomExtract.fx", true);
             bloomCombineEffect = AssetManager.LoadAsync<Effect>("Shaders/BloomCombine.fx", true);
@@ -42,13 +46,10 @@ namespace BloomPostprocess
 
 
 
-            int width = pp.BackBufferWidth, height = pp.BackBufferHeight;
-            SurfaceFormat format = pp.BackBufferFormat;
-
             // Create two rendertargets for the bloom processing. These are half the size of the backbuffer, in order to minimize fillrate costs. Reducing
             // the resolution in this way doesn't hurt quality, because we are going to be blurring the bloom images in any case.
-            width /= 2;
-            height /= 2;
+            width = Math.Max(1, width / 2);
+            height = Math.Max(1, height / 2);
 
             renderTarget1 = new RenderTarget2D(device, width, height, false, BaseGame.SurfaceFormat, DepthFormat.None);
             renderTarget2 = new RenderTarget2D(device, width, height, false, BaseGame.SurfaceFormat, DepthFormat.None);

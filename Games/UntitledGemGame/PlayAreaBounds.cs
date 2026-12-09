@@ -25,7 +25,7 @@ public readonly struct PlayAreaBounds
   public static PlayAreaBounds ForCamera(OrthographicCamera camera)
   {
     var viewport = BaseGame.BoxingViewportAdapter?.Viewport.Bounds ?? new Rectangle(0, 0, 1920, 1080);
-#if KNI_WEB
+#if WEB
     int hudHeight = HudLayout.BottomBarVisible ? HudLayout.Height : 0;
 #else
     // HUD-less captures use the whole frame as play area.

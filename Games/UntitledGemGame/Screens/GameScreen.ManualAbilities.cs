@@ -47,7 +47,7 @@ public partial class UntitledGemGameGameScreen
       if (pressed && ManualAbilities.TryActivate(i, ActivateManualEffect))
       {
         AudioManager.Instance.PlaySound(SoundEvent.ManualAbilityActivate);
-#if !KNI_WEB
+#if !WEB
         Capture.RunRecording.Input("command", ManualFleetAbilities.Definitions[i].Name);
 #endif
       }

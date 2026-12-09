@@ -6,7 +6,7 @@ using AsyncContent;
 using Gum.DataTypes;
 using Gum.GueDeriving;
 using Gum.Wireframe;
-#if !KNI_WEB
+#if !WEB
 using KernSmith.Gum;
 #else
 using KernSmithFontCreator = UntitledGemGame.Web.WebBitmapFontCreator;

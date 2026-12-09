@@ -11,7 +11,7 @@ using StbTrueTypeSharp;
 
 namespace UntitledGemGame.Web;
 
-// Pure managed browser alternative to the desktop KernSmith/FreeType adapter.
+// Pure managed browser alternative to the desktop KernSmith/FreeType adapter (FreeType has no browser build).
 internal sealed class WebBitmapFontCreator(GraphicsDevice device) : IInMemoryFontCreator
 {
   private static readonly Dictionary<string, byte[]> fonts = new();

@@ -69,7 +69,7 @@ namespace AsyncContent
     public static Texture2D DefaultTexture;
 
 
-#if KNI_WEB
+#if WEB
     private static readonly bool m_debug = false;
 #else
     private static readonly bool m_debug = false;
@@ -153,7 +153,7 @@ namespace AsyncContent
     {
       path = GetContentPath(path);
 
-      return TitleContainer.OpenStream(path);
+      return JapeFramework.TitleFiles.OpenStream(path);
     }
 
     public static byte[] GetFileBytes(string path)
@@ -324,7 +324,7 @@ namespace AsyncContent
         OnReloaded = onReloaded
       };
 
-#if KNI_WEB
+#if WEB
       asset = GetContentPath(asset);
 
       var basePath = Directory.GetCurrentDirectory();

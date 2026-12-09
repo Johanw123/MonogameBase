@@ -64,17 +64,17 @@ public partial class RenderGuiSystem
   private static Rectangle TransparencySlider => new(HudLayout.Width - 1050, 30, 710, 72);
   private static Rectangle TransparencyTrack => new(TransparencySlider.X + 270, 62, 420, 8);
   public bool IsPopoutFocused =>
-#if !KNI_WEB
+#if !WEB
     popout?.Focused == true;
 #else
     false;
 #endif
   public bool HasInputFocus => !PlaytestFeedback.IsOpen && ((GameMain.Instance.IsActive && !GameMain.SoundEffectsLabCapturesInput)
-#if !KNI_WEB
+#if !WEB
     || popout?.Focused == true || UntitledGemGame.Capture.CaptureSession.Active
 #endif
     );
-#if !KNI_WEB
+#if !WEB
   private UpgradePopoutWindow popout;
   private bool preferPopout;
   private bool popoutHadFocus;
@@ -272,7 +272,7 @@ public partial class RenderGuiSystem
   {
     DisposeSignalParticles();
     DisposeTerminalRenderTarget();
-#if !KNI_WEB
+#if !WEB
     DockUpgrades();
 #endif
     // Gum roots survive the game screen; leave main-menu popups on their original layer.
@@ -310,7 +310,7 @@ public partial class RenderGuiSystem
       || type == UpgradeTypes.Weaponry && UpgradeManager.Instance?.UG.HomeBaseCollector != true) return;
     // The Talents tab marks its read-only view after this.
     m_talentsReadOnly = false;
-#if !KNI_WEB
+#if !WEB
     if (type == UpgradeTypes.None) ClosePopout();
 #endif
     var camera = SystemManagers.Default.Renderer.Camera;
@@ -333,7 +333,7 @@ public partial class RenderGuiSystem
     m_upgradeWindowType = type;
 
     drawUpgradesGui = type != UpgradeTypes.None;
-#if !KNI_WEB
+#if !WEB
     if (drawUpgradesGui && preferPopout) OpenPopout();
 #endif
     NotifyTerminalTransition(previousType, type);
@@ -491,7 +491,7 @@ public partial class RenderGuiSystem
 
   private void UpdateMenuInput(GameTime gameTime, IEnumerable<GraphicalUiElement> roots)
   {
-#if !KNI_WEB
+#if !WEB
     if (popout?.Focused == true)
     {
       GumService.Default.Cursor.TransformMatrix = popout.InputTransform();
@@ -625,7 +625,7 @@ public partial class RenderGuiSystem
     // Include the tab strip and monitor casing in the inside area. Detached
     // windows retain their own close button; clicks in the game do not close them.
     bool outside = !IsDetached && !Rectangle.Union(panel, TerminalMonitorBounds).Contains(cursor);
-#if !KNI_WEB
+#if !WEB
     if (ImGuiNET.ImGui.GetCurrentContext() != IntPtr.Zero && ImGuiNET.ImGui.GetIO().WantCaptureMouse)
       return false;
 #endif
@@ -644,7 +644,7 @@ public partial class RenderGuiSystem
     SalvageInputCaptured = false;
     if (PanelDismissInputCaptured && !GameInput.Mouse.IsButtonDown(MouseButton.Left))
       PanelDismissInputCaptured = false;
-#if !KNI_WEB
+#if !WEB
     if (popout?.CloseRequested == true) SetUpgradeType(UpgradeTypes.None);
     bool popoutFocused = popout?.Focused == true;
     bool focusChanged = popoutFocused != popoutHadFocus;
@@ -714,7 +714,7 @@ public partial class RenderGuiSystem
 
     bool treeInput = drawUpgradesGui
       && m_upgradeWindowType is not (UpgradeTypes.Shipyard or UpgradeTypes.Signals or UpgradeTypes.Meta or UpgradeTypes.Abilities or UpgradeTypes.Weaponry);
-#if !KNI_WEB
+#if !WEB
     treeInput &= !IsDetached || (popout.Focused && popout.PointerOver && !focusChanged);
 #endif
     if (treeInput && !draggingTransparency)
@@ -740,7 +740,7 @@ public partial class RenderGuiSystem
       {
         var delta = state.DeltaPosition;
         float panScale = 1.5f;
-#if !KNI_WEB
+#if !WEB
         if (IsDetached) panScale = popout.InputTransform().M11;
 #endif
         camera.Position = new System.Numerics.Vector2(
@@ -750,7 +750,7 @@ public partial class RenderGuiSystem
       }
       bool allowKeyboardPan = !keyboardState.IsKeyDown(Keys.LeftControl) && !keyboardState.IsKeyDown(Keys.RightControl)
         && !keyboardState.IsKeyDown(Keys.LeftAlt) && !keyboardState.IsKeyDown(Keys.RightAlt);
-#if !KNI_WEB
+#if !WEB
       allowKeyboardPan &= ImGuiNET.ImGui.GetCurrentContext() == IntPtr.Zero
         || !ImGuiNET.ImGui.GetIO().WantCaptureKeyboard;
 #endif
@@ -776,7 +776,7 @@ public partial class RenderGuiSystem
     // m_refuelButton.X = worldX;
     // m_refuelButton.Y = worldY;
 
-#if !KNI_WEB
+#if !WEB
     if (IsDetached)
     {
       if (popout.Focused)
@@ -810,7 +810,7 @@ public partial class RenderGuiSystem
     if (IsDetached)
     {
       value = Math.Clamp(value, 0f, 1f);
-#if !KNI_WEB
+#if !WEB
       if (popout.SetOpacity(value)) PopoutOpacity = value;
 #endif
     }
@@ -849,7 +849,7 @@ public partial class RenderGuiSystem
     float value = IsDetached ? PopoutOpacity : DockedDimming;
     int percent = (int)MathF.Round(value * 100);
     string label = IsDetached ? Loc.F("Background {0}%", percent) : Loc.F("Dimming {0}%", percent);
-#if !KNI_WEB
+#if !WEB
     if (IsDetached && !popout.OpacitySupported) label = Loc.T("Unavailable");
 #endif
     batch.Begin(transformMatrix: HudLayout.RenderTransform);
@@ -1354,7 +1354,7 @@ public partial class RenderGuiSystem
 
     var vp = BaseGame.BoxingViewportAdapterGui.Viewport;
     Matrix projectionMatrix = Matrix.CreateOrthographicOffCenter(0,
-#if KNI_WEB
+#if WEB
       1920, 1080,
 #else
       vp.Width, vp.Height,
@@ -1376,7 +1376,7 @@ public partial class RenderGuiSystem
     else if (drawUpgradesGui)
     {
 
-      // #if KNI_WEB
+      // #if WEB
       //       _spriteBatch.Begin(SpriteSortMode.Immediate, effect: EffectCache.RectangleSdfFx, transformMatrix: m);
       // #else
       //       _spriteBatch.Begin(SpriteSortMode.Immediate, blendState, effect: EffectCache.RectangleSdfFx, transformMatrix: m);
@@ -1501,7 +1501,7 @@ public partial class RenderGuiSystem
       camera.CameraCenterOnScreen = CameraCenterOnScreen.TopLeft;
       camera.Position = System.Numerics.Vector2.Zero;
       camera.Zoom =
-#if KNI_WEB
+#if WEB
         UntitledGemGame.Web.WebHudRenderScope.IsDrawing ? 0.5f : 1f;
 #else
         1f;

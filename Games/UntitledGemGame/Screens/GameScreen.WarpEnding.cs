@@ -59,7 +59,7 @@ public partial class UntitledGemGameGameScreen
   {
     get
     {
-#if !KNI_WEB
+#if !WEB
       if (Capture.CaptureSession.Active) return GameInput.UiCursor;
 #endif
       var viewport = BaseGame.BoxingViewportAdapterGui.Viewport;

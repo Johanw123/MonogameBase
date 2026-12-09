@@ -1,98 +1,135 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.IO;
-using System.IO.Compression;
-using System.Net.Http;
-
-using System.Threading.Tasks;
-using Microsoft.JSInterop;
+using System.Runtime.InteropServices.JavaScript;
+using System.Runtime.Versioning;
 
 namespace UntitledGemGame.Web;
 
-internal static class WebBootstrap
+// Glue between the game and the host page (wwwroot/index.html, globalThis.btb).
+[SupportedOSPlatform("browser")]
+internal static partial class WebBootstrap
 {
-  public static int CanvasWidth { get; set; } = 800;
-  public static int CanvasHeight { get; set; } = 600;
-  public static long FrameIndex { get; set; }
-  public static bool AudioActivated { get; set; }
-  private static readonly Dictionary<string, string> saved = new();
+  // Counts browser frames. Fixed-step catch-up can run several updates per frame.
+  public static long FrameIndex { get; private set; }
+
+  public static int CanvasWidth => Math.Max(1, CanvasPixelWidth());
+  public static int CanvasHeight => Math.Max(1, CanvasPixelHeight());
+
+  // Browsers block audio until the player clicks or presses a key.
+  public static bool AudioActivated => audioActivated || (audioActivated = HostAudioActivated());
+  private static bool audioActivated;
+
+  // Files the game writes that must survive a reload, by localStorage key.
   private static readonly Dictionary<string, string> paths = new()
   {
     ["progress"] = GameSaveStore.DefaultPath,
     ["backup"] = GameSaveStore.DefaultPath + ".bak",
     ["settings"] = GameMain.GetPath("Settings.json")
   };
+  private static readonly Dictionary<string, string> saved = new();
+  private static DateTime lastPersist;
+  private static bool persistHooked;
 
-  public static async Task PrepareAsync(HttpClient http, IJSRuntime js)
+  /// <summary>
+  /// Makes Gum read its project files through <see cref="JapeFramework.TitleFiles"/>. Gum would
+  /// otherwise install its own hook on MonoGame's asset stream, which cannot be read in pieces.
+  /// </summary>
+  public static void InstallGumFiles()
   {
-    SetLoading("Downloading game assets…");
-    await js.InvokeVoidAsync("btbLoading", LoadingMessage, LoadingProgress);
-    using var response = await http.GetAsync("Content/assets.zip", HttpCompletionOption.ResponseHeadersRead);
-    response.EnsureSuccessStatusCode();
-    using var bytes = new MemoryStream();
-    using (var stream = await response.Content.ReadAsStreamAsync())
+    ToolsUtilities.FileManager.CustomGetStreamFromFile = fileName =>
     {
-      var buffer = new byte[128 * 1024];
-      long total = response.Content.Headers.ContentLength ?? 0;
-      int count;
-      while ((count = await stream.ReadAsync(buffer)) > 0)
-      {
-        bytes.Write(buffer, 0, count);
-        SetLoading("Downloading game assets…", total > 0 ? (double)bytes.Length / total : 0);
-        await js.InvokeVoidAsync("btbLoading", LoadingMessage, LoadingProgress);
-        await Task.Delay(1); // Yield even when the HTTP response was buffered.
-      }
-    }
-    bytes.Position = 0;
-    using (var bundle = new ZipArchive(bytes, ZipArchiveMode.Read))
-    {
-      int completed = 0;
-      foreach (var entry in bundle.Entries)
-      {
-        string path = entry.FullName;
-        if (!path.StartsWith("Content/", StringComparison.Ordinal) || path.Split('/').Contains(".."))
-          throw new InvalidDataException("Invalid bundled asset path: " + path);
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        using (var source = entry.Open())
-        using (var destination = File.Create(path))
-          await source.CopyToAsync(destination);
-        if (++completed % 8 == 0 || completed == bundle.Entries.Count)
-        {
-          SetLoading("Unpacking game assets…", (double)completed / bundle.Entries.Count);
-          await js.InvokeVoidAsync("btbLoading", LoadingMessage, LoadingProgress);
-          await Task.Delay(1);
-        }
-      }
-    }
-    var stored = await js.InvokeAsync<Dictionary<string, string>>("btbStorage.read");
-    foreach (var entry in stored)
-    {
-      if (!paths.TryGetValue(entry.Key, out var path)) continue;
-      Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-      File.WriteAllText(path, entry.Value);
-      saved[entry.Key] = entry.Value;
-    }
-    SetLoading("Preparing the main menu…");
+      if (!ToolsUtilities.FileManager.IsRelative(fileName))
+        fileName = ToolsUtilities.FileManager.MakeRelative(fileName, ToolsUtilities.FileManager.ExeLocation, preserveCase: true);
+      if (fileName.StartsWith("./", StringComparison.Ordinal)) fileName = fileName[2..];
+      return JapeFramework.TitleFiles.OpenStream(fileName.TrimStart('/'));
+    };
   }
 
-  public static string LoadingMessage { get; private set; } = "Loading Beyond the Belt…";
-  public static double LoadingProgress { get; private set; }
-  public static void SetLoading(string message, double progress = 0)
+  public static void RestoreSaves()
   {
-    LoadingMessage = message;
-    LoadingProgress = Math.Clamp(progress, 0, 1);
+    foreach (var entry in paths)
+    {
+      string value = StorageRead(entry.Key);
+      if (value == null) continue;
+      string directory = Path.GetDirectoryName(entry.Value);
+      if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+      File.WriteAllText(entry.Value, value);
+      saved[entry.Key] = value;
+    }
   }
 
-  // Synchronous JS interop also lets beforeunload flush the latest game save.
-  public static void Persist(IJSRuntime js)
+  // Called once per drawn frame.
+  public static void EndFrame()
   {
-    if (js is not IJSInProcessRuntime browser) return;
+    FrameIndex++;
+    if (!persistHooked)
+    {
+      persistHooked = true;
+      // Flush the newest save when the tab is hidden or closed.
+      OnPageHide(() =>
+      {
+        Screens.UntitledGemGameGameScreen.Instance?.SaveProgress();
+        Persist();
+      });
+    }
+    if (loadingChanged)
+    {
+      loadingChanged = false;
+      ShowLoading(LoadingMessage, LoadingProgress);
+    }
+    var now = DateTime.UtcNow;
+    if ((now - lastPersist).TotalSeconds < 1) return;
+    lastPersist = now;
+    Persist();
+  }
+
+  public static void Persist()
+  {
     foreach (var entry in paths)
     {
       string value = File.Exists(entry.Value) ? File.ReadAllText(entry.Value) : null;
       if (saved.GetValueOrDefault(entry.Key) == value) continue;
-      if (browser.Invoke<bool>("btbStorage.write", entry.Key, value)) saved[entry.Key] = value;
+      if (StorageWrite(entry.Key, value)) saved[entry.Key] = value;
     }
   }
+
+  public static string LoadingMessage { get; private set; }
+  public static double LoadingProgress { get; private set; }
+  private static bool loadingChanged;
+
+  // A null message hides the page's loading panel.
+  public static void SetLoading(string message, double progress = 0)
+  {
+    progress = Math.Clamp(progress, 0, 1);
+    if (message == LoadingMessage && progress == LoadingProgress) return;
+    LoadingMessage = message;
+    LoadingProgress = progress;
+    loadingChanged = true;
+  }
+
+  /// <summary>Opens a link in a new tab. Call it soon after a click, or the browser blocks the tab.</summary>
+  [JSImport("globalThis.btb.openUrl")]
+  public static partial void OpenUrl(string url);
+
+  [JSImport("globalThis.btb.canvasWidth")]
+  private static partial int CanvasPixelWidth();
+
+  [JSImport("globalThis.btb.canvasHeight")]
+  private static partial int CanvasPixelHeight();
+
+  [JSImport("globalThis.btb.audioActivated")]
+  private static partial bool HostAudioActivated();
+
+  [JSImport("globalThis.btb.storageRead")]
+  private static partial string StorageRead(string key);
+
+  [JSImport("globalThis.btb.storageWrite")]
+  private static partial bool StorageWrite(string key, string value);
+
+  [JSImport("globalThis.btb.loading")]
+  private static partial void ShowLoading(string message, double progress);
+
+  [JSImport("globalThis.btb.onPageHide")]
+  private static partial void OnPageHide([JSMarshalAs<JSType.Function>] Action callback);
 }

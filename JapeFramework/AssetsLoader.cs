@@ -1,3 +1,6 @@
+// Desktop loader: imports raw files and compiles shaders at runtime. The browser build
+// uses AssetsLoader.Web.cs, which only reads content prepared at build time.
+#if !WEB
 using AsepriteDotNet.Aseprite;
 using AsepriteDotNet.IO;
 using BracketHouse.FontExtension;
@@ -32,94 +35,7 @@ using MonoGame.Extended.Content;
 
 
 
-#if KNI_WEB
-// Web-safe logic
-#else
 using MonoGame.Framework.Content.Pipeline.Builder;
-#endif
-#if KNI_WEB
-
-namespace AsyncContent
-{
-  public class AssetsLoader
-  {
-    GraphicsDevice _graphics;
-    private ContentManager m_content;
-    public BasicEffect DefaultEffect;
-    
-
-    public AssetsLoader(GraphicsDevice graphics, ContentManager content)
-    {
-      _graphics = graphics;
-      m_content = content;
-
-      DefaultEffect = new BasicEffect(_graphics);
-    }
-
-    public Texture2D? LoadTexture(string asset, bool forceReload)
-    {
-      var newAssetPath = asset.Replace(".png", "");
-      if (newAssetPath.StartsWith("/"))
-        newAssetPath = newAssetPath.Remove(0, 1);
-      Console.WriteLine("WEB:Load texture: " + newAssetPath);
-      //return m_content.Load<Texture2D>("Textures/black_hole");
-      newAssetPath = newAssetPath.Replace("Content/", "");
-      return m_content.Load<Texture2D>(newAssetPath);
-      //Console.WriteLine("WEB:Load texture: " + asset);
-      //return m_content.Load<Texture2D>(asset.Replace(".png", ""));
-    } 
-
-
-    public AsepriteFile? LoadAsepriteFile(string asset, bool forceReload)
-    {
-      return null;
-    } 
-
-    public Effect? LoadEffect(string asset, bool forceReload)
-    {
-      var newAssetPath = asset.Replace(".fx", "");
-      if (newAssetPath.StartsWith("/"))
-        newAssetPath = newAssetPath.Remove(0, 1);
-      return m_content.Load<Effect>(newAssetPath);
-      //return DefaultEffect;
-      //Console.WriteLine("WEB:Load shader: " + asset);
-      //return m_content.Load<Effect>(asset.Replace(".fx", ""));
-    } 
-
-    public FieldFont? LoadFieldFont(string asset, bool forceReload)
-    {
-      return null;
-    } 
-
-    public Song? LoadSong(string asset, bool forceReload)
-    {
-      return null;
-    } 
-
-    public SoundEffect? LoadSound(string asset, bool forceReload)
-    {
-      return null;
-    } 
-
-    public string? LoadTextString(string asset, bool forceReload)
-    {
-      var newAssetPath = asset;
-      if (newAssetPath.StartsWith("/"))
-        newAssetPath = newAssetPath.Remove(0, 1);
-
-      newAssetPath = "Content/" + newAssetPath;
-
-      Console.WriteLine("WEB:Load string/json: " + newAssetPath);
-
-      using Stream stream = TitleContainer.OpenStream(newAssetPath);
-      using StreamReader reader = new StreamReader(stream);
-      var json = reader.ReadToEnd();
-      //Console.WriteLine(json);
-      return json;
-    }
-  }
-}
-#else
 
 
 namespace AsyncContent

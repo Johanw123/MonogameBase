@@ -5,10 +5,6 @@
       "environmentVariables": {
         "SteamAppId": "5426850"
       }
-    },
-    "UntitledGemGame.web": {
-      "commandName": "Project",
-      "launchBrowser": false
     }
   }
 }

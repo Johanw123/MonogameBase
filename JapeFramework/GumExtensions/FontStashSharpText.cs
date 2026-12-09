@@ -58,10 +58,14 @@ public class FontStashSharpText : RenderableBase
   public override void StartBatch(ISystemManagers systemManagers)
   {
     // _spriteBatch.Begin(rasterizerState: _graphicsDevice.RasterizerState);
+#if WEB
+    // The browser draws the HUD into a half-size target.
+    _spriteBatch.Begin(transformMatrix: Matrix.CreateScale(0.5f));
+#else
     _spriteBatch.Begin();
+#endif
   }
 
-#if !KNI_WEB
   public Vector2 Measure2()
   {
     var position = new Vector2(
@@ -80,13 +84,9 @@ public class FontStashSharpText : RenderableBase
       r.PositionByBaseline, 0, Vector2.Zero, true, -1, WrapText, GetWrapWidth());
     return measure;
   }
-#endif
 
   public Vector2 Measure()
   {
-#if KNI_WEB
-    return new Vector2(Text.Length * 15.0f, 55.0f);
-#else
     var position = new Vector2(
         this.GetAbsoluteLeft(),
         this.GetAbsoluteTop());
@@ -106,14 +106,50 @@ public class FontStashSharpText : RenderableBase
       r.PositionByBaseline, 0, Vector2.Zero, true, -1, WrapText,
       GetWrapWidth() * camera.Zoom);
     return measure;
-#endif
   }
+
+#if WEB
+  // Field fonts keep the 4K HUD projection while Gum's camera is scaled to the
+  // half-size target for the draw, so positions and sizes double on the way out.
+  private const float TargetScale = 2f;
+
+  private string measuredText;
+  private object measuredFont;
+  private float measuredSize, measuredWrapWidth;
+  private bool measuredWrap;
+  private Vector2 measuredBounds;
+
+  // Laying out text is costly in the browser: skip labels outside the target.
+  private bool IsOffscreen(TextRenderer r, RenderingLibrary.Camera camera, float x, float y)
+  {
+    float wrapWidth = GetWrapWidth();
+    if (measuredText != Text || measuredSize != FontSize || measuredWrap != WrapText
+        || measuredWrapWidth != wrapWidth || !ReferenceEquals(measuredFont, r.Font))
+    {
+      measuredBounds = r.MeasureText(Text, Vector2.Zero, 0, r.Font.LineHeight, FontSize,
+        Color.Transparent, Color.Transparent, r.EnableKerning, true,
+        r.PositionByBaseline, 0, Vector2.Zero, true, -1, WrapText, wrapWidth);
+      measuredText = Text;
+      measuredFont = r.Font;
+      measuredSize = FontSize;
+      measuredWrap = WrapText;
+      measuredWrapWidth = wrapWidth;
+    }
+    float width = measuredBounds.X * camera.Zoom;
+    float height = measuredBounds.Y * camera.Zoom;
+    float left = x - (TextAlignment == TextAlignment.Center ? width * 0.5f
+      : TextAlignment == TextAlignment.Right ? width : 0);
+    float margin = FontSize * camera.Zoom;
+    var viewport = _graphicsDevice.Viewport;
+    return left + width + margin < 0 || left - margin > viewport.Width
+      || y + height + margin < 0 || y - margin > viewport.Height;
+  }
+#else
+  private const float TargetScale = 1f;
+#endif
 
   public override void Render(ISystemManagers managers)
   {
-#if KNI_WEB
-    return;
-#endif
     var position = new Vector2(
         this.GetAbsoluteLeft(),
         this.GetAbsoluteTop());
@@ -121,14 +157,17 @@ public class FontStashSharpText : RenderableBase
     var camera = SystemManagers.Default.Renderer.Camera;
 
     camera.WorldToScreen(position.X, position.Y, out var x, out var y);
-    position = new Vector2(x, y);
 
     var r = FontManager.GetTextRenderer("Roboto_Regular_ttf");
+#if WEB
+    if (IsOffscreen(r, camera, x, y)) return;
+#endif
+    position = new Vector2(x, y) * TargetScale;
 
     r.PositiveYIsDown = true;
     r.ResetLayout();
 
-    var fontSize = FontSize * camera.Zoom;
+    var fontSize = FontSize * camera.Zoom * TargetScale;
 
     // position.Y -= measure.Y * 2.0f;
 
@@ -145,7 +184,7 @@ public class FontStashSharpText : RenderableBase
       _ => 0f,
     };
     r.LayoutText(Text, position, FillColor, StrokeColor, fontSize, 0, Vector2.Zero,
-      -1, WrapText, GetWrapWidth() * camera.Zoom, horizontalAlignment);
+      -1, WrapText, GetWrapWidth() * camera.Zoom * TargetScale, horizontalAlignment);
     // r.SimpleLayoutText(text, position, color, strokeColor, scale, -1, wrap, wrapAt);
     // r.RenderStroke();
     //

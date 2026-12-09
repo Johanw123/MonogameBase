@@ -394,7 +394,7 @@ public partial class RenderGuiSystem
 
   private GpuParticleSystem GetSignalParticlePool(int index)
   {
-#if KNI_WEB
+#if WEB
     return null;
 #else
     if (EffectCache.GpuParticlesFx?.IsLoaded != true || EffectCache.GpuParticlesFx.IsFailed) return null;
@@ -547,7 +547,7 @@ public partial class RenderGuiSystem
 
   private void EmitSignalParticles(int index, int rarity)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
     var card = SignalCard(index);
@@ -578,7 +578,7 @@ public partial class RenderGuiSystem
 
   private void EmitSignalHoverIgnition(int index, int rarity)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
     var baseColor = SignalRarity(rarity).Color;
@@ -622,7 +622,7 @@ public partial class RenderGuiSystem
 
   private void EmitSignalSelectIgnition(int index, int rarity)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
     pool.Drag = SelectParticleDrag;
@@ -670,7 +670,7 @@ public partial class RenderGuiSystem
 
   private void EmitSignalSelectDissolveWave(int index, int rarity, float dissolveProgress)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null || pool.PendingBursts >= GpuParticleSystem.MaxPendingBursts - 10) return;
 
@@ -716,7 +716,7 @@ public partial class RenderGuiSystem
 
   private void EmitSignalSelectCoreFinale(int index, int rarity)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
 
@@ -790,7 +790,7 @@ public partial class RenderGuiSystem
 
   private void EmitSignalHoverStream(int index, int rarity, float time)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null || pool.PendingBursts >= GpuParticleSystem.MaxPendingBursts - 8) return;
 

@@ -138,12 +138,12 @@ public static class GuiPalette
   {
     try
     {
-#if !KNI_WEB
+#if !WEB
       string source = Demo.IsDev ? DebugSoundEffects.FindSourceContentDirectory() : null;
       using var stream = source != null ? File.OpenRead(Path.Combine(source, ManifestPath))
-        : TitleContainer.OpenStream("Content/" + ManifestPath);
+        : JapeFramework.TitleFiles.OpenStream("Content/" + ManifestPath);
 #else
-      using var stream = TitleContainer.OpenStream("Content/" + ManifestPath);
+      using var stream = JapeFramework.TitleFiles.OpenStream("Content/" + ManifestPath);
 #endif
       Apply(Read(stream));
       saved = Snapshot();

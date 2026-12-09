@@ -71,7 +71,7 @@ public partial class AudioManager
     try
     {
       Dictionary<string, SoundCue[]> defaults;
-#if !KNI_WEB
+#if !WEB
       string sourceContent = Demo.IsDev ? DebugSoundEffects.FindSourceContentDirectory() : null;
       if (sourceContent != null)
       {
@@ -81,14 +81,14 @@ public partial class AudioManager
       else
 #endif
       {
-        using var stream = TitleContainer.OpenStream("Content/" + SoundEffectDefaults.ManifestPath);
+        using var stream = JapeFramework.TitleFiles.OpenStream("Content/" + SoundEffectDefaults.ManifestPath);
         defaults = SoundEffectDefaults.Read(stream);
       }
 
       foreach (var (name, cues) in defaults)
       {
         var soundEvent = Enum.Parse<SoundEvent>(name);
-#if !KNI_WEB
+#if !WEB
         // A saved assignment also works when launching an existing binary without rebuilding content.
         if (sourceContent != null)
         {
@@ -119,7 +119,7 @@ public partial class AudioManager
     {
       Log.Warning(error, "Could not read sound event defaults; using built-in assignments");
     }
-#if !KNI_WEB
+#if !WEB
     foreach (var pair in _eventCues) _startupCues[pair.Key] = pair.Value;
 #endif
   }

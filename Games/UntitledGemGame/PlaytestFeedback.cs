@@ -315,7 +315,7 @@ public static class PlaytestFeedback
 
   public static Vector2 VirtualCursor()
   {
-#if !KNI_WEB
+#if !WEB
     if (Capture.CaptureSession.Active) return GameInput.UiCursor;
 #endif
     if (BaseGame.BoxingViewportAdapterGui == null)
@@ -600,7 +600,7 @@ public static class PlaytestFeedback
     {
       if (!string.IsNullOrWhiteSpace(LocalLogPathOverride))
         return LocalLogPathOverride;
-#if KNI_WEB
+#if WEB
       return "/saves/feedback_log.jsonl";
 #else
       string saveDir = Path.GetDirectoryName(Path.GetFullPath(GameSaveStore.DefaultPath))
@@ -614,7 +614,7 @@ public static class PlaytestFeedback
   {
     try
     {
-#if !KNI_WEB
+#if !WEB
       if (Capture.CaptureSession.Active) return;
 #endif
       string path = LocalFeedbackLogPath;

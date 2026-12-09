@@ -13,7 +13,7 @@ public partial class RenderGuiSystem
 
   private GpuParticleSystem GetModuleRevealParticlePool()
   {
-#if KNI_WEB
+#if WEB
     return null;
 #else
     if (EffectCache.GpuParticlesFx?.IsLoaded != true || EffectCache.GpuParticlesFx.IsFailed) return null;
@@ -42,7 +42,7 @@ public partial class RenderGuiSystem
 
   private void UpdateModuleRevealParticles(float dt, ModuleRarity rarity, float progress, bool ready)
   {
-#if !KNI_WEB
+#if !WEB
     var pool = GetModuleRevealParticlePool();
     if (pool == null) return;
 

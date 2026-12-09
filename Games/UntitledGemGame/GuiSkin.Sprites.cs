@@ -545,7 +545,7 @@ public static partial class GuiSkin
       : "Content/Menu/" + assetName + ".png";
     try
     {
-      using var stream = TitleContainer.OpenStream(relPath);
+      using var stream = JapeFramework.TitleFiles.OpenStream(relPath);
       using var ms = new MemoryStream();
       stream.CopyTo(ms);
       return ms.ToArray();

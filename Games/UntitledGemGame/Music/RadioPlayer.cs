@@ -26,7 +26,7 @@ internal sealed class RadioPlayer : IDisposable
   private bool menu, disposed, failed;
 
   public RadioPlayer(Func<string, Stream> open = null)
-    => this.open = open ?? (name => TitleContainer.OpenStream(Root + name));
+    => this.open = open ?? (name => JapeFramework.TitleFiles.OpenStream(Root + name));
 
   public void Update(bool inMenu, float volume, bool paused = false)
   {
@@ -86,7 +86,7 @@ internal sealed class RadioPlayer : IDisposable
     lastTrack = rotation.Dequeue();
     var next = lastTrack;
     var token = cancellation.Token;
-#if KNI_WEB
+#if WEB
     loading = RadioAudio.LoadAsync(next, open, token);
 #else
     loading = Task.Run(() => RadioAudio.LoadAsync(next, open, token), token);

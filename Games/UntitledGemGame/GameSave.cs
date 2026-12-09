@@ -71,7 +71,7 @@ namespace UntitledGemGame
 
   public sealed class GameSaveStore
   {
-#if KNI_WEB
+#if WEB
     public static string DefaultPath => "/saves/progress.json";
 #else
     // Capture sessions stage throwaway saves and recorded runs keep their own; never touch the player's progress.

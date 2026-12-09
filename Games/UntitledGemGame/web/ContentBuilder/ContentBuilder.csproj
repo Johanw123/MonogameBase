@@ -1,9 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Content builder for the browser. It compiles the same collection rules as
+       ../../ContentBuilder (Builder.cs) against the MonoGame release that knows WebGL2. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <UseAppHost>false</UseAppHost>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UseAppHost>false</UseAppHost>
+    <DefineConstants>$(DefineConstants);WEB</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ContentBuilder/Builder/Builder.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Content.Pipeline" Version="$(MonoGameWebVersion)" />
+    <PackageReference Include="MonoGame.Framework.Native" Version="$(MonoGameWebVersion)" PrivateAssets="All" />
+  </ItemGroup>
 </Project>

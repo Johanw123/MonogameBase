@@ -12,7 +12,7 @@ public partial class UntitledGemGameGameScreen
     if (!GameStarted || m_prestiging || m_postPrestige || GameMain.IsPaused
       || RenderGuiSystem.Instance.IsOverlayVisible) return;
     var ship = m_camera.WorldToScreen(HomeBasePos);
-#if KNI_WEB
+#if WEB
     ship *= 2f;
 #endif
     bool shell = !PlanetShell.Broken(m_gameState.ShellDamage);

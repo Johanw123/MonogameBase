@@ -49,7 +49,7 @@ internal static class GameplayPreloader
     var loadingAsset = AssetManager.LoadAsync<T>(path,
       callbackDone: _ => System.Threading.Interlocked.Exchange(ref completed, 1));
     asset = loadingAsset;
-#if KNI_WEB
+#if WEB
     completed = 1;
 #endif
     return () =>
@@ -66,13 +66,13 @@ internal static class GameplayPreloader
     };
   }
 
-#if KNI_WEB
+#if WEB
   private static long lastBrowserFrame = -1;
 #endif
   public static void Update()
   {
     UpdateMenuLoads();
-#if KNI_WEB
+#if WEB
     // Fixed-step catch-up may call Update repeatedly before the next browser paint.
     if (lastBrowserFrame == Web.WebBootstrap.FrameIndex) return;
     lastBrowserFrame = Web.WebBootstrap.FrameIndex;

@@ -146,12 +146,7 @@ public class SdfRectRenderer
     Vector2 center = new Vector2(rect.X + rect.Width / 2f, rect.Y + rect.Height / 2f);
     Vector2 halfSize = new Vector2(rect.Width / 2f, rect.Height / 2f);
 
-    float padding =
-#if KNI_WEB
-      8f;
-#else
-      20f;
-#endif
+    float padding = 20f;
     if (!RenderVisibility.Intersects(rect.Left - padding, rect.Top - padding,
         rect.Right + padding, rect.Bottom + padding, _viewProjection)) return;
     int vIndex = _rectCount * 4;

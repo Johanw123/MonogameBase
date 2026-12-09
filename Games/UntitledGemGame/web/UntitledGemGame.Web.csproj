@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Browser build on MonoGame's WebGL2 platform. It compiles the same game sources as
+       ../UntitledGemGame.csproj with WEB defined. Build it with ../export-web.sh. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AssemblyName>UntitledGemGame</AssemblyName>
+    <RootNamespace>UntitledGemGame</RootNamespace>
+    <WasmBuildNative>true</WasmBuildNative>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);WEB</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The helper projects live in subfolders; keep their bin/obj files out of the publish output. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);ContentBuilder/**;Framework/**;Generators/**;ShaderBuilder/**;Shapes/**;export/**</DefaultItemExcludes>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <SkipAposShapeContent>true</SkipAposShapeContent>
+    <!-- Interpreted code is far too slow for the simulation; compile ahead of time when publishing. -->
+    <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
+    <!-- Gum, MonoGame.Extended and the game reach types through reflection; trim only the runtime libraries. -->
+    <TrimMode>partial</TrimMode>
+    <MonoGamePlatform>WebGL2</MonoGamePlatform>
+    <!-- Game content is already compressed (LZ4 content files, Ogg); .br/.gz copies only slow the publish down. -->
+    <CompressionExcludePatterns>$(CompressionExcludePatterns);Content/**</CompressionExcludePatterns>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../**/*.cs" Exclude="../bin/**;../obj/**;../web/**;../Tests/**;../Simulation/**;../ContentBuilder/**;../ThirdParty/**;../tools/**" />
+    <Compile Include="Program.cs;WebBootstrap.cs;WebFontCreator.cs;WebHudRenderScope.cs" />
+    <Compile Include="../../Generation/JsonObjects.cs" />
+    <AdditionalFiles Include="../Content/Data/upgrades.json;../Content/Data/upgrades_abilities.json;../Content/Data/upgrades_meta.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="GumCommon;MonoGameGum;MonoGame.Extended;JapeFramework;Apos.Shapes" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Native" Version="$(MonoGameWebVersion)" />
+    <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" Version="$(MonoGameWebVersion)" />
+    <PackageReference Include="NVorbis" Version="0.10.4" />
+    <PackageReference Include="Apos.Tweens" Version="0.2.0" />
+    <PackageReference Include="FontStashSharp.MonoGame" Version="1.5.6" />
+    <PackageReference Include="Gum.MonoGame" Version="2026.8.3.1" />
+    <PackageReference Include="MonoGame.Extended" Version="6.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Framework/Framework.csproj" />
+    <ProjectReference Include="Shapes/Shapes.csproj" />
+    <ProjectReference Include="Generators/UpgradesGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Import Project="BuildContent.targets" />
+</Project>

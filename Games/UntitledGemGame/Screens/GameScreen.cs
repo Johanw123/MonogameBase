@@ -384,7 +384,7 @@ namespace UntitledGemGame.Screens
       GemSurfaceTexture.RedGemIcon();
       GemSurfaceTexture.CoreShardIcon();
       GemSurfaceTexture.PrestigeOrbIcon();
-#if !KNI_WEB
+#if !WEB
       GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false);
 #endif
       yield return "Preparing the arrival…";
@@ -435,7 +435,7 @@ namespace UntitledGemGame.Screens
     {
       if (GameMain.IsPaused || m_prestiging || m_postPrestige || !progressReady
         || !m_upgradeManager.UGM.SignalsUnlocked || !m_gameState.Signals.TryScan(m_gameState, random, SignalCatalog.IsAvailable)) return false;
-#if !KNI_WEB
+#if !WEB
       if (Capture.CaptureSession.Active) Capture.Staging.ApplyQueuedSignalScan(m_gameState.Signals.PendingChoices);
 #endif
       AudioManager.Instance.PlaySound(SoundEvent.SignalScan);
@@ -695,7 +695,7 @@ namespace UntitledGemGame.Screens
 
     public override void Update(GameTime gameTime)
     {
-#if !KNI_WEB
+#if !WEB
       Capture.RunRecording.Update(this);
 #endif
       _renderGuiSystem?.UpdateSignalAudio();
@@ -1265,7 +1265,7 @@ namespace UntitledGemGame.Screens
     {
       if (!GameInput.WindowActive || GameMain.SoundEffectsLabCapturesInput)
         return false;
-#if !KNI_WEB
+#if !WEB
       if (_renderGuiSystem?.IsPopoutFocused == true)
         return false;
 #endif
@@ -1622,7 +1622,7 @@ namespace UntitledGemGame.Screens
         DrawGpuParticleDebug();
         RenderGuiSystem.DrawSignalHoverDebug();
         RenderGuiSystem.DrawSignalSelectionDebug();
-#if !KNI_WEB
+#if !WEB
         if (ImGui.Button("Sound effects lab (F8)")) GameMain.OpenSoundEffectsLab();
         if (Demo.IsDev)
         {

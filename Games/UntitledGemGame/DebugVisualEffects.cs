@@ -18,7 +18,7 @@ internal static class DebugVisualEffects
     ImGui.SameLine();
     if (ImGui.Button("Original look")) { VisualEffects.Original(); VisualEffects.Bypass = false; }
     ImGui.Checkbox("Compare original (keep my tweaks)", ref VisualEffects.Bypass);
-#if !KNI_WEB
+#if !WEB
     string content = Demo.IsDev ? DebugSoundEffects.FindSourceContentDirectory() : null;
     ImGui.BeginDisabled(content == null);
     if (ImGui.Button("Save as default"))

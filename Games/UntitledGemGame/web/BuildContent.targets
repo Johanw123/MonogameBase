@@ -1,0 +1,41 @@
+<Project>
+  <!-- Builds the game's content for WebGL2 into wwwroot/Content before the web project
+       compiles: textures, sounds and copied files through MonoGame's content builder,
+       shaders through ShadowDusk. Pass -p:SkipWebContent=true to reuse the last build. -->
+  <PropertyGroup>
+    <WebContentBuilder>$(MSBuildThisFileDirectory)ContentBuilder/ContentBuilder.csproj</WebContentBuilder>
+    <WebShaderBuilder>$(MSBuildThisFileDirectory)ShaderBuilder/ShaderBuilder.csproj</WebShaderBuilder>
+    <WebContentRoot>$(MSBuildThisFileDirectory)wwwroot</WebContentRoot>
+    <WebContentTemp>$(MSBuildThisFileDirectory)obj/content</WebContentTemp>
+    <WebGameDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..'))</WebGameDirectory>
+  </PropertyGroup>
+  <Target Name="BuildWebContent" AfterTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true' And '$(SkipWebContent)' != 'true'">
+    <!-- Build-time host tools: keep the browser target settings out of their builds. -->
+    <MSBuild Projects="$(WebContentBuilder);$(WebShaderBuilder)" Targets="Restore" Properties="MSBuildRestoreSessionId=WebContentTools"
+      RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishTrimmed;PublishAot" />
+    <MSBuild Projects="$(WebContentBuilder)" Targets="Build"
+      RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishTrimmed;PublishAot">
+      <Output TaskParameter="TargetOutputs" ItemName="_WebContentBuilderAssembly" />
+    </MSBuild>
+    <MSBuild Projects="$(WebShaderBuilder)" Targets="Build"
+      RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishTrimmed;PublishAot">
+      <Output TaskParameter="TargetOutputs" ItemName="_WebShaderBuilderAssembly" />
+    </MSBuild>
+    <Exec Command="dotnet &quot;@(_WebContentBuilderAssembly)&quot; build -p WebGL2 --compress -s Content -o &quot;$(WebContentRoot)&quot; -i &quot;$(WebContentTemp)&quot;"
+      WorkingDirectory="$(WebGameDirectory)" CustomErrorRegularExpression="\[E\] .+" CustomWarningRegularExpression="\[W\] .+" />
+    <Exec Command="dotnet &quot;@(_WebShaderBuilderAssembly)&quot; &quot;$(WebGameDirectory)Content&quot; &quot;$(WebContentRoot)/Content&quot;"
+      WorkingDirectory="$(WebGameDirectory)" CustomErrorRegularExpression="\[E\] .+" />
+  </Target>
+  <!-- wwwroot/Content does not exist when the project is evaluated for a first build, and
+       files from an earlier build are already listed. List each generated file once. -->
+  <Target Name="AddWebContentAssets" AfterTargets="BuildWebContent" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_WebContentAsset Include="$(WebContentRoot)/Content/**/*" />
+      <Content Remove="@(_WebContentAsset->'wwwroot/Content/%(RecursiveDir)%(Filename)%(Extension)')" />
+      <Content Remove="@(_WebContentAsset->'wwwroot\Content\%(RecursiveDir)%(Filename)%(Extension)')" />
+      <Content Include="@(_WebContentAsset->'wwwroot\Content\%(RecursiveDir)%(Filename)%(Extension)')">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+</Project>

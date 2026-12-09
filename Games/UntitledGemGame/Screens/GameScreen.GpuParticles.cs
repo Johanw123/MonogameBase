@@ -38,7 +38,7 @@ public partial class UntitledGemGameGameScreen
 
   private GpuParticleSystem GetParticleSystem()
   {
-#if KNI_WEB
+#if WEB
     return null;
 #else
     if (gpuParticles != null) return gpuParticles;
@@ -110,7 +110,7 @@ public partial class UntitledGemGameGameScreen
   private void DrawGpuParticleDebug()
   {
     if (!ImGui.CollapsingHeader("GPU particles")) return;
-#if KNI_WEB
+#if WEB
     ImGui.TextWrapped("The texture-based GPU particle prototype is currently available in the desktop build.");
 #else
     ImGui.Checkbox("Gameplay particle effects", ref gameplayParticlesEnabled);

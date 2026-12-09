@@ -83,7 +83,10 @@ public partial class RenderGuiSystem
     if (previous == next) return;
     var screen = UntitledGemGameGameScreen.Instance;
     bool betweenRuns = screen?.m_postPrestige == true || screen?.m_prestiging == true;
-    bool instant = UntitledGemGame.Capture.CaptureSession.Active || betweenRuns || IsDetached;
+    bool instant = betweenRuns || IsDetached;
+#if !WEB
+    instant |= UntitledGemGame.Capture.CaptureSession.Active;
+#endif
     if (instant)
     {
       terminalOpenProgress = next != UpgradeTypes.None ? 1f : 0f;
@@ -104,7 +107,11 @@ public partial class RenderGuiSystem
 
   private void UpdateTerminalAnimation(float dt)
   {
-    if (UntitledGemGame.Capture.CaptureSession.Active || ChoosingTalents || IsDetached)
+    bool settled = ChoosingTalents || IsDetached;
+#if !WEB
+    settled |= UntitledGemGame.Capture.CaptureSession.Active;
+#endif
+    if (settled)
     {
       terminalOpenProgress = drawUpgradesGui ? 1f : 0f;
       return;

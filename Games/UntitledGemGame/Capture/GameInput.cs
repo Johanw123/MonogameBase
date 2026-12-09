@@ -7,7 +7,7 @@ namespace UntitledGemGame;
 // Normally the real mouse; a capture session substitutes a scripted pointer.
 public static class GameInput
 {
-#if KNI_WEB
+#if WEB
   public static MouseStateExtended Mouse => MouseExtended.GetState();
   public static bool WindowActive => GameMain.Instance.IsActive;
   public static Vector2 UiCursor => new(GumService.Default.Cursor.X, GumService.Default.Cursor.Y);

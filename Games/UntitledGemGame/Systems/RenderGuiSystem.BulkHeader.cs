@@ -8,7 +8,7 @@ public partial class RenderGuiSystem
 {
   public static Rectangle UpgradesBulkButton(int index) => new(
     UpgradesExtractButton.Right + 36 + index * 300, UpgradesHeaderCenterY - 38, 284, 76);
-#if !KNI_WEB
+#if !WEB
   private Rectangle PopoutButton => new(
     (BulkUpgradeButtonsShown ? UpgradesBulkButton(1).Right : UpgradesExtractButton.Right) + 16,
     UpgradesHeaderCenterY - 38, 220, 76);
@@ -23,7 +23,7 @@ public partial class RenderGuiSystem
   {
     if (m_upgradeWindowType != UpgradeTypes.Upgrades || !drawUpgradesGui
       || IsDetached && !IsPopoutFocused || !GameInput.Mouse.WasButtonPressed(MouseButton.Left)) return false;
-#if !KNI_WEB
+#if !WEB
     if (PopoutButton.Contains(PanelPointer))
     {
       PanelDismissInputCaptured = true;
@@ -57,7 +57,7 @@ public partial class RenderGuiSystem
         GuiSkin.HudButton(batch, bounds, GuiSkin.PanelAccent, false,
           enabled && bounds.Contains(PanelPointer), opacity: enabled ? 1f : 0.45f);
       }
-#if !KNI_WEB
+#if !WEB
     GuiSkin.HudButton(batch, PopoutButton, GuiSkin.Accent, false, PopoutButton.Contains(PanelPointer));
 #endif
     batch.End();
@@ -65,7 +65,7 @@ public partial class RenderGuiSystem
       for (int index = 0; index < 2; index++)
         DrawHeaderActionLabel(UpgradesBulkButton(index), index == 0 ? Loc.T("Upgrade cheapest") : Loc.T("Spend all"),
           enabled ? GuiSkin.ButtonTextColor : GuiSkin.MutedTextColor);
-#if !KNI_WEB
+#if !WEB
     DrawHeaderActionLabel(PopoutButton, popoutError == null ? IsDetached ? Loc.T("Dock") : Loc.T("Pop out")
       : Loc.T(popoutError), GuiSkin.ButtonTextColor);
 #endif
