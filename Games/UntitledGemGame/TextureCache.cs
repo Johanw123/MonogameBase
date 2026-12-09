@@ -186,7 +186,8 @@ namespace UntitledGemGame
       GameplayPreloader.Queue<Effect>("Shaders/ArcAnchor.fx", asset => ArcAnchorFx = asset);
       GameplayPreloader.Queue<Effect>("Shaders/RailgunBolt.fx", asset => RailgunBoltFx = asset);
       GameplayPreloader.Queue<Effect>("Shaders/ModuleEffects.fx", asset => ModuleEffectsFx = asset, optional: true);
-      GpuParticlesFx = GameplayPreloader.LoadMenu<Effect>("Shaders/GpuParticles.fx");
+      // Left unset where GPU particles cannot run. Every user treats that as "not available".
+      if (GpuParticleSystem.Supported) GpuParticlesFx = GameplayPreloader.LoadMenu<Effect>("Shaders/GpuParticles.fx");
       GameplayPreloader.Queue<Effect>("Shaders/JuicySDFRect.fx", asset => RectangleSdfFx = asset);
       // BlurFx = AssetManager.LoadAsync<Effect>("Shaders/BlurShader.fx");
 

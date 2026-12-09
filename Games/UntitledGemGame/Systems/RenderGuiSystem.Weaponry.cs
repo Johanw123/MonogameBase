@@ -58,7 +58,9 @@ public partial class RenderGuiSystem
     if (UpgradeManager.Instance.m_upgradesWindowWeaponry is { } window)
       window.IsVisible = m_upgradeWindowType == UpgradeTypes.Weaponry && SelectedWeaponUnlocked;
     var camera = SystemManagers.Default.Renderer.Camera;
-    targetZoom = camera.Zoom = 1f;
+    targetZoom = 1f;
+    // Also runs at the start of each draw.
+    camera.Zoom = ScreenCameraZoom;
     camera.Position = new System.Numerics.Vector2(selectedWeaponTab * Weaponry.TabStride, 0);
     camera.CameraCenterOnScreen = CameraCenterOnScreen.TopLeft;
     Renderer.UseBasicEffectRendering = false;

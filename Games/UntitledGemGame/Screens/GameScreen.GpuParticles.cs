@@ -38,13 +38,9 @@ public partial class UntitledGemGameGameScreen
 
   private GpuParticleSystem GetParticleSystem()
   {
-#if WEB
-    return null;
-#else
     if (gpuParticles != null) return gpuParticles;
     if (EffectCache.GpuParticlesFx?.IsLoaded != true || EffectCache.GpuParticlesFx.IsFailed) return null;
     return gpuParticles = new GpuParticleSystem(GraphicsDevice, EffectCache.GpuParticlesFx.Value, ParticlePoolSizes[particlePoolChoice]);
-#endif
   }
 
   public int EmitParticleBurst(in GpuParticleBurst burst) => GetParticleSystem()?.Emit(burst) ?? 0;
@@ -110,9 +106,6 @@ public partial class UntitledGemGameGameScreen
   private void DrawGpuParticleDebug()
   {
     if (!ImGui.CollapsingHeader("GPU particles")) return;
-#if WEB
-    ImGui.TextWrapped("The texture-based GPU particle prototype is currently available in the desktop build.");
-#else
     ImGui.Checkbox("Gameplay particle effects", ref gameplayParticlesEnabled);
     float mult = gameplayParticleMultiplier;
     if (ImGui.SliderFloat("Gameplay particle multiplier", ref mult, 1f, 2000f, "%.1fx", ImGuiSliderFlags.Logarithmic))
@@ -150,6 +143,5 @@ public partial class UntitledGemGameGameScreen
     if (ImGui.SliderFloat("Particle drag", ref drag, 0, 5)) gpuParticles.Drag = drag;
     float gravity = gpuParticles.Acceleration.Y;
     if (ImGui.SliderFloat("Particle gravity", ref gravity, -150, 150)) gpuParticles.Acceleration = new Vector2(0, gravity);
-#endif
   }
 }

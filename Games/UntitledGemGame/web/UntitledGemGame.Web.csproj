@@ -25,9 +25,11 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../**/*.cs" Exclude="../bin/**;../obj/**;../web/**;../Tests/**;../Simulation/**;../ContentBuilder/**;../ThirdParty/**;../tools/**" />
-    <Compile Include="Program.cs;WebBootstrap.cs;WebFontCreator.cs;WebHudRenderScope.cs" />
+    <Compile Include="Program.cs;WebBootstrap.cs;WebFontCreator.cs;WebHudRenderScope.cs;GpuParticleGlRenderer.cs" />
     <Compile Include="../../Generation/JsonObjects.cs" />
     <AdditionalFiles Include="../Content/Data/upgrades.json;../Content/Data/upgrades_abilities.json;../Content/Data/upgrades_meta.json" />
+    <!-- The particle draw shaders, under the same resource names as in the desktop game. -->
+    <EmbeddedResource Include="../Content/Shaders/GpuParticles.*.glsl" LogicalName="UntitledGemGame.Content.Shaders.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <TrimmerRootAssembly Include="GumCommon;MonoGameGum;MonoGame.Extended;JapeFramework;Apos.Shapes" />

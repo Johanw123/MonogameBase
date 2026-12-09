@@ -1490,6 +1490,15 @@ public partial class RenderGuiSystem
         keepBackdrop: false);
   }
 
+  // Zoom that shows HUD coordinates unscaled. The browser draws the HUD at half size, and
+  // only while drawing, so a camera framed during a draw has to keep that scale.
+  private static float ScreenCameraZoom =>
+#if WEB
+    UntitledGemGame.Web.WebHudRenderScope.IsDrawing ? 0.5f : 1f;
+#else
+    1f;
+#endif
+
   private static void WithScreenCamera(Action action)
   {
     var camera = SystemManagers.Default.Renderer.Camera;
@@ -1500,12 +1509,7 @@ public partial class RenderGuiSystem
     {
       camera.CameraCenterOnScreen = CameraCenterOnScreen.TopLeft;
       camera.Position = System.Numerics.Vector2.Zero;
-      camera.Zoom =
-#if WEB
-        UntitledGemGame.Web.WebHudRenderScope.IsDrawing ? 0.5f : 1f;
-#else
-        1f;
-#endif
+      camera.Zoom = ScreenCameraZoom;
       action();
     }
     finally

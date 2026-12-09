@@ -2,11 +2,6 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-#if WEB
-// The unsupported browser constructor always throws before assigning desktop resources.
-#pragma warning disable CS0649
-#endif
-
 namespace UntitledGemGame;
 
 internal readonly record struct GpuParticleDrawRange(int Start, int Count);
@@ -42,10 +37,8 @@ public sealed class GpuParticleSystem : IDisposable
   private readonly EffectTechnique clearTechnique, spawnTechnique, updateTechnique, bindTechnique;
   private readonly EffectParameter spawnRange, spawnPositionVelocity, spawnSpeedLifetime,
     spawnSizeShape, spawnSpreadColor, simulationStep, simulationAcceleration, positionMap, velocityMap;
-#if !WEB
   private GpuParticleGlRenderer renderer;
   private bool rebuildRenderer;
-#endif
   private int pendingCount, nextSlot, readIndex, rangeCount;
   private uint sequence;
   private float pendingTime;
@@ -64,6 +57,8 @@ public sealed class GpuParticleSystem : IDisposable
     new(new Vector3(-2, -3, 0), Vector2.Zero)
   ];
 
+  /// <summary>False where the platform cannot run the simulation or the draw.</summary>
+  public static bool Supported => GpuParticleGlRenderer.Supported;
   public int TextureSize { get; }
   public int Capacity => TextureSize * TextureSize;
   public int PendingBursts => pendingCount;
@@ -82,9 +77,6 @@ public sealed class GpuParticleSystem : IDisposable
   {
     ArgumentNullException.ThrowIfNull(graphics);
     ArgumentNullException.ThrowIfNull(sourceEffect);
-#if WEB
-    throw new PlatformNotSupportedException("GPU particles currently target MonoGame DesktopGL.");
-#else
     if (textureSize < 1 || textureSize > 1024) throw new ArgumentOutOfRangeException(nameof(textureSize));
     this.graphics = graphics;
     TextureSize = textureSize;
@@ -118,7 +110,6 @@ public sealed class GpuParticleSystem : IDisposable
       graphics.DeviceReset += OnDeviceReset;
     }
     catch { Dispose(); throw; }
-#endif
   }
 
   private RenderTarget2D CreateTarget() => new(graphics, TextureSize, TextureSize, false,
@@ -127,9 +118,7 @@ public sealed class GpuParticleSystem : IDisposable
   private void OnDeviceReset(object sender, EventArgs args)
   {
     Clear();
-#if !WEB
     rebuildRenderer = true;
-#endif
   }
 
   /// <summary>A bounded ring replaces the oldest slots on wrap. A full burst queue returns zero.</summary>
@@ -186,14 +175,12 @@ public sealed class GpuParticleSystem : IDisposable
     if (pendingCount == 0 && (pendingTime == 0 || ActiveRows == 0)) return;
     if (!float.IsFinite(Drag) || Drag < 0 || !float.IsFinite(Acceleration.X) || !float.IsFinite(Acceleration.Y))
       throw new InvalidOperationException("Acceleration must be finite and drag finite and nonnegative.");
-#if !WEB
     if (rebuildRenderer)
     {
       renderer.Dispose();
       renderer = new GpuParticleGlRenderer();
       rebuildRenderer = false;
     }
-#endif
     using var state = new DeviceState(this, true);
     graphics.BlendState = BlendState.Opaque;
     graphics.DepthStencilState = DepthStencilState.None;
@@ -344,9 +331,7 @@ public sealed class GpuParticleSystem : IDisposable
     velocityMap.SetValue(velocities[readIndex]);
     Apply(bindTechnique);
     graphics.DrawUserPrimitives(PrimitiveType.TriangleList, BindingTriangle, 0, 1);
-#if !WEB
     renderer.Draw(viewProjection, TextureSize, graphics.RenderTargetCount > 0, drawRanges.AsSpan(0, rangeCount));
-#endif
     DrawCallsLastFrame = rangeCount;
     for (int i = 0; i < rangeCount; i++) DrawnSlotsLastFrame += drawRanges[i].Count;
   }
@@ -358,9 +343,7 @@ public sealed class GpuParticleSystem : IDisposable
     graphics.DeviceReset -= OnDeviceReset;
     foreach (var target in positions) target?.Dispose();
     foreach (var target in velocities) target?.Dispose();
-#if !WEB
     renderer?.Dispose();
-#endif
     effect?.Dispose();
     additive.Dispose();
     scissorState.Dispose();
@@ -381,11 +364,7 @@ public sealed class GpuParticleSystem : IDisposable
     public DeviceState(GpuParticleSystem owner, bool changesTargets)
     {
       device = owner.graphics;
-#if WEB
-      targets = changesTargets ? device.GetRenderTargets() : null;
-#else
       targets = changesTargets ? owner.savedTargets[device.RenderTargetCount] : null;
-#endif
       if (changesTargets) device.GetRenderTargets(targets);
       viewport = device.Viewport;
       scissor = device.ScissorRectangle;

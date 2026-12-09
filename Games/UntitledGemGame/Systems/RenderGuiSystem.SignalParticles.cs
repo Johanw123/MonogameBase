@@ -394,16 +394,12 @@ public partial class RenderGuiSystem
 
   private GpuParticleSystem GetSignalParticlePool(int index)
   {
-#if WEB
-    return null;
-#else
     if (EffectCache.GpuParticlesFx?.IsLoaded != true || EffectCache.GpuParticlesFx.IsFailed) return null;
     var pool = signalParticlePools[index] ??= new GpuParticleSystem(GameMain.Instance.GraphicsDevice,
       EffectCache.GpuParticlesFx.Value, 96);
     pool.Drag = signalSelectIndex == index ? SelectParticleDrag : HoverParticleDrag;
     pool.Acceleration = new Vector2(0f, signalSelectIndex == index ? SelectParticleBuoyancyY : HoverParticleBuoyancyY);
     return pool;
-#endif
   }
 
   internal void UpdateSignalParticles(float dt)
@@ -547,7 +543,6 @@ public partial class RenderGuiSystem
 
   private void EmitSignalParticles(int index, int rarity)
   {
-#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
     var card = SignalCard(index);
@@ -573,12 +568,10 @@ public partial class RenderGuiSystem
         Direction = 0, Spread = 0.15f, Speed = new Vector2(0.30f, 0.65f) * radius,
         Lifetime = new(0.35f, duration * 0.75f), Size = new(3.2f, 6.0f), Streak = true
       });
-#endif
   }
 
   private void EmitSignalHoverIgnition(int index, int rarity)
   {
-#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
     var baseColor = SignalRarity(rarity).Color;
@@ -617,12 +610,10 @@ public partial class RenderGuiSystem
         Radius = 16f, Streak = isStreak
       });
     }
-#endif
   }
 
   private void EmitSignalSelectIgnition(int index, int rarity)
   {
-#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
     pool.Drag = SelectParticleDrag;
@@ -665,12 +656,10 @@ public partial class RenderGuiSystem
       Speed = new Vector2(115f, 250f) * rarityBoost, Spread = 0.20f,
       Lifetime = SelectCoreStreakLifetime * 0.90f, Size = SelectCoreStreakSize, Streak = true
     });
-#endif
   }
 
   private void EmitSignalSelectDissolveWave(int index, int rarity, float dissolveProgress)
   {
-#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null || pool.PendingBursts >= GpuParticleSystem.MaxPendingBursts - 10) return;
 
@@ -711,12 +700,10 @@ public partial class RenderGuiSystem
         Radius = 24f, Streak = isStreak
       });
     }
-#endif
   }
 
   private void EmitSignalSelectCoreFinale(int index, int rarity)
   {
-#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null) return;
 
@@ -770,7 +757,6 @@ public partial class RenderGuiSystem
         Size = SelectCoreSparkSize * (1.05f + rarity * 0.06f)
       });
     }
-#endif
   }
 
   private static void SampleClamshellPerimeter(float normAngle, out Vector2 pos, out float outAngle)
@@ -790,7 +776,6 @@ public partial class RenderGuiSystem
 
   private void EmitSignalHoverStream(int index, int rarity, float time)
   {
-#if !WEB
     var pool = GetSignalParticlePool(index);
     if (pool == null || pool.PendingBursts >= GpuParticleSystem.MaxPendingBursts - 8) return;
 
@@ -840,7 +825,6 @@ public partial class RenderGuiSystem
         Lifetime = new(0.28f, 0.56f), Size = SocketStreakSize, Streak = true
       });
     }
-#endif
   }
 
   internal void SimulateSignalParticles()

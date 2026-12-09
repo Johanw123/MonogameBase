@@ -13,6 +13,7 @@ namespace UntitledGemGame;
 // It restores the native program/VAO so MonoGame's cached state remains accurate.
 internal sealed unsafe class GpuParticleGlRenderer : IDisposable
 {
+  public static bool Supported => true;
   private readonly Gl gl = new();
   private readonly IntPtr context = Gl.CurrentContext;
   private uint program, vao;

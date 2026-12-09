@@ -153,6 +153,8 @@
     </main>
     <noscript><p>Beyond the Belt needs JavaScript.</p></noscript>
     <script type="module">
+        import { createParticleRenderers } from "./gpu-particles.js";
+
         const root = document.getElementById("monogame-host");
         const canvas = document.getElementById("canvas");
         const loadingPanel = document.getElementById("game-loading");
@@ -222,6 +224,8 @@
             openUrl(url) {
                 globalThis.open(url, "_blank", "noopener");
             },
+            // Called from GpuParticleGlRenderer.cs.
+            particles: createParticleRenderers(canvas),
             onPageHide(callback) {
                 const flush = () => {
                     try { callback(); } catch (error) { console.warn("Could not flush the save.", error); }

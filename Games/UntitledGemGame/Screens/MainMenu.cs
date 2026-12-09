@@ -785,13 +785,9 @@ namespace UntitledGemGame.Screens
 
     private GpuParticleSystem GetParticleSystem()
     {
-#if WEB
-      return null;
-#else
       if (m_gpuParticles != null) return m_gpuParticles;
       if (EffectCache.GpuParticlesFx?.IsLoaded != true || EffectCache.GpuParticlesFx.IsFailed) return null;
       return m_gpuParticles = new GpuParticleSystem(GraphicsDevice, EffectCache.GpuParticlesFx.Value, 256);
-#endif
     }
 
     private void UpdateThrusterParticles(float dt)

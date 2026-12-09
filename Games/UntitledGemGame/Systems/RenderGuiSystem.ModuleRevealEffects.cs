@@ -13,13 +13,9 @@ public partial class RenderGuiSystem
 
   private GpuParticleSystem GetModuleRevealParticlePool()
   {
-#if WEB
-    return null;
-#else
     if (EffectCache.GpuParticlesFx?.IsLoaded != true || EffectCache.GpuParticlesFx.IsFailed) return null;
     return moduleRevealParticles ??= new GpuParticleSystem(GameMain.Instance.GraphicsDevice,
       EffectCache.GpuParticlesFx.Value, 96);
-#endif
   }
 
   private void ResetModuleRevealParticles()
@@ -42,7 +38,6 @@ public partial class RenderGuiSystem
 
   private void UpdateModuleRevealParticles(float dt, ModuleRarity rarity, float progress, bool ready)
   {
-#if !WEB
     var pool = GetModuleRevealParticlePool();
     if (pool == null) return;
 
@@ -137,7 +132,6 @@ public partial class RenderGuiSystem
     }
 
     pool.Update(dt);
-#endif
   }
 
   private void DrawModuleRevealEffects(SpriteBatch batch, Vector2 center, ModuleRarity rarity, float progress)

@@ -299,7 +299,7 @@ public partial class RenderGuiSystem
     if (rarity >= 2)
       batch.Draw(AssetManager.DefaultTexture, interior, color * (flash * (.035f + rarity * .015f)));
     int count = 10 + rarity * 10;
-    // Desktop motes live in a small GPU pool per card. Keep the analytic browser fallback.
+    // The motes live in a small GPU pool per card. This analytic version stands in where that is unavailable.
     for (int i = 0; signalParticlePools[index] == null && i < count; i++)
     {
       // Stable per-particle variation makes the burst independent of frame rate.

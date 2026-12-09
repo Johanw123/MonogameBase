@@ -338,6 +338,8 @@ internal sealed class GpuParticleChecks : Game
       [new GpuParticleBurst(Vector2.Zero, count, Color.Gold), major]);
     Set("gpuParticles", pool);
     Set("gameplayParticlesEnabled", true);
+    // The screen is built without running its field initializers.
+    Set("gameplayParticleMultiplier", 1f);
     reset.Invoke(screen, null);
     for (int i = 0; i < 10000; i++) Emit(40);
     check(Count() == 960 && pool.PendingBursts == 24, "Rapid fire must cap particle count and layer work per Update");
@@ -376,7 +378,8 @@ internal sealed class GpuParticleChecks : Game
     pool.Clear();
     reset.Invoke(screen, null);
     refill.Invoke(screen, [30f]);
-    Emit(int.MaxValue);
+    // One ordinary burst is capped well below the allowance, so drain it with several.
+    for (int i = 0; i < 10; i++) Emit(int.MaxValue);
     check(Count() == 960, "A long stall must not bank a particle emission storm");
   }
 }

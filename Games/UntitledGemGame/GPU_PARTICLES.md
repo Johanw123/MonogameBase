@@ -1,13 +1,13 @@
 # Texture-based GPU particles
 
-The desktop prototype uses the same technique as the local `VTFParticles` XNA
+The prototype uses the same technique as the local `VTFParticles` XNA
 sample and `UnityTextureLookupGpuParticles`: particle state lives in float
 textures, pixel shaders integrate it, and a vertex shader fetches it to place
 particle quads. This is a new implementation inspired by those projects.
 
 ## Gameplay effects
 
-Desktop gameplay now emits particles for:
+Gameplay emits particles for:
 
 - Cannon/manual impacts and critical hits: directional gold chips and orange embers.
   Rockets have wider sprays; railguns have faster cyan streaks. Mining lasers
@@ -33,7 +33,8 @@ Signal card reveals use separate 1,024-slot GPU pools in local UI coordinates
 and duration; Epic and Legendary also shed tangential sparks around the icon.
 The existing scanner rings and brief card illumination remain. UI pools follow
 cards across docking/resizing, clear when leaving the choices, and are disposed
-with the screen. Browser reveals retain their analytic particle fallback.
+with the screen. Where GPU particles are unavailable, reveals fall back to analytic
+particles.
 
 Planet combat callouts (critical hits, overloads, drill finishers, weak points,
 shock, resonance and detonation counts) are removed. Rewards and damage still
@@ -50,7 +51,6 @@ No per-particle CPU state, collisions or readbacks are added.
 **Tab → GPU particles → Gameplay particle effects** toggles these emissions for
 comparison. It is a temporary debug setting and is not saved. Already emitted
 particles finish naturally. The pool is created on demand at the selected size.
-Browser gameplay retains its existing effects and skips these desktop particles.
 The gameplay toggle controls world emissions; signal reveals use their own pools.
 
 ## Try it in the game
@@ -148,8 +148,30 @@ still uses ordinary MonoGame effects and render targets. No framework fork or
 additional rendering package is needed. The two GLSL files are embedded in the
 desktop executable so publishing includes them.
 
-This prototype is **desktop-only**. Browser controls explain that limitation;
-WebGL2 and other MonoGame backends need a verified draw adapter.
+## Browser drawing
+
+The browser build (`web/`) runs the same simulation through MonoGame's WebGL2
+platform and draws with the same two GLSL files, given a GLSL ES 3.00 header.
+That platform has no vertex texture slots either, and managed code cannot call
+WebGL directly, so `web/GpuParticleGlRenderer.cs` hands the draw to
+`web/wwwroot/gpu-particles.js`, which runs it on the game's own WebGL2 context
+and restores the program and vertex array afterwards. The state textures are
+bound by the same clipped MonoGame draw as on desktop.
+
+Two things differ from desktop. The simulation needs float render targets, which
+WebGL2 offers as the `EXT_color_buffer_float` extension; without it
+`GpuParticleSystem.Supported` is false, the effect is never loaded and no pool is
+created. And the compiled simulation shaders are rewritten for high-precision
+outputs and samplers (`web/ShaderBuilder`), because the platform's medium
+precision cannot hold positions or packed colours.
+
+Measured on 2026-12-09 in headless Chromium (RTX 3080, Release export, 60 fps cap), as
+main-thread time per frame with particles off and on: 0.9 ms and 1.0 ms on the menu,
+6.6 ms and 7.4 ms in a late-game save with 96,000 gems and every weapon firing. The
+frame rate did not change in either. `web/README.md` describes the framebuffer check
+that made the menu figure 6 ms before it was cached.
+
+Other MonoGame backends still need a verified draw adapter.
 Particles are cosmetic: they do not collide, sort by depth or affect game rules.
 
 ## Checks
