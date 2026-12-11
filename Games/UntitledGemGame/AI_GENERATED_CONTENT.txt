@@ -116,6 +116,12 @@ RawAssets/Steam/steam_page/
   library_logo_1280x720.png is a copy of the user's own
   Library/library_logo.png and is not AI-generated. Added 2026-11-21.
 
+web/wwwroot/favicon.ico
+  Browser tab icon of the web build (16 to 256 px): RawAssets/Steam/
+  shortcut_icon_scene.png (AI-composed, as described above) scaled down
+  with Pillow by Claude. Replaces the KNI placeholder icon.
+  Added 2026-12-11. Used by the web build.
+
 
 Made by Claude (Anthropic) in Antigravity
 -----------------------------------------

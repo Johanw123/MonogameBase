@@ -1405,7 +1405,7 @@ namespace UntitledGemGame.Screens
         float fade = Math.Clamp(popup.TimeRemaining / 0.28f, 0f, 1f);
         float popProgress = Math.Clamp(progress / 0.14f, 0f, 1f);
         float popScale = 1.0f + MathF.Sin(popProgress * MathHelper.Pi) * 0.18f;
-        Vector2 screenPosition = m_camera.WorldToScreen(popup.WorldPosition);
+        Vector2 screenPosition = HudLayout.FromWorld(m_camera, popup.WorldPosition);
         screenPosition.X += popup.HorizontalOffset;
         screenPosition.Y -= 58f + progress * 48f;
 
@@ -1421,7 +1421,7 @@ namespace UntitledGemGame.Screens
         float fadeIn = Math.Clamp(progress / 0.12f, 0f, 1f);
         float fadeOut = Math.Clamp(_resonancePopupTimeRemaining / 0.35f, 0f, 1f);
         float alpha = Math.Min(fadeIn, fadeOut);
-        Vector2 screenPosition = m_camera.WorldToScreen(HomeBasePos);
+        Vector2 screenPosition = HudLayout.FromWorld(m_camera, HomeBasePos);
         screenPosition.Y -= 105f + progress * 24f;
 
         DrawCenteredNotification(Loc.T("RESONANCE CASCADE!"), screenPosition.X, screenPosition.Y,

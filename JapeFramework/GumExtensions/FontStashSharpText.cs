@@ -59,8 +59,8 @@ public class FontStashSharpText : RenderableBase
   {
     // _spriteBatch.Begin(rasterizerState: _graphicsDevice.RasterizerState);
 #if WEB
-    // The browser draws the HUD into a half-size target.
-    _spriteBatch.Begin(transformMatrix: Matrix.CreateScale(0.5f));
+    // The browser draws the HUD into a target sized from its canvas.
+    _spriteBatch.Begin(transformMatrix: Matrix.CreateScale(JapeFramework.BaseGame.HudRenderScale.X, JapeFramework.BaseGame.HudRenderScale.Y, 1f));
 #else
     _spriteBatch.Begin();
 #endif
@@ -110,8 +110,8 @@ public class FontStashSharpText : RenderableBase
 
 #if WEB
   // Field fonts keep the 4K HUD projection while Gum's camera is scaled to the
-  // half-size target for the draw, so positions and sizes double on the way out.
-  private const float TargetScale = 2f;
+  // HUD target for the draw, so positions and sizes scale back on the way out.
+  private static Vector2 TargetScale => Vector2.One / JapeFramework.BaseGame.HudRenderScale;
 
   private string measuredText;
   private object measuredFont;
@@ -145,7 +145,7 @@ public class FontStashSharpText : RenderableBase
       || y + height + margin < 0 || y - margin > viewport.Height;
   }
 #else
-  private const float TargetScale = 1f;
+  private static Vector2 TargetScale => Vector2.One;
 #endif
 
   public override void Render(ISystemManagers managers)
@@ -167,7 +167,7 @@ public class FontStashSharpText : RenderableBase
     r.PositiveYIsDown = true;
     r.ResetLayout();
 
-    var fontSize = FontSize * camera.Zoom * TargetScale;
+    var fontSize = FontSize * camera.Zoom * TargetScale.X;
 
     // position.Y -= measure.Y * 2.0f;
 
@@ -184,7 +184,7 @@ public class FontStashSharpText : RenderableBase
       _ => 0f,
     };
     r.LayoutText(Text, position, FillColor, StrokeColor, fontSize, 0, Vector2.Zero,
-      -1, WrapText, GetWrapWidth() * camera.Zoom * TargetScale, horizontalAlignment);
+      -1, WrapText, GetWrapWidth() * camera.Zoom * TargetScale.X, horizontalAlignment);
     // r.SimpleLayoutText(text, position, color, strokeColor, scale, -1, wrap, wrapAt);
     // r.RenderStroke();
     //

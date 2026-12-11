@@ -77,7 +77,7 @@ relative, so the game also works from a subdirectory.
 | `UntitledGemGame.Web.csproj` | The browser project. Compiles `../**/*.cs` with `WEB`. |
 | `Program.cs`, `WebBootstrap.cs` | Entry point and the glue to the host page: canvas size, loading messages, saves. |
 | `WebFontCreator.cs` | Menu font rasterizer in managed code (FreeType has no browser build). |
-| `WebHudRenderScope.cs` | Draws the 4K HUD layout into a 1080p target. |
+| `WebHudRenderScope.cs` | Scales Gum's drawing of the 4K HUD layout to the HUD target. |
 | `GpuParticleGlRenderer.cs`, `wwwroot/gpu-particles.js` | The GPU particle draw, made on the game's WebGL2 context from JavaScript. Stands in for `../GpuParticleGlRenderer.cs`. |
 | `wwwroot/index.html` | Host page: loading and error panels, `localStorage` saves. |
 | `Framework/`, `Shapes/`, `Generators/` | JapeFramework, Apos.Shapes and the upgrade generator built for the browser, apart from the desktop `bin`/`obj`. |
@@ -87,8 +87,15 @@ relative, so the game also works from a subdirectory.
 
 ## What differs from desktop
 
-- The world and HUD render at 1920×1080 instead of 3840×2160. HUD layout and input keep
-  the 4K coordinates (`RenderQuality`, `HudLayout.RenderTransform`, `WebHudRenderScope`).
+- The world renders at 1920×1080 instead of 3840×2160 (`RenderQuality`).
+- The HUD target follows the canvas: it is twice the size the HUD is shown at, up to
+  3840×2160, and is filtered down when shown (`BaseGame.FitHudTarget`). A target of a
+  fixed size is stretched to fit the canvas and its text turns soft; one of exactly the
+  shown size loses thin lines and icon detail on a small canvas. HUD layout and input keep
+  the 4K coordinates, and drawing scales by `BaseGame.HudRenderScale`
+  (`HudLayout.RenderTransform`, `WebHudRenderScope`). HUD drawing that follows something
+  in the field asks `HudLayout.FromWorld` where it is: the camera answers in pixels of
+  the bound target, which is neither the world's size nor the layout's.
 - No Steam, capture mode, pop-out upgrade window, sound or sprite labs, or ImGui tools.
 - GPU particles run the same simulation and the same two draw shaders as desktop
   (`../GPU_PARTICLES.md`), but the draw call is made by `wwwroot/gpu-particles.js`. They

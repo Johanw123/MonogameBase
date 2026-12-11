@@ -2,13 +2,14 @@ using MonoGameGum.Input;
 using System;
 using System.Collections.Generic;
 using Gum.Wireframe;
+using JapeFramework;
 using RenderingLibrary;
 using RenderingLibrary.Graphics;
 
 namespace UntitledGemGame.Web;
 
-// Scale only drawing. Layout, tooltip placement and cursor transforms use the
-// original camera between frames. Gum resets client dimensions from the target.
+// Scale only drawing, to the HUD target's size. Layout, tooltip placement and cursor
+// transforms use the original camera between frames. Gum resets client dimensions from the target.
 internal readonly struct WebHudRenderScope : IDisposable
 {
   private static readonly List<(LayerCameraSettings Settings, float Zoom)> layerZooms = new();
@@ -21,16 +22,17 @@ internal readonly struct WebHudRenderScope : IDisposable
   {
     var renderer = SystemManagers.Default.Renderer;
     var scope = new WebHudRenderScope(renderer.Camera.Zoom);
-    renderer.Camera.Zoom *= 0.5f;
-    renderer.Camera.ClientWidth = 1920;
-    renderer.Camera.ClientHeight = 1080;
+    float scale = BaseGame.HudRenderScale.X;
+    renderer.Camera.Zoom *= scale;
+    renderer.Camera.ClientWidth = BaseGame._renderTargetHud.Width;
+    renderer.Camera.ClientHeight = BaseGame._renderTargetHud.Height;
     layerZooms.Clear();
     foreach (var layer in renderer.Layers)
     {
       if (layer.LayerCameraSettings is { Zoom: { } zoom } settings)
       {
         layerZooms.Add((settings, zoom));
-        settings.Zoom = zoom * 0.5f;
+        settings.Zoom = zoom * scale;
       }
     }
     IsDrawing = true;
@@ -41,15 +43,16 @@ internal readonly struct WebHudRenderScope : IDisposable
   {
     var camera = SystemManagers.Default.Renderer.Camera;
     var zoom = camera.Zoom;
-    camera.Zoom *= 2f;
+    var (width, height) = (camera.ClientWidth, camera.ClientHeight);
+    camera.Zoom /= BaseGame.HudRenderScale.X;
     camera.ClientWidth = HudLayout.Width;
     camera.ClientHeight = HudLayout.Bottom;
     try { return visual.HasCursorOver(GumService.Default.Cursor, layer); }
     finally
     {
       camera.Zoom = zoom;
-      camera.ClientWidth = 1920;
-      camera.ClientHeight = 1080;
+      camera.ClientWidth = width;
+      camera.ClientHeight = height;
     }
   }
 

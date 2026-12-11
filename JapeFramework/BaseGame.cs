@@ -43,6 +43,12 @@ namespace JapeFramework
     public static RenderTarget2D? _renderTargetImgui;
     public static RenderTarget2D? _renderTargetHud;
 
+    /// <summary>
+    /// Size of the HUD render target relative to the HUD's layout. HUD drawing scales by it;
+    /// layout and input stay in layout units.
+    /// </summary>
+    public static Vector2 HudRenderScale { get; private set; } = Vector2.One;
+
     // Allow games with a supersampled HUD to filter thin details during downscaling.
     protected virtual bool UseHudMipMaps => false;
 
@@ -143,8 +149,8 @@ namespace JapeFramework
       //VirtualHeightGui = bufferHeight * HudScaler;
 
 #if WEB
-      // The browser renders the world and HUD targets at 1080p; HUD layout and
-      // input stay in the same 4K virtual coordinates as desktop.
+      // The browser renders the world at 1080p; HUD layout and input stay in the
+      // same 4K virtual coordinates as desktop.
       VirtualWidth = 1920;
       VirtualHeight = 1080;
 #else
@@ -213,16 +219,73 @@ namespace JapeFramework
         VirtualHeightGui
       );
 
-      _renderTargetHud?.Dispose();
-#if WEB
-      _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui / 2, VirtualHeightGui / 2, false, SurfaceFormat, DepthFormat);
-#else
-      _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui, VirtualHeightGui, UseHudMipMaps, SurfaceFormat, DepthFormat);
-#endif
+      CreateHudTarget();
 
       SetVirtualResolution(width, height);
       // HudCamera = new OrthographicCamera(BoxingViewportAdapterGui);
     }
+
+    private void CreateHudTarget()
+    {
+#if WEB
+      // The first frame fits it to the canvas.
+      var canvas = GraphicsDevice.PresentationParameters;
+      float shown = Math.Min(canvas.BackBufferWidth / (float)VirtualWidthGui, canvas.BackBufferHeight / (float)VirtualHeightGui);
+      var size = HudTargetSize((int)(shown * VirtualWidthGui), (int)(shown * VirtualHeightGui));
+      CreateHudTarget(size.X, size.Y, false);
+#else
+      CreateHudTarget(VirtualWidthGui, VirtualHeightGui, UseHudMipMaps);
+#endif
+    }
+
+    private void CreateHudTarget(int width, int height, bool mipMaps)
+    {
+      width = Math.Clamp(width, 1, VirtualWidthGui);
+      height = Math.Clamp(height, 1, VirtualHeightGui);
+      _renderTargetHud?.Dispose();
+      _renderTargetHud = new RenderTarget2D(GraphicsDevice, width, height, mipMaps, SurfaceFormat, DepthFormat);
+      HudRenderScale = new Vector2(width / (float)VirtualWidthGui, height / (float)VirtualHeightGui);
+    }
+
+#if WEB
+    private const int HudResizeFrames = 12;
+    private Point hudSizeWanted;
+    private int hudSizeFrames;
+
+    // How many times the size it is shown the HUD is drawn at, where its layout size allows.
+    private const float HudDetail = 2f;
+
+    // The browser canvas can be any size and follows the page, so the HUD target follows the
+    // canvas: one of a fixed size is stretched to fit, and its text turns soft. Drawing it
+    // larger than shown and filtering it down keeps thin lines and icon detail whole on a
+    // small canvas, where they are narrower than a pixel.
+    private Point HudTargetSize(int shownWidth, int shownHeight)
+    {
+      shownWidth = Math.Max(shownWidth, 1);
+      shownHeight = Math.Max(shownHeight, 1);
+      float detail = Math.Min(HudDetail, Math.Min(VirtualWidthGui / (float)shownWidth, VirtualHeightGui / (float)shownHeight));
+      return new Point(
+        Math.Clamp((int)MathF.Round(shownWidth * detail), 1, VirtualWidthGui),
+        Math.Clamp((int)MathF.Round(shownHeight * detail), 1, VirtualHeightGui));
+    }
+
+    private void FitHudTarget(Viewport shown)
+    {
+      var size = HudTargetSize(shown.Width, shown.Height);
+      if (_renderTargetHud is { IsDisposed: false } target && target.Width == size.X && target.Height == size.Y)
+      {
+        hudSizeFrames = 0;
+        return;
+      }
+      // Dragging the page's edge changes the size every frame: wait for it to settle.
+      if (size != hudSizeWanted)
+      {
+        hudSizeWanted = size;
+        hudSizeFrames = 0;
+      }
+      if (++hudSizeFrames >= HudResizeFrames) CreateHudTarget(size.X, size.Y, false);
+    }
+#endif
 
     public void SetVirtualResolution(int width, int height)
     {
@@ -361,11 +424,7 @@ namespace JapeFramework
 
       // _renderTarget = new RenderTarget2D(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, true, SurfaceFormat, DepthFormat);
       _renderTargetImgui = new RenderTarget2D(GraphicsDevice, rtWidth, rtHeight, false, SurfaceFormat, DepthFormat);
-#if WEB
-      _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui / 2, VirtualHeightGui / 2, false, SurfaceFormat, DepthFormat);
-#else
-      _renderTargetHud = new RenderTarget2D(GraphicsDevice, VirtualWidthGui, VirtualHeightGui, UseHudMipMaps, SurfaceFormat, DepthFormat);
-#endif
+      CreateHudTarget();
 
       renderTarget1 = new RenderTarget2D(GraphicsDevice, rtWidth, rtHeight, false, SurfaceFormat, DepthFormat);
       renderTarget2 = new RenderTarget2D(GraphicsDevice, rtWidth, rtHeight, false, SurfaceFormat, DepthFormat);
@@ -512,6 +571,11 @@ namespace JapeFramework
         return;
       }
 
+#if WEB
+      // Where on the canvas this frame is shown.
+      BoxingViewportAdapter.Reset();
+      FitHudTarget(GraphicsDevice.Viewport);
+#endif
       var viewMatrix = Camera.GetViewMatrix();
       var viewMatrixHud = HudCamera.GetViewMatrix();
       // var viewport = GraphicsDevice.Viewport;

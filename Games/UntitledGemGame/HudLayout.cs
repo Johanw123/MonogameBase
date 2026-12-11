@@ -1,18 +1,30 @@
 using JapeFramework;
 using Microsoft.Xna.Framework;
+using MonoGame.Extended;
 
 namespace UntitledGemGame;
 
 // All HUD drawing and hit targets use the same virtual coordinates as Gum.
 public static class HudLayout
 {
-  // Geometry and input stay in virtual HUD coordinates on both platforms.
+  // Geometry and input stay in virtual HUD coordinates on both platforms. The browser
+  // draws them into a target sized from its canvas.
   public static Matrix RenderTransform =>
 #if WEB
-    Matrix.CreateScale(0.5f);
+    Matrix.CreateScale(BaseGame.HudRenderScale.X, BaseGame.HudRenderScale.Y, 1f);
 #else
     Matrix.Identity;
 #endif
+  // Where a point in the field falls in HUD coordinates, for HUD drawing that follows it.
+  // The camera answers in pixels of the bound target, so call this while the HUD is drawn.
+  public static Vector2 FromWorld(OrthographicCamera camera, Vector2 world)
+  {
+    var position = camera.WorldToScreen(world);
+#if WEB
+    position /= BaseGame.HudRenderScale;
+#endif
+    return position;
+  }
   // Temporary playtest switch: retain the original HUD for comparison.
   public static bool BottomBarVisible { get; set; } = false;
   public const int SlotPadding = 16;

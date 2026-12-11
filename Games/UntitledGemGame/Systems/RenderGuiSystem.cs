@@ -1355,7 +1355,7 @@ public partial class RenderGuiSystem
     var vp = BaseGame.BoxingViewportAdapterGui.Viewport;
     Matrix projectionMatrix = Matrix.CreateOrthographicOffCenter(0,
 #if WEB
-      1920, 1080,
+      spriteBatch.GraphicsDevice.Viewport.Width, spriteBatch.GraphicsDevice.Viewport.Height,
 #else
       vp.Width, vp.Height,
 #endif
@@ -1490,11 +1490,11 @@ public partial class RenderGuiSystem
         keepBackdrop: false);
   }
 
-  // Zoom that shows HUD coordinates unscaled. The browser draws the HUD at half size, and
+  // Zoom that shows HUD coordinates unscaled. The browser scales the HUD to its canvas, and
   // only while drawing, so a camera framed during a draw has to keep that scale.
   private static float ScreenCameraZoom =>
 #if WEB
-    UntitledGemGame.Web.WebHudRenderScope.IsDrawing ? 0.5f : 1f;
+    UntitledGemGame.Web.WebHudRenderScope.IsDrawing ? BaseGame.HudRenderScale.X : 1f;
 #else
     1f;
 #endif

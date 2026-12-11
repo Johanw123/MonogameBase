@@ -147,10 +147,7 @@ public partial class UntitledGemGameGameScreen
   {
     if (cellPopupTime < 0f || GameMain.IsPaused || RenderGuiSystem.Instance.DrawingPopout
       || RenderGuiSystem.Instance.IsOverlayVisible) return;
-    var ship = m_camera.WorldToScreen(HomeBasePos);
-#if WEB
-    ship *= 2f; // World target pixels to logical HUD coordinates.
-#endif
+    var ship = HudLayout.FromWorld(m_camera, HomeBasePos);
     float alpha = Math.Min(Math.Clamp(cellPopupTime / 0.15f, 0f, 1f),
       Math.Clamp((CellPopupSeconds - cellPopupTime) / 0.4f, 0f, 1f));
     float y = ship.Y - 170f - 30f * Math.Clamp(cellPopupTime / CellPopupSeconds, 0f, 1f);

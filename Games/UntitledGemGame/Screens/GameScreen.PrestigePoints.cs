@@ -102,10 +102,7 @@ public partial class UntitledGemGameGameScreen
   {
     if (GameMain.IsPaused || RenderGuiSystem.Instance.DrawingPopout) return;
     bool overlay = RenderGuiSystem.Instance.IsOverlayVisible;
-    var ship = m_camera.WorldToScreen(HomeBasePos);
-#if WEB
-    ship *= 2f; // World target pixels to logical HUD coordinates.
-#endif
+    var ship = HudLayout.FromWorld(m_camera, HomeBasePos);
     if (prestigePopupTime >= 0f && !overlay)
     {
       float alpha = Math.Min(Math.Clamp(prestigePopupTime / 0.15f, 0f, 1f),
