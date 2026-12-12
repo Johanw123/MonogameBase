@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The WebSocket relay: rooms of one host and up to three peers, binary frames routed
+       between them (../Net/RelayProtocol.cs). Single process, no storage. See README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>LabGame.Relay</AssemblyName>
+    <RootNamespace>LabGame.Relay</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Docker builds use their own SDK image; no launch profiles or static files here. -->
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Net/LabGame.Net.csproj" />
+  </ItemGroup>
+</Project>

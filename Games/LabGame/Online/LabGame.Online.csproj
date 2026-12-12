@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The online session layer: a host session that runs the simulation (../Sim) and serves up
+       to three remote players over the transport (../Net), and a client session with
+       interpolation and local-hero prediction. Both implement the sim's ISession, so the game
+       client renders online play exactly like local play. Runs on desktop and in single-threaded
+       browser-wasm: no threads, no blocking waits, no reflection, AOT and trim clean. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LabGame.Online</AssemblyName>
+    <RootNamespace>LabGame.Online</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Runs inside browser-wasm too: flag APIs the browser lacks (CA1416). -->
+    <SupportedPlatform Include="browser" />
+    <InternalsVisibleTo Include="LabGame.OnlineTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sim/LabGame.Sim.csproj" />
+    <ProjectReference Include="../Net/LabGame.Net.csproj" />
+  </ItemGroup>
+</Project>

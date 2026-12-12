@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Desktop build (MonoGame DesktopGL). The browser build in web/ compiles the same
+       GameMain.cs, LaunchOptions.cs and Client/ sources with WEB defined. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>LabGame</AssemblyName>
+    <RootNamespace>LabGame</RootNamespace>
+    <!-- Other projects live in subfolders: never compile their sources (or bin/obj) here. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Sim/**;Tests/**;web/**;screenshots/**;Net/**;Server/**;NetTests/**;Online/**;OnlineTests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Everything under Content/ ships as is, next to the executable. Shaders stay .fx:
+         desktop compiles them when the game starts (Client/ShaderLoader.cs). -->
+    <None Update="Content/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.5" />
+    <PackageReference Include="FontStashSharp.MonoGame" Version="1.5.6" />
+    <PackageReference Include="ShadowDusk.Compiler" Version="0.18.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../JapeFramework/JapeFramework.csproj" />
+    <!-- Apos.Shapes 0.6.8 with UntitledGemGame's fixes (its ThirdParty/Apos.Shapes/README.md). -->
+    <ProjectReference Include="../UntitledGemGame/ThirdParty/Apos.Shapes/Apos.Shapes.csproj" />
+    <!-- The simulation (read-only to the client): sessions, snapshots, run view, definitions. -->
+    <ProjectReference Include="Sim/LabGame.Sim.csproj" />
+    <!-- Network transport (relay WebSocket, loopback); see Server/README.md. -->
+    <ProjectReference Include="Net/LabGame.Net.csproj" />
+    <!-- Online sessions (host and client over the relay); see Online/IOnlineSession.cs. -->
+    <ProjectReference Include="Online/LabGame.Online.csproj" />
+  </ItemGroup>
+</Project>

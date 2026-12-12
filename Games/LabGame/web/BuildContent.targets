@@ -1,0 +1,41 @@
+<Project>
+  <!-- Prepares wwwroot/Content before the web project compiles: every .fx under ../Content
+       is compiled to .mgfx by ShaderBuilder (desktop compiles .fx at run time; a browser
+       cannot), and every other file under ../Content is copied as is, as the desktop build
+       does. Pass -p:SkipWebContent=true to reuse the last result.
+       There is no MonoGame content pipeline step yet; add one (see UntitledGemGame's
+       web/ContentBuilder) when the game needs XNB textures or sounds. -->
+  <PropertyGroup>
+    <WebShaderBuilder>$(MSBuildThisFileDirectory)ShaderBuilder/ShaderBuilder.csproj</WebShaderBuilder>
+    <WebContentRoot>$(MSBuildThisFileDirectory)wwwroot</WebContentRoot>
+    <WebGameDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..'))</WebGameDirectory>
+  </PropertyGroup>
+  <Target Name="BuildWebContent" AfterTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true' And '$(SkipWebContent)' != 'true'">
+    <!-- A build-time host tool: keep the browser target settings out of its build. -->
+    <MSBuild Projects="$(WebShaderBuilder)" Targets="Restore" Properties="MSBuildRestoreSessionId=WebContentTools"
+      RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishTrimmed;PublishAot" />
+    <MSBuild Projects="$(WebShaderBuilder)" Targets="Build"
+      RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishTrimmed;PublishAot">
+      <Output TaskParameter="TargetOutputs" ItemName="_WebShaderBuilderAssembly" />
+    </MSBuild>
+    <Exec Command="dotnet &quot;@(_WebShaderBuilderAssembly)&quot; &quot;$(WebGameDirectory)Content&quot; &quot;$(WebContentRoot)/Content&quot;"
+      WorkingDirectory="$(WebGameDirectory)" CustomErrorRegularExpression="\[E\] .+" />
+    <ItemGroup>
+      <_WebRawContent Include="$(WebGameDirectory)Content/**/*" Exclude="$(WebGameDirectory)Content/**/*.fx" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_WebRawContent)" DestinationFiles="@(_WebRawContent->'$(WebContentRoot)/Content/%(RecursiveDir)%(Filename)%(Extension)')"
+      SkipUnchangedFiles="true" />
+  </Target>
+  <!-- wwwroot/Content does not exist when the project is evaluated for a first build, and
+       files from an earlier build are already listed. List each generated file once. -->
+  <Target Name="AddWebContentAssets" AfterTargets="BuildWebContent" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_WebContentAsset Include="$(WebContentRoot)/Content/**/*" />
+      <Content Remove="@(_WebContentAsset->'wwwroot/Content/%(RecursiveDir)%(Filename)%(Extension)')" />
+      <Content Remove="@(_WebContentAsset->'wwwroot\Content\%(RecursiveDir)%(Filename)%(Extension)')" />
+      <Content Include="@(_WebContentAsset->'wwwroot\Content\%(RecursiveDir)%(Filename)%(Extension)')">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+</Project>

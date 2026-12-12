@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The patched Apos.Shapes sources (UntitledGemGame/ThirdParty/Apos.Shapes), built for
+       the browser apart from the desktop project's bin and obj folders. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Apos.Shapes</AssemblyName>
+    <RootNamespace>Apos.Shapes</RootNamespace>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../UntitledGemGame/ThirdParty/Apos.Shapes/Source/*.cs" />
+    <PackageReference Include="MonoGame.Framework.Native" Version="$(MonoGameWebVersion)" PrivateAssets="All" />
+    <PackageReference Include="MonoGame.Extended" Version="6.1.0" />
+    <PackageReference Include="FontStashSharp.MonoGame" Version="1.5.6" />
+  </ItemGroup>
+</Project>

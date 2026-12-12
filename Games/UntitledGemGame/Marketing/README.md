@@ -275,3 +275,12 @@ kept next to them.
 All thirteen shorts were recaptured and re-rendered on the same day; current
 exports are linked in [Shorts/README.md](Shorts/README.md). Nothing has been
 published.
+
+## Updated itch.io media — 12 December 2026
+
+The [itch.io package](Itch/2026-12-12-refresh/ITCH_PAGE.md) was recorded fresh from
+the 11 December build: twelve 640×360 GIFs and sixteen 1920×1080 JPEG screenshots,
+each under 2.9 MB, showing the interface as reworked on 8 December.
+[Review all assets](Itch/2026-12-12-refresh/review.html). The notes list which
+assets show content the demo holds back. The Steam media was not refreshed, and
+nothing has been published.

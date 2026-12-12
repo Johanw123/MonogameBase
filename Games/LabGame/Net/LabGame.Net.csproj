@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Network transport: room-based message passing between a host and up to three peers,
+       over the WebSocket relay (../Server) or in memory. No MonoGame, no simulation types,
+       no reflection: the browser build trims and AOT-compiles it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>LabGame.Net</AssemblyName>
+    <RootNamespace>LabGame.Net</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Not every enum member needs a doc comment. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Runs inside browser-wasm too: flag APIs the browser lacks (CA1416). -->
+    <SupportedPlatform Include="browser" />
+    <InternalsVisibleTo Include="LabGame.NetTests" />
+  </ItemGroup>
+</Project>

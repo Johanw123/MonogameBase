@@ -1,0 +1,306 @@
+[
+  {
+    "file": "gifs/01_collect_gems.gif",
+    "bytes": 2644342,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 80,
+    "seconds": 4.0,
+    "shows": "Early game: the ship's cannon knocks gems off the planet and clicks collect them.",
+    "beyond_demo": null
+  },
+  {
+    "file": "gifs/02_weapons.gif",
+    "bytes": 2852450,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 32,
+    "seconds": 3.2,
+    "shows": "Plasma Cannon, Mining Laser, Arc Harpoon, Rocket Pods and Railgun firing at the planet together.",
+    "beyond_demo": "The Railgun is one of the five weapons firing."
+  },
+  {
+    "file": "gifs/03_fleet.gif",
+    "bytes": 2884029,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 35,
+    "seconds": 3.5,
+    "shows": "An upgraded fleet collecting gems and flying them home.",
+    "beyond_demo": "The fleet includes the late ship types."
+  },
+  {
+    "file": "gifs/04_core_fracture.gif",
+    "bytes": 2817086,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 40,
+    "seconds": 4.0,
+    "shows": "A core fracture: the planet cracks, pulls the field in and erupts.",
+    "beyond_demo": null
+  },
+  {
+    "file": "gifs/05_genesis_pulse.gif",
+    "bytes": 2759600,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 80,
+    "seconds": 4.0,
+    "shows": "Genesis Pulse seeding rings of gems around the planet.",
+    "beyond_demo": null
+  },
+  {
+    "file": "gifs/06_modules.gif",
+    "bytes": 1561878,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 100,
+    "seconds": 5.0,
+    "shows": "Revealing the Thunder God module and fitting it into a Drifter's module slot.",
+    "beyond_demo": "The Shipyard and its modules."
+  },
+  {
+    "file": "gifs/07_signals.gif",
+    "bytes": 2580721,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 35,
+    "seconds": 3.5,
+    "shows": "Three signal cards with different bonuses, and one being chosen.",
+    "beyond_demo": "Signals."
+  },
+  {
+    "file": "gifs/08_extraction.gif",
+    "bytes": 2848543,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 46,
+    "seconds": 4.6,
+    "shows": "Extracting the core: the planet collapses into a black hole.",
+    "beyond_demo": "Extraction itself is in the demo; the field around it shows a late-game fleet and Gravity Buoy vortices."
+  },
+  {
+    "file": "gifs/09_weaponry.gif",
+    "bytes": 517265,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 100,
+    "seconds": 5.0,
+    "shows": "Buying Mining Laser upgrades in the Weaponry panel.",
+    "beyond_demo": "The Railgun mount is unlocked; the demo shows it locked."
+  },
+  {
+    "file": "gifs/10_ship_systems.gif",
+    "bytes": 440018,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 100,
+    "seconds": 5.0,
+    "shows": "Buying a power cell and learning Genesis Pulse talents in Ship Systems.",
+    "beyond_demo": null
+  },
+  {
+    "file": "gifs/11_prestige_tree.gif",
+    "bytes": 1175784,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 120,
+    "seconds": 6.0,
+    "shows": "Spending prestige points on permanent talents until Tier 4 opens.",
+    "beyond_demo": "Talents are learned in Tiers 3 and 4; the demo stops after Tier 2."
+  },
+  {
+    "file": "gifs/12_tractor_belt.gif",
+    "bytes": 2889443,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 83,
+    "seconds": 4.98,
+    "shows": "Placing a Tractor Belt intake on a cluster of gems; pods carry them to the ship.",
+    "beyond_demo": null
+  },
+  {
+    "file": "screenshots/01_working_fleet.jpg",
+    "bytes": 874084,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "Late game: the weapons, the fleet and its modules clearing the field together.",
+    "beyond_demo": "Late fleets, the Railgun and Shipyard modules (Thunder God lightning, Gravity Buoy vortices)."
+  },
+  {
+    "file": "screenshots/02_weapons.jpg",
+    "bytes": 1292135,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "All five weapons firing into a field packed with gems.",
+    "beyond_demo": "The Railgun is one of the five weapons firing."
+  },
+  {
+    "file": "screenshots/03_core_collapse.jpg",
+    "bytes": 671718,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "Extraction: the planet collapses into a black hole.",
+    "beyond_demo": "Extraction itself is in the demo; the field around it shows a late-game fleet and Gravity Buoy vortices."
+  },
+  {
+    "file": "screenshots/04_fleet.jpg",
+    "bytes": 1039050,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "The fleet up close, ferrying gems from the field to the ship.",
+    "beyond_demo": "The fleet includes the late ship types."
+  },
+  {
+    "file": "screenshots/05_tractor_belt.jpg",
+    "bytes": 354249,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "A Tractor Belt carrying gems from a cluster to the ship.",
+    "beyond_demo": null
+  },
+  {
+    "file": "screenshots/06_fault_scan.jpg",
+    "bytes": 578354,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "Fault Scan marking weak points on the planet for the player to click.",
+    "beyond_demo": "Fault Scan itself is in the demo; the fleet in the frame includes a later ship type."
+  },
+  {
+    "file": "screenshots/07_core_shard.jpg",
+    "bytes": 525139,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "A Core Shard released by a core fracture, waiting to be collected.",
+    "beyond_demo": null
+  },
+  {
+    "file": "screenshots/08_genesis_pulse.jpg",
+    "bytes": 590003,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "Genesis Pulse rings of gems around the planet.",
+    "beyond_demo": null
+  },
+  {
+    "file": "screenshots/09_early_game.jpg",
+    "bytes": 339101,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "The first minutes: the cannon, a few Drifters and gems to click.",
+    "beyond_demo": null
+  },
+  {
+    "file": "screenshots/10_upgrade_tree.jpg",
+    "bytes": 486565,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "The upgrade tree in the ship terminal.",
+    "beyond_demo": "A late-game tree with the late fleets bought, and all six terminal tabs open."
+  },
+  {
+    "file": "screenshots/11_weaponry.jpg",
+    "bytes": 397110,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "Weaponry: the ship's weapon mounts and the Mining Laser's upgrade tree.",
+    "beyond_demo": "The Railgun mount is unlocked; the demo shows it locked."
+  },
+  {
+    "file": "screenshots/12_ship_systems.jpg",
+    "bytes": 364528,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "Ship Systems: the Genesis Pulse talent tree.",
+    "beyond_demo": null
+  },
+  {
+    "file": "screenshots/13_permanent_talents.jpg",
+    "bytes": 401805,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "The six tiers of permanent talents, chosen between runs.",
+    "beyond_demo": "Talents are learned in Tiers 3 and 4; the demo stops after Tier 2."
+  },
+  {
+    "file": "screenshots/14_module_reveal.jpg",
+    "bytes": 364131,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "A sealed module revealed as Thunder God in the Shipyard.",
+    "beyond_demo": "The Shipyard and its modules."
+  },
+  {
+    "file": "screenshots/15_module_slots.jpg",
+    "bytes": 480328,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "The Shipyard: Thunder God fitted into a Drifter's module slot.",
+    "beyond_demo": "The Shipyard and its modules."
+  },
+  {
+    "file": "screenshots/16_signals.jpg",
+    "bytes": 752678,
+    "size": [
+      1920,
+      1080
+    ],
+    "shows": "A signal scan offering three discoveries to choose from.",
+    "beyond_demo": "Signals."
+  }
+]

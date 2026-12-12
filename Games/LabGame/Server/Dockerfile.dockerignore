@@ -1,0 +1,6 @@
+# Used by BuildKit for Server/Dockerfile (context: Games/LabGame). Only the two projects go in.
+**
+!Net/
+!Server/
+**/bin/
+**/obj/

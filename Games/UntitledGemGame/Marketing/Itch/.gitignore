@@ -1,0 +1,5 @@
+# Takes and PNG masters are large and reproducible from the scene files.
+*/takes/
+*/masters/
+*.log
+__pycache__/

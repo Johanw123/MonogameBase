@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LabGame</title>
+    <link rel="icon" href="data:,">
+    <style>
+        html,
+        body {
+            min-width: 100%;
+            min-height: 100%;
+            margin: 0;
+            overscroll-behavior: none;
+            background: #0f1115;
+        }
+
+        #monogame-host {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #0f1115;
+            touch-action: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .panel {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            padding: 2rem;
+            background: #0f1115;
+            color: #e2e8f0;
+            font-family: system-ui, sans-serif;
+            text-align: center;
+        }
+
+        .panel[hidden] {
+            display: none;
+        }
+
+        .panel-body {
+            display: grid;
+            justify-items: center;
+            width: min(100%, 26rem);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            margin: 1.25rem 0 0;
+            line-height: 1.5;
+        }
+
+        progress {
+            width: min(100%, 18rem);
+            height: 0.35rem;
+            margin-top: 1rem;
+            border: 0;
+            border-radius: 999px;
+            overflow: hidden;
+            background: #1e2532;
+            accent-color: #40c8e6;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #1e2532;
+        }
+
+        progress::-webkit-progress-value {
+            background: #40c8e6;
+        }
+
+        progress::-moz-progress-bar {
+            background: #40c8e6;
+        }
+
+        #game-error {
+            background: #1a0d12;
+        }
+
+        #game-error pre {
+            max-width: 100%;
+            margin: 1rem 0 0;
+            overflow: auto;
+            color: #f3b8c0;
+            font-size: 0.8rem;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+
+        button {
+            margin-top: 1.5rem;
+            padding: 0.6rem 1.1rem;
+            border: 0;
+            border-radius: 0.25rem;
+            background: #40c8e6;
+            color: #0f1115;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <main id="monogame-host">
+        <canvas id="canvas" aria-label="LabGame canvas"></canvas>
+        <section id="game-loading" class="panel" aria-label="Loading LabGame">
+            <div class="panel-body">
+                <h1>LabGame</h1>
+                <p id="game-loading-message" role="status" aria-live="polite">Starting…</p>
+                <progress id="game-loading-progress"></progress>
+            </div>
+        </section>
+        <section id="game-error" class="panel" hidden role="alert" aria-labelledby="game-error-title">
+            <div class="panel-body">
+                <h1 id="game-error-title">The game could not start</h1>
+                <p>Reload the page to try again. The details below say what went wrong.</p>
+                <pre id="game-error-message"></pre>
+                <button id="game-reload" type="button">Reload</button>
+            </div>
+        </section>
+    </main>
+    <noscript><p>LabGame needs JavaScript.</p></noscript>
+    <script type="module">
+        const root = document.getElementById("monogame-host");
+        const canvas = document.getElementById("canvas");
+        const loadingPanel = document.getElementById("game-loading");
+        const loadingMessage = document.getElementById("game-loading-message");
+        const loadingProgress = document.getElementById("game-loading-progress");
+        const errorPanel = document.getElementById("game-error");
+        const errorMessage = document.getElementById("game-error-message");
+
+        document.getElementById("game-reload").addEventListener("click", () => globalThis.location.reload());
+
+        function showLoading(message, progress) {
+            loadingPanel.hidden = !message;
+            if (!message) return;
+            loadingMessage.textContent = message;
+            if (progress > 0) loadingProgress.value = Math.min(1, progress);
+            else loadingProgress.removeAttribute("value");
+        }
+
+        function showError(message) {
+            loadingPanel.hidden = true;
+            errorMessage.textContent = message;
+            errorPanel.hidden = false;
+        }
+
+        // Saved files (settings) stay on this origin across reloads, one JSON object of file contents.
+        const storageKey = "labgame.files";
+        function readFiles() {
+            try {
+                const files = JSON.parse(localStorage.getItem(storageKey) || "{}");
+                return files && typeof files === "object" && !Array.isArray(files) ? files : {};
+            } catch (error) {
+                console.warn("Could not read saved files.", error);
+                return {};
+            }
+        }
+
+        // The game uses Tab (build screen) and the right mouse button (cancel a cast); keep the
+        // browser from moving focus or opening its context menu.
+        globalThis.addEventListener("keydown", (event) => {
+            if (event.key === "Tab") event.preventDefault();
+        });
+        canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
+        // Text pasted with Ctrl+V (the paste event) or read on request, for the room code field.
+        let pastedText = null;
+        globalThis.addEventListener("paste", (event) => {
+            const text = event.clipboardData && event.clipboardData.getData("text");
+            if (text) pastedText = text;
+        });
+
+        // Called from web/WebBootstrap.cs.
+        globalThis.labgame = {
+            // Deploy-time relay for online games; empty means the built-in development default
+            // (ws://localhost:8080/ws). A ?relay=... page address overrides it.
+            relayUrl: "",
+            relayUrlSetting: () => globalThis.labgame.relayUrl || null,
+            pageQuery: () => globalThis.location.search,
+            copyText(text) {
+                try {
+                    if (navigator.clipboard && globalThis.isSecureContext) {
+                        navigator.clipboard.writeText(text).catch((error) => console.warn("Copy refused.", error));
+                        return true;
+                    }
+                    // Older or insecure pages: a hidden text area and the legacy copy command.
+                    const area = document.createElement("textarea");
+                    area.value = text;
+                    area.style.position = "fixed";
+                    area.style.opacity = "0";
+                    document.body.appendChild(area);
+                    area.select();
+                    const copied = document.execCommand("copy");
+                    area.remove();
+                    canvas.focus();
+                    return copied;
+                } catch (error) {
+                    console.warn("Copy failed.", error);
+                    return false;
+                }
+            },
+            requestPaste() {
+                if (navigator.clipboard && navigator.clipboard.readText && globalThis.isSecureContext) {
+                    navigator.clipboard.readText().then((text) => { if (text) pastedText = text; }).catch(() => {});
+                }
+            },
+            takePasted() {
+                const text = pastedText;
+                pastedText = null;
+                return text;
+            },
+            canvasWidth: () => Math.round(canvas.clientWidth * globalThis.devicePixelRatio),
+            canvasHeight: () => Math.round(canvas.clientHeight * globalThis.devicePixelRatio),
+            storageRead(key) {
+                const value = readFiles()[key];
+                return typeof value === "string" ? value : null;
+            },
+            storageWrite(key, value) {
+                try {
+                    const files = readFiles();
+                    if (value === null || value === undefined) delete files[key];
+                    else files[key] = value;
+                    localStorage.setItem(storageKey, JSON.stringify(files));
+                    return true;
+                } catch (error) {
+                    console.warn("Could not save a file.", error);
+                    return false;
+                }
+            }
+        };
+
+        try {
+            const { start } = await import("./_monogame/monogame-web-host.js");
+            start({
+                root,
+                canvas,
+                canvasResizePolicy: "Adaptive",
+                onStatus: ({ stage, message }) => {
+                    // The host reports downloads as "Fetching assets: 12/835 files".
+                    const files = /(\d+)\/(\d+) files/.exec(message ?? "");
+                    if (files) showLoading("Downloading game files…", files[1] / files[2]);
+                    else showLoading(stage === "ContentStaging" ? "Downloading game files…" : "Starting…");
+                },
+                onFirstFrame: () => showLoading(null),
+                // The host also logs the error with its managed stack trace to the console.
+                onError: ({ stage, code, message }) => showError(`${stage}: ${code}\n${message}`)
+            });
+        } catch (error) {
+            showError(error instanceof Error ? error.message : String(error));
+        }
+    </script>
+</body>
+</html>

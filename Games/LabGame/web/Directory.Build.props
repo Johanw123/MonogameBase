@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- The MonoGame release that carries the WebGL2 platform. Desktop stays on its own version. -->
+    <MonoGameWebVersion>3.8.7-preview.1</MonoGameWebVersion>
+  </PropertyGroup>
+</Project>

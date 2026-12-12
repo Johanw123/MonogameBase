@@ -116,6 +116,24 @@ RawAssets/Steam/steam_page/
   library_logo_1280x720.png is a copy of the user's own
   Library/library_logo.png and is not AI-generated. Added 2026-11-21.
 
+RawAssets/Itch/itch_cover_scene.kra, .png                 (630x500)
+RawAssets/Itch/itch_banner_scene.kra, .png                (1280x400)
+  The same scene rebuilt by Claude for itch.io, in Krita through the Krita
+  MCP server, with the same scripts and parts as the Steam formats above;
+  nebula background and logo taken from main_capsule_scene. The cover
+  image has a layout of its own (the main capsule's ship and planet pushed
+  closer together under a full-width logo, one harvester fewer) and a
+  border redrawn in the main capsule's colours. The banner is a wider
+  window on the main capsule's layout, like the header capsule, with six
+  more harvesters and six more ore pieces at the sides; it has no border
+  and is as wide as the itch page's 1280 px column. Added 2026-12-12. Not
+  used by the game; store art. The older RawAssets/itch_cover.* and
+  itch_banner.* files are the user's own and are unchanged.
+
+RawAssets/Itch/itch_page/
+  Upload copies of the two exports above: cover_630x500.png and
+  banner_1280x400.png (AI-composed, as described above). Added 2026-12-12.
+
 web/wwwroot/favicon.ico
   Browser tab icon of the web build (16 to 256 px): RawAssets/Steam/
   shortcut_icon_scene.png (AI-composed, as described above) scaled down

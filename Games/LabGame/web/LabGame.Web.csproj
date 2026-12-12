@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Browser build on MonoGame's WebGL2 platform. It compiles the same game sources as
+       ../LabGame.csproj with WEB defined. Release export: ../export-web.sh. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AssemblyName>LabGame</AssemblyName>
+    <RootNamespace>LabGame</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <WasmBuildNative>true</WasmBuildNative>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);WEB</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The helper projects live in subfolders; keep their bin/obj files out of the publish output. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Framework/**;ShaderBuilder/**;Shapes/**;export/**</DefaultItemExcludes>
+    <!-- Interpreted code is slow; compile ahead of time when publishing Release. -->
+    <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
+    <!-- Trim only the runtime libraries, as the UntitledGemGame web build does. -->
+    <TrimMode>partial</TrimMode>
+    <MonoGamePlatform>WebGL2</MonoGamePlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Shared sources: GameMain.cs, LaunchOptions.cs, SimReference.cs, Client/. Desktop-only
+         files are wrapped in #if !WEB. Other projects' folders are never compiled here. -->
+    <Compile Include="../**/*.cs" Exclude="../bin/**;../obj/**;../web/**;../Sim/**;../Tests/**;../screenshots/**;../Net/**;../Server/**;../NetTests/**;../Online/**;../OnlineTests/**" />
+    <Compile Include="Program.cs;WebBootstrap.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Native" Version="$(MonoGameWebVersion)" />
+    <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" Version="$(MonoGameWebVersion)" />
+    <PackageReference Include="FontStashSharp.MonoGame" Version="1.5.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Framework/Framework.csproj" />
+    <ProjectReference Include="Shapes/Shapes.csproj" />
+    <!-- The simulation, shared with the desktop build. -->
+    <ProjectReference Include="../Sim/LabGame.Sim.csproj" />
+    <!-- Network transport; ClientWebSocket runs on the browser's WebSocket here. -->
+    <ProjectReference Include="../Net/LabGame.Net.csproj" />
+    <!-- Online sessions, shared with the desktop build. -->
+    <ProjectReference Include="../Online/LabGame.Online.csproj" />
+  </ItemGroup>
+  <Import Project="BuildContent.targets" />
+</Project>
