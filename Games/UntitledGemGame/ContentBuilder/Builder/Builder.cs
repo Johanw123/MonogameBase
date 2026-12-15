@@ -71,13 +71,14 @@ public class Builder : ContentBuilder
     contentCollection.IncludeCopy<WildcardRule>("Fonts/*.ttf");
     contentCollection.IncludeCopy<WildcardRule>("Fonts/GeneratedFonts/*.*");
 
-#if WEB
-    // Shaders are compiled by web/ShaderBuilder. The browser also needs the Asian faces
-    // and every translation, which the desktop game reads from its install folder.
+    // The Asian faces and every translation. A published game reads them from its install
+    // folder, so they have to be built into it; a development run finds the sources.
     contentCollection.IncludeCopy<WildcardRule>("Fonts/*.otf");
     contentCollection.IncludeCopy<WildcardRule>("Fonts/Licenses/*");
     contentCollection.IncludeCopy<WildcardRule>("Localization/*.json");
-#else
+
+#if !WEB
+    // The web build's shaders are compiled by web/ShaderBuilder.
     if (OperatingSystem.IsWindows())
     {
       contentCollection.Include<WildcardRule>("Shaders/*.fx");

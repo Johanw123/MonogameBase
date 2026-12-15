@@ -41,6 +41,8 @@
     <TrimmerRootAssembly Include="GumCommon" />
     <TrimmerRootAssembly Include="MonoGameGum" />
     <TrimmerRootAssembly Include="MonoGame.Extended" />
+    <!-- KernSmith finds its rasterizer by name when it runs; nothing references it. -->
+    <TrimmerRootAssembly Include="KernSmith.Rasterizers.FreeType" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Tests\**" />

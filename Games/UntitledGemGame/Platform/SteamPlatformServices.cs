@@ -6,9 +6,10 @@ namespace UntitledGemGame.Platform
 {
   public sealed class SteamPlatformServices : IPlatformServices
   {
-    // Target the Steam Playtest while playtesting.
-    // During development, SteamAppId can be supplied through the environment.
-    private const uint AppId = 5426850;
+    // The Beyond the Belt Demo app. Used only when the game is started outside Steam: Steam
+    // supplies the real App ID (demo or Playtest 5426850) through SteamAppId when it launches
+    // the game, and a developer can set that variable too.
+    private const uint AppId = 5734900;
 
     private readonly int _threadId = Environment.CurrentManagedThreadId;
     private volatile bool _initialized;

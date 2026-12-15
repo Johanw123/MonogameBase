@@ -11,8 +11,10 @@
     <SteamworksNative Condition="'$(SteamworksRid)' == 'osx-x64'">OSX-Linux-x64/steam_api.bundle/Contents/MacOS/libsteam_api.dylib</SteamworksNative>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Steamworks.NET">
-      <HintPath>$(SteamworksRoot)/$(SteamworksPlatform)/Steamworks.NET.dll</HintPath>
+    <!-- Referenced by path, not by name with a HintPath: a name is first matched against any
+         Steamworks.NET.dll lying in the project tree (another project's bin, an earlier publish),
+         which can be the wrapper for a different OS. -->
+    <Reference Include="$(SteamworksRoot)/$(SteamworksPlatform)/Steamworks.NET.dll">
       <Private>true</Private>
     </Reference>
     <None Include="$(SteamworksRoot)/$(SteamworksNative)" Link="%(Filename)%(Extension)"
