@@ -1,0 +1,112 @@
+#version 430 core
+#define SIMULATION
+#include "common.glsl"
+
+layout(std430, binding = 4) buffer Stats { uint kills; uint contacts; uint dying; };
+layout(std430, binding = 5) readonly buffer Previous { uint previous[]; };
+layout(std430, binding = 6) buffer Current { uint current[]; };
+
+Enemy spawn(uint id, uint kind, bool initial) {
+    uint seed = hash(id + uint(frame.z) * 15731u);
+    float angle = tau * random01(seed);
+    float radius = sqrt(random01(seed + 1u)) * world.x;
+    // Feed the near field from several shifting flanks. Leave gaps to dodge into.
+    float nearChance = 0.33 * sqrt(3100.0 / world.x);
+    // Remote volleys can defeat millions per second. Most replacements
+    // should stay in the wider field instead of piling onto the player.
+    if (limits.z > 1.0) nearChance /= limits.z;
+    if (!initial && random01(seed + 2u) < nearChance)
+        radius = 340.0 + 545.0 * random01(seed + 3u);
+    radius = max(radius, (initial ? 280.0 : 330.0) + 220.0 * random01(seed + 4u));
+    angle += 0.11 * sin(7.0 * angle + radius * 0.003 + frame.z * 0.004);
+    float hp = kind == 2u ? 9.0 : (kind == 1u ? 2.0 : 3.0);
+    if (kind == 3u) hp = 12.0 + 3.0 * frame.w;
+    return Enemy(direction(angle) * radius, hp + floor((frame.w - 1.0) / 2.0), 0.0);
+}
+
+// A representative position per cell, from the last tick, is enough for soft
+// crowd separation. This work stays bounded even when thousands converge.
+vec2 separation(vec2 p, float spacing) {
+    ivec2 center = cell(p);
+    vec2 force = vec2(0);
+    for (int y = -1; y <= 1; ++y)
+    for (int x = -1; x <= 1; ++x) {
+        uint samplePos = previous[indexOf(center + ivec2(x, y))];
+        if (samplePos == 0u) continue;
+        vec2 delta = p - unpackHalf2x16(samplePos);
+        float dist = length(delta);
+        if (dist > 0.5 && dist < spacing)
+            force += delta * ((spacing - dist) / dist);
+    }
+    return force;
+}
+
+bool struck(vec2 p, float r) {
+    ivec2 lo = cell(p - r), hi = cell(p + r);
+    for (int y = lo.y; y <= hi.y; ++y)
+    for (int x = lo.x; x <= hi.x; ++x) {
+        uint node = heads[indexOf(ivec2(x, y))];
+        while (node != 0u) {
+            vec2 d = shots[node - 1u].pos - p;
+            if (dot(d, d) < r * r) return true;
+            node = links[node - 1u];
+        }
+    }
+    return false;
+}
+
+void main() {
+    uint id = entityId();
+    if (id >= enemies.length()) return;
+    uint kind = breed(id);
+    Enemy e = enemies[id];
+    bool initial = frame.z == 0.0;
+    if (initial) e = spawn(id, kind, true);
+
+    e.cooldown = max(0.0, e.cooldown - dt);
+    if (e.health <= 0.0) {
+        if (e.cooldown > 0.0) {
+            e.pos -= frame.xy;
+            enemies[id] = e;
+            return;
+        }
+        atomicAdd(dying, 0xffffffffu);
+        e = spawn(id, kind, false);
+    }
+
+    if (length(e.pos) > world.x + 180.0) e = spawn(id, kind, false);
+    // Eight red champions take turns charging the inner ring.
+    if (kind == 3u && uint(frame.z) % 1200u == 150u * id + 120u) {
+        e = spawn(id, kind, false);
+        e.pos = normalize(e.pos) * 490.0;
+    }
+    float radius = kind >= 2u ? 18.0 : 10.0;
+    float speed = kind == 3u ? 145.0 : kind == 1u ? 131.0 : (kind == 2u ? 55.0 : 76.0);
+    speed *= (0.78 + 0.44 * random01(id)) * (0.92 + 0.08 * frame.w);
+    vec2 outward = e.pos / max(1.0, length(e.pos));
+    vec2 drift = vec2(-outward.y, outward.x) * sin(frame.z * 0.045 + float(id)) * 0.4;
+    vec2 push = separation(e.pos, radius + 16.0);
+    e.pos += dt * ((drift - outward) * speed + push * 5.0) - frame.xy;
+    float distanceToPlayer = length(e.pos);
+
+    if (world.z > 0.0 && distanceToPlayer <= world.z) {
+        e.health = 0.0;
+    } else if (e.cooldown == 0.0 && struck(e.pos, radius + 4.0)) {
+        e.health -= fire.z;
+        e.cooldown = 0.30;
+        e.pos += outward * 5.0;
+    }
+
+    if (e.health <= 0.0) {
+        atomicAdd(kills, 1u);
+        atomicAdd(dying, 1u);
+        e.cooldown = 0.30;
+    } else {
+        if (distanceToPlayer < radius + 12.0 && limits.w < radius * 2.0 + 5.0) {
+            atomicAdd(contacts, 1u);
+            e.pos += outward * 85.0;
+        }
+        atomicExchange(current[indexOf(cell(e.pos))], packHalf2x16(e.pos));
+    }
+    enemies[id] = e;
+}

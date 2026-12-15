@@ -1,0 +1,48 @@
+#version 430 core
+#define SIMULATION
+#include "common.glsl"
+
+void main() {
+    uint id = entityId();
+    if (id >= shots.length()) return;
+
+    uint perSource = uint(fire.w * world.y);
+    uint stride = perSource * uint(limits.z);
+    uint slot = id / stride;
+    uint tick = uint(frame.z);
+    uint lifetime = 2u * uint(limits.y);
+    uint age = (tick + lifetime - 2u * slot) % lifetime;
+    bool prefill = limits.z > 1.0;
+    if (!prefill && tick < 2u * slot) return;
+
+    Shot shot;
+    if (age == 0u || tick == 0u) {
+        uint source = (id % stride) / perSource;
+        uint lane = id % uint(fire.w);
+        float time = (frame.z - float(age)) * dt;
+        float angle = time * world.w + 0.26 * sin(time * 1.8) + tau * float(lane) / fire.w;
+        vec2 origin = vec2(0.0);
+        if (source != 0u) {
+            // Distribute supporting casters on a golden-angle spiral. Each
+            // has its own phase and fires independent, piercing projectiles.
+            float phase = float(source) * 2.39996323;
+            float radius = min(0.90 * world.x, float(side) * 16.0 - 4800.0);
+            origin = direction(phase) * radius * sqrt((float(source) - 0.5) / (limits.z - 1.0));
+            angle += phase;
+        } else if (dot(fire.xy, fire.xy) > 0.5 && lane < 3u) {
+            angle = atan(fire.y, fire.x) + 0.105 * (float(lane) - 1.0);
+        }
+        float spread = (float((id % perSource) / uint(fire.w)) + 0.5) / world.y - 0.5;
+        vec2 d = direction(angle + spread * 0.16);
+        vec2 velocity = d * (665.0 + spread * 95.0);
+        shot = Shot(origin + d * 25.0 + velocity * (float(age) * dt), velocity);
+    } else {
+        shot = shots[id];
+        shot.pos += shot.velocity * dt - frame.xy;
+    }
+    shots[id] = shot;
+
+    // Lists use 1-based indices. No fixed occupancy limit or cell overflow.
+    ivec2 c = cell(shot.pos);
+    if (inside(c)) links[id] = atomicExchange(heads[indexOf(c)], id + 1u);
+}

@@ -1,0 +1,44 @@
+#version 430 core
+#define PROJECTION
+#include "common.glsl"
+
+layout(location = 0) uniform vec4 view; // screen size, scale, mode (-1 perspective, 0 overhead, 1 map)
+layout(location = 1) uniform vec4 counts; // active shots, enemy vertex count, yaw, boom length
+
+void project(uint id, uint pool, vec2 pos) {
+    vec2 center = pos * view.z;
+    vec2 size = abs(view.xy);
+    if (view.w > 0.0) {
+        // Count every entity into its screen pixel at map scale. No sorting,
+        // per-instance quads or arbitrary subsampling of overlapping markers.
+        center.y *= -sign(view.y);
+        ivec2 pixel = ivec2(floor(center + size * 0.5));
+        if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, ivec2(size)))) return;
+        uint index = uint(pixel.x + pixel.y * int(size.x));
+        atomicAdd(projected[index + pool * uint(size.x * size.y)], 1u);
+    } else {
+        if (view.w < 0.0) {
+            if (dot(pos,pos) > 1440.0*1440.0) return;
+            vec2 forward = vec2(sin(counts.z),-cos(counts.z));
+            float ahead = dot(pos,forward);
+            float across = abs(dot(pos,vec2(-forward.y,forward.x)));
+            // Conservative ground-plane wedge. Keep peripheral monsters,
+            // but clear the sightline between the camera and the mage.
+            if (ahead < -counts.w-40.0 || across > 1.25*(max(ahead,0.0)+counts.w)+92.0) return;
+            if (ahead < -35.0 && across < 36.0) return;
+        } else if (any(greaterThan(abs(center), size * 0.5 + 45.0 * view.z))) return;
+        uint slot = atomicAdd(draws[pool].y, 1u);
+        projected[slot + pool * uint(enemies.length())] = id;
+    }
+}
+
+void main() {
+    uint id = entityId();
+    if (id == 0u) {
+        draws[0].x = uint(counts.y);
+        draws[1].x = 4u;
+    }
+    if (id < enemies.length() && (view.w <= 0.0 || enemies[id].health > 0.0))
+        project(id, 0u, enemies[id].pos);
+    if (id < uint(counts.x)) project(id, 1u, shots[id].pos);
+}
