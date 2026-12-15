@@ -180,8 +180,53 @@ callbacks, shutdown, and overlay using the actual published build on each target
 OS. The initial targets support `win-x64`, `linux-x64`, and `osx-x64`.
 
 Next, define achievement API names in Steamworks and connect a first gameplay
-milestone through the platform service. Cloud save integration can be planned
-around the existing save-file location separately.
+milestone through the platform service.
+
+## Cloud saves
+
+Cloud saves use Steam Auto-Cloud: the Steam client downloads the save before the
+game starts and uploads it after the game exits. The game makes no Steam calls
+for it and keeps writing `progress.json` as before (`GameSaveStore.DefaultPath`).
+Do not also write the save through `SteamRemoteStorage`.
+
+Each app has its own configuration in Steamworks, under **Application > Steam
+Cloud**. Set it for the demo (`5734900`), and for the Playtest and the full game
+if they should sync too:
+
+| Setting | Value |
+| --- | --- |
+| Byte quota per user | `1048576` (the save is about 6 KB) |
+| Number of files allowed per user | `10` |
+| Root | `WinAppDataLocal` |
+| Subdirectory | `BeyondTheBelt` (`GameSaveStore.DataFolder`) |
+| Pattern | `progress.json` |
+| OS | All OSes |
+| Recursive | off |
+
+Only `progress.json` syncs. `progress.json.bak` and `progress.json.tmp` stay on
+the machine, and so does `settings.json`, which sits in the install folder and
+holds per-machine choices such as resolution.
+
+A native Linux or macOS depot needs a root override on the same page, with the
+same subdirectory: `LinuxXdgDataHome` for Linux and `MacAppSupport` for macOS.
+The Windows build under Proton needs none.
+
+To test before players get it, tick **Enable cloud support for developers only**
+and publish the Steamworks changes. Then, with the build installed from Steam:
+
+1. Play until the game saves, then quit. Steam shows the upload in the game's
+   Library page, and the file appears at
+   <https://store.steampowered.com/account/remotestorage>.
+2. Delete the `BeyondTheBelt` folder in `%LOCALAPPDATA%` and start the game from
+   Steam. The progress must come back.
+3. Play on a second machine, or change the save on one machine while Steam is
+   offline on it, to see Steam's conflict dialog.
+
+`--steam-check` prints the local save and the cloud files Steam holds for the
+app. Untick the developers-only box and publish again to turn it on for everyone.
+
+The demo, the Playtest and the full game all save to the same folder, so on one
+machine they share progress, and each app's cloud then uploads that shared file.
 
 References: [Steamworks.NET installation](https://steamworks.github.io/installation/),
 [Valve's API overview](https://partner.steamgames.com/doc/sdk/api).

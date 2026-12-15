@@ -71,6 +71,9 @@ namespace UntitledGemGame
 
   public sealed class GameSaveStore
   {
+    // The folder under the user's local application data that holds the save and the logs.
+    // Steam Auto-Cloud is configured with this name; see "Cloud saves" in Platform/README.md.
+    public const string DataFolder = "BeyondTheBelt";
 #if WEB
     public static string DefaultPath => "/saves/progress.json";
 #else
@@ -78,7 +81,7 @@ namespace UntitledGemGame
     public static string DefaultPath => Capture.CaptureSession.Active ? Capture.CaptureSession.SavePath
       : Capture.RunRecording.Active ? Capture.RunRecording.SavePath
       : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "UntitledGemGame", "progress.json");
+        DataFolder, "progress.json");
 #endif
 
     public string SavePath { get; }

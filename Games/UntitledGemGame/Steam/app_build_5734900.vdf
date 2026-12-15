@@ -1,0 +1,28 @@
+"AppBuild"
+{
+    "AppID" "5734900"
+    "Desc" "Beyond the Belt Demo, win-x64"
+    "Preview" "0"
+    // Not set live from here: pick the branch for this build in Steamworks (SteamPipe > Builds).
+    "SetLive" ""
+    // Paths are relative to this file. The demo is published to its own folder so that the
+    // Playtest build in artifacts/publish/win-x64 is never uploaded here by mistake.
+    "ContentRoot" "../artifacts/publish/win-x64-demo/"
+    "BuildOutput" "../artifacts/steam-output/demo/"
+
+    "Depots"
+    {
+        "5734901"
+        {
+            "FileMapping"
+            {
+                "LocalPath" "*"
+                "DepotPath" "."
+                "Recursive" "1"
+            }
+
+            "FileExclusion" "*.pdb"
+            "FileExclusion" "runtimes/*"
+        }
+    }
+}

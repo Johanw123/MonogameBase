@@ -138,7 +138,7 @@ namespace UntitledGemGame
       {
         // Offscreen capture: fixed window, no frame limiting, never reads or writes Settings.json.
         _settings = Capture.CaptureSession.CreateSettings();
-        Init("UntitledGemGame", _settings.Width, _settings.Height, targetFps: 120.0f, fixedTimeStep: false, fullscreen: false, false);
+        Init(GameSaveStore.DataFolder, _settings.Width, _settings.Height, targetFps: 120.0f, fixedTimeStep: false, fullscreen: false, false);
         InactiveSleepTime = TimeSpan.Zero;
         return;
       }
@@ -177,7 +177,7 @@ namespace UntitledGemGame
       bool isBorderless = false;
 #endif
 
-      Init("UntitledGemGame", width, height, targetFps: 120.0f, fixedTimeStep: isFixedTimeStep, fullscreen: isFullscreen, isBorderless);
+      Init(GameSaveStore.DataFolder, width, height, targetFps: 120.0f, fixedTimeStep: isFixedTimeStep, fullscreen: isFullscreen, isBorderless);
       // BaseGame creates the device with VSync off; apply the player's setting (on by default)
       // before the device exists. The settings checkbox changes it while running.
       _graphics.SynchronizeWithVerticalRetrace = _settings.IsVSync;

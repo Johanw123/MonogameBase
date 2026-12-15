@@ -117,7 +117,7 @@ internal sealed class UpgradePopoutWindow : IDisposable
         }
     }
 
-    private static string Title => Loc.F("{0} — Upgrades", "UntitledGemGame");
+    private static string Title => Loc.F("{0} — Upgrades", "Beyond the Belt");
 
     private void Retitle()
     {

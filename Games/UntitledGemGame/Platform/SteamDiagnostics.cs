@@ -28,6 +28,21 @@ namespace UntitledGemGame.Platform
       bool quotaRead = SteamRemoteStorage.GetQuota(out ulong totalBytes, out ulong availableBytes);
       Console.WriteLine($"[Steam check] Cloud enabled: account={SteamRemoteStorage.IsCloudEnabledForAccount()}, app={SteamRemoteStorage.IsCloudEnabledForApp()}; quota read={quotaRead}, available={availableBytes}/{totalBytes} bytes");
 
+      // Steam Auto-Cloud syncs the save around each session; see "Cloud saves" in Platform/README.md.
+      string savePath = GameSaveStore.DefaultPath;
+      var saveFile = new System.IO.FileInfo(savePath);
+      Console.WriteLine(saveFile.Exists
+        ? $"[Steam check] Local save: {savePath} ({saveFile.Length} bytes, written {saveFile.LastWriteTimeUtc:u})"
+        : $"[Steam check] Local save: {savePath} (none yet)");
+      int cloudFiles = SteamRemoteStorage.GetFileCount();
+      Console.WriteLine($"[Steam check] Cloud files for this app and account: {cloudFiles}");
+      for (int index = 0; index < cloudFiles; index++)
+      {
+        string name = SteamRemoteStorage.GetFileNameAndSize(index, out int bytes);
+        var written = DateTimeOffset.FromUnixTimeSeconds(SteamRemoteStorage.GetFileTimestamp(name));
+        Console.WriteLine($"[Steam check] Cloud file {name}: {bytes} bytes, written {written:u}, uploaded={SteamRemoteStorage.FilePersisted(name)}");
+      }
+
       bool statsReceived = false;
       bool statsOk = false;
       bool playersReceived = false;
