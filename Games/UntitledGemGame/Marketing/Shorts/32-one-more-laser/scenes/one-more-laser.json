@@ -1,0 +1,99 @@
+{
+  "output": "../takes/one-more-laser_v1.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "warmup": 5,
+  "warmup_render_interval": 60,
+  "duration": 11.8,
+  "zoom": 1,
+  "frame_planet": 0.382,
+  "preset": "Beginning",
+  "save": {
+    "active_gems": 0,
+    "equip": [],
+    "earned_this_run": 1000000
+  },
+  "stats": {
+    "AutoRefuel": true,
+    "FleetMaxFuel": 1000,
+    "AllHarvesterMaxFuel": 1000,
+    "AllHarvesterFuelEfficiency": 1000,
+    "MaxGemCount": 24000,
+    "MiningLaser": false,
+    "ArcHarpoon": false,
+    "RocketPods": false,
+    "Railgun": false,
+    "AutoCannon": false,
+    "HarvesterCount": 0,
+    "CommandCenterUnlocked": true,
+    "CannonFirePower": 18,
+    "LaserFirePower": 2,
+    "LaserFireRate": 1.25
+  },
+  "auto_fractures": false,
+  "actions": [
+    {
+      "at": 0.1,
+      "do": "stat",
+      "id": "MiningLaser",
+      "value": true
+    },
+    {
+      "at": 1.95,
+      "do": "stat",
+      "id": "LaserTwinBeam",
+      "value": true
+    },
+    {
+      "at": 1.95,
+      "do": "stat",
+      "id": "LaserFirePower",
+      "value": 4
+    },
+    {
+      "at": 3.85,
+      "do": "stat",
+      "id": "LaserQuadBeam",
+      "value": true
+    },
+    {
+      "at": 3.85,
+      "do": "stat",
+      "id": "LaserMagmaScars",
+      "value": true
+    },
+    {
+      "at": 3.85,
+      "do": "stat",
+      "id": "LaserFirePower",
+      "value": 6
+    },
+    {
+      "at": 5.85,
+      "do": "stat",
+      "id": "MiningLaser",
+      "value": false
+    },
+    {
+      "at": 7.05,
+      "do": "manual",
+      "id": "Planet Cracker"
+    },
+    {
+      "at": 9.52,
+      "do": "stat",
+      "id": "MiningLaser",
+      "value": true
+    },
+    {
+      "at": 9.52,
+      "do": "stat",
+      "id": "MiningLaserThermalLance",
+      "value": true
+    }
+  ],
+  "encoder": "x264",
+  "quality": 14,
+  "encoder_preset": "veryfast"
+}

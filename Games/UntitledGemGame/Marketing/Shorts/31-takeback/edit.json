@@ -1,0 +1,78 @@
+{
+  "output": "renders/Beyond-the-Belt-Takeback-v1.mp4",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/01_TheDeep_80bpm/TheDeep_FULL_80bpm.wav",
+    "in": 11.63,
+    "gain_db": -3,
+    "fade_out": 0.18,
+    "break": [
+      4.89,
+      6.35
+    ]
+  },
+  "game_audio": {
+    "gain_db": 0
+  },
+  "shots": [
+    {
+      "take": "takes/takeback_v1.mp4",
+      "in": 0,
+      "dur": 12.5
+    }
+  ],
+  "texts": [
+    {
+      "at": 0,
+      "dur": 2.95,
+      "text": "I left 4,227 gems\nlying around.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 2.95,
+      "dur": 2.9,
+      "text": "The planet wanted\nthem back.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 6.69,
+      "dur": 1.68,
+      "text": "Now there are\n8,104.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 8.37,
+      "dur": 1.99,
+      "text": "I’m keeping this.",
+      "size": 86,
+      "y": 264
+    }
+  ],
+  "logo_at": 10.36,
+  "cover": 2.77,
+  "review": [
+    0,
+    1.3,
+    2.77,
+    3.8,
+    5.7,
+    6.24,
+    6.49,
+    7.53,
+    8.85,
+    9.54,
+    10.64,
+    12.2
+  ],
+  "shard": [
+    8.37,
+    8.95
+  ]
+}

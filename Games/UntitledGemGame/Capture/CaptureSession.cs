@@ -31,12 +31,19 @@ public static class CaptureSession
   public static bool ReserveHudSpace => !Active || Scene.Hud || Scene.HudInset;
   public static bool FramesPlanet => Active && Scene.FramePlanet != null;
 
-  // Where frame_planet puts the ship and planet: just inside the left and right edges of the view.
+  // Default portrait layout puts the ship and planet just inside the left and right edges.
   // The right margin is wider, clear of the buttons that phone apps draw over that edge.
   public static (float Ship, float Planet) FramedOffsets(float zoom, float planetRadius, float shipHalfWidth)
   {
     float half = RenderWidth / (2f * zoom);
-    return (shipHalfWidth - half * 0.92f, half * 0.86f - planetRadius);
+    float ship = shipHalfWidth - half * 0.92f;
+    float planet = half * 0.86f - planetRadius;
+    if (Scene.FramePlanetX is float x)
+    {
+      float left = ship + shipHalfWidth + planetRadius;
+      planet = Math.Clamp((2f * x - 1f) * half, Math.Min(left, planet), planet);
+    }
+    return (ship, planet);
   }
   // The world renders at the pixel area of a 4K screen in the shot's aspect (2160x3840 for 9:16),
   // so framing never depends on the output size; smaller outputs are scaled down on the GPU.
@@ -127,6 +134,8 @@ public static class CaptureSession
     if (Scene.EncoderPreset is not ("ultrafast" or "superfast" or "veryfast" or "faster" or "fast" or "medium" or "slow" or "slower" or "veryslow"))
       throw new ArgumentException("encoder_preset must be an x264 speed preset");
     if (Scene.FramePlanet is < 0.05f or > 0.8f) throw new ArgumentException("frame_planet is the planet's share of the frame width, 0.05 to 0.8");
+    if (Scene.FramePlanetX is float x && (Scene.FramePlanet == null || x < 0 || x > 1))
+      throw new ArgumentException("frame_planet_x requires frame_planet and a horizontal centre from 0 to 1");
     if (Scene.Hud && Scene.Width * 9 != Scene.Height * 16) throw new ArgumentException("The HUD is laid out for 16:9; use a 16:9 size with hud");
     double aspect = Scene.Width / (double)Scene.Height;
     RenderHeight = (int)Math.Round(Math.Sqrt(3840.0 * 2160 / aspect) / 2) * 2;

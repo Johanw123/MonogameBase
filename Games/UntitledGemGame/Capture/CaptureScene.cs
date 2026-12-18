@@ -41,6 +41,8 @@ public sealed class CaptureScene
   // camera zoom from the staged planet's size (at most 3) and keeps the ship and the whole planet inside
   // the frame; the game's own spacing is made for 16:9 and pushes a grown planet off a narrow frame.
   public float? FramePlanet { get; set; }
+  // Optional horizontal centre for effects that extend well past the planet's rim.
+  public float? FramePlanetX { get; set; }
   // Whether damage can set off core fractures on its own; the fracture action works either way.
   public bool AutoFractures { get; set; } = true;
   public List<SceneAction> Actions { get; set; } = new();

@@ -1,0 +1,81 @@
+{
+  "output": "../takes/takeback_v1.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "warmup": 5,
+  "warmup_render_interval": 60,
+  "duration": 12.6,
+  "zoom": 1,
+  "frame_planet": 0.39,
+  "preset": "Beginning",
+  "save": {
+    "active_gems": 65,
+    "equip": [],
+    "earned_this_run": 1000000
+  },
+  "stats": {
+    "AutoRefuel": true,
+    "FleetMaxFuel": 1000,
+    "AllHarvesterMaxFuel": 1000,
+    "AllHarvesterFuelEfficiency": 1000,
+    "MaxGemCount": 24000,
+    "MiningLaser": false,
+    "ArcHarpoon": false,
+    "RocketPods": false,
+    "Railgun": false,
+    "AutoCannon": false,
+    "HarvesterCount": 4,
+    "HarvesterSpeed": 1.5,
+    "HarvesterCapacity": 12,
+    "RocketSwarm": true,
+    "RocketClusterWarheads": true,
+    "RocketCount": 5,
+    "RocketFirePower": 10
+  },
+  "auto_fractures": false,
+  "actions": [
+    {
+      "at": -0.45,
+      "do": "event",
+      "id": "rockets"
+    },
+    {
+      "at": 0.56,
+      "do": "event",
+      "id": "rockets"
+    },
+    {
+      "at": 2.95,
+      "do": "fracture"
+    },
+    {
+      "at": 8.15,
+      "do": "pointer",
+      "target": "shard",
+      "dur": 0.51
+    },
+    {
+      "at": 8.95,
+      "do": "click",
+      "target": "shard"
+    },
+    {
+      "at": 9.26,
+      "do": "hide"
+    },
+    {
+      "at": 9.39,
+      "do": "event",
+      "id": "rockets"
+    },
+    {
+      "at": 10.73,
+      "do": "event",
+      "id": "rockets"
+    }
+  ],
+  "encoder": "x264",
+  "quality": 14,
+  "encoder_preset": "veryfast"
+}

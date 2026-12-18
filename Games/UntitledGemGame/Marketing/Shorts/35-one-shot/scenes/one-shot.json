@@ -1,0 +1,129 @@
+{
+  "output": "../takes/one-shot_v1.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "warmup": 5,
+  "warmup_render_interval": 60,
+  "duration": 10.6,
+  "zoom": 1,
+  "frame_planet": 0.37,
+  "preset": "Beginning",
+  "save": {
+    "active_gems": 0,
+    "equip": [],
+    "earned_this_run": 1000000
+  },
+  "stats": {
+    "AutoRefuel": true,
+    "FleetMaxFuel": 1000,
+    "AllHarvesterMaxFuel": 1000,
+    "AllHarvesterFuelEfficiency": 1000,
+    "MaxGemCount": 24000,
+    "MiningLaser": false,
+    "ArcHarpoon": false,
+    "RocketPods": false,
+    "Railgun": false,
+    "AutoCannon": false,
+    "HarvesterCount": 0,
+    "CannonFirePower": 5,
+    "RailgunFirePower": 15,
+    "RailgunShockwave": true,
+    "RailgunDoomsday": true,
+    "RailgunFragments": 3
+  },
+  "auto_fractures": false,
+  "actions": [
+    {
+      "at": 0.34,
+      "do": "event",
+      "id": "cannon"
+    },
+    {
+      "at": 2.98,
+      "do": "stat",
+      "id": "Railgun",
+      "value": true
+    },
+    {
+      "at": 3.78,
+      "do": "event",
+      "id": "railgun"
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "AdvancedHarvesterUnlocked",
+      "value": true
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "AdvancedHarvesterCount",
+      "value": 12
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "HarvesterCount",
+      "value": 12
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "ExpertHarvesterUnlocked",
+      "value": true
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "ExpertHarvesterCount",
+      "value": 12
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "HarvesterSpeed",
+      "value": 2
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "AdvancedHarvesterSpeed",
+      "value": 2
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "ExpertHarvesterSpeed",
+      "value": 2
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "HarvesterCapacity",
+      "value": 26
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "AdvancedHarvesterCapacity",
+      "value": 45
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "ExpertHarvesterCapacity",
+      "value": 55
+    },
+    {
+      "at": 7.95,
+      "do": "stat",
+      "id": "LaunchThrusters",
+      "value": true
+    }
+  ],
+  "encoder": "x264",
+  "quality": 14,
+  "encoder_preset": "veryfast"
+}

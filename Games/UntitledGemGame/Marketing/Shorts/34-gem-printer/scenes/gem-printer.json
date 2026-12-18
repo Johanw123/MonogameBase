@@ -1,0 +1,85 @@
+{
+  "output": "../takes/gem-printer_v2.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "warmup": 5,
+  "warmup_render_interval": 60,
+  "duration": 11.4,
+  "zoom": 1,
+  "frame_planet": 0.184,
+  "frame_planet_x": 0.54,
+  "preset": "Beginning",
+  "save": {
+    "active_gems": 0,
+    "equip": [
+      "GS1",
+      "CM1"
+    ],
+    "earned_this_run": 1000000,
+    "ability_points": 60,
+    "meta": {
+      "KD1": 1
+    },
+    "abilities": {
+      "CM*": "max",
+      "GS*": "max"
+    }
+  },
+  "stats": {
+    "AutoRefuel": true,
+    "FleetMaxFuel": 1000,
+    "AllHarvesterMaxFuel": 1000,
+    "AllHarvesterFuelEfficiency": 1000,
+    "MaxGemCount": 24000,
+    "MiningLaser": false,
+    "ArcHarpoon": false,
+    "RocketPods": false,
+    "Railgun": false,
+    "AutoCannon": false,
+    "HarvesterCount": 0,
+    "AllAbilityCooldown": 0.1,
+    "CannonFirePower": 16
+  },
+  "auto_fractures": false,
+  "actions": [
+    {
+      "at": 0.025,
+      "do": "ability",
+      "id": "GS1"
+    },
+    {
+      "at": 2.6,
+      "do": "ability",
+      "id": "CM1"
+    },
+    {
+      "at": 5.2,
+      "do": "ability",
+      "id": "GS1"
+    },
+    {
+      "at": 6.6,
+      "do": "ability",
+      "id": "GS1"
+    },
+    {
+      "at": 7.9,
+      "do": "ability",
+      "id": "CM1"
+    },
+    {
+      "at": 9.37,
+      "do": "ability",
+      "id": "GS1"
+    },
+    {
+      "at": 10.24,
+      "do": "ability",
+      "id": "CM1"
+    }
+  ],
+  "encoder": "x264",
+  "quality": 14,
+  "encoder_preset": "veryfast"
+}

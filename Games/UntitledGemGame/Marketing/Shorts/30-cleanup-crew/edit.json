@@ -1,0 +1,21 @@
+{
+  "output": "renders/Beyond-the-Belt-Cleanup-Crew-v2.mp4",
+  "size": [1080, 1920],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/04_OldStarship_100bpm/OldStarship_FULL_100bpm.wav",
+    "in": 11.4,
+    "gain_db": -2,
+    "fade_out": 0.18
+  },
+  "game_audio": {"gain_db": 0},
+  "shots": [{"take": "takes/shift_v2.mp4", "in": 0, "dur": 15}],
+  "texts": [
+    {"at": 0, "dur": 2.95, "text": "This guy picks up\nevery gem I mine.", "size": 87, "y": 303},
+    {"at": 2.95, "dur": 1.65, "text": "Then I got rockets.", "size": 86, "y": 261},
+    {"at": 4.6, "dur": 2.12, "text": "And lasers.", "size": 94, "y": 261},
+    {"at": 7.2, "dur": 2.85, "text": "Still just him.", "size": 94, "y": 261},
+    {"at": 10.2, "dur": 2.4, "text": "I hired 29 more.", "size": 90, "y": 261}
+  ],
+  "logo_at": 12.95
+}

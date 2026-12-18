@@ -1,0 +1,74 @@
+{
+  "output": "renders/Beyond-the-Belt-Gem-Printer-v2.mp4",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/03_SpaceShip_90bpm/SpaceShip_FULL_90bpm.wav",
+    "in": 16.09,
+    "gain_db": -4,
+    "fade_out": 0.18,
+    "break": [
+      7.8,
+      8.945
+    ]
+  },
+  "game_audio": {
+    "gain_db": 0
+  },
+  "shots": [
+    {
+      "take": "takes/gem-printer_v2.mp4",
+      "in": 0,
+      "dur": 11.4
+    }
+  ],
+  "texts": [
+    {
+      "at": 0,
+      "dur": 2.65,
+      "text": "I made rings out\nof 330 gems.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 2.65,
+      "dur": 2.55,
+      "text": "My ship stole 273.",
+      "size": 92,
+      "y": 264
+    },
+    {
+      "at": 5.2,
+      "dur": 2.74,
+      "text": "So I added\n660 more.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 7.94,
+      "dur": 1.47,
+      "text": "Give those back.",
+      "size": 92,
+      "y": 264
+    }
+  ],
+  "logo_at": 9.41,
+  "cover": 1.35,
+  "review": [
+    0,
+    0.6,
+    1.35,
+    2.77,
+    3.8,
+    4.73,
+    5.86,
+    7.15,
+    8.12,
+    8.94,
+    9.78,
+    11.14
+  ]
+}

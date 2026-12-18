@@ -1,0 +1,81 @@
+{
+  "output": "renders/Beyond-the-Belt-One-More-Laser-v1.mp4",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/05_NeonCityVibe_94bpm/NeonCityVibe_FULL_94bpm.wav",
+    "in": 13.376,
+    "gain_db": -4,
+    "fade_out": 0.18,
+    "break": [
+      5.8,
+      7.035
+    ]
+  },
+  "game_audio": {
+    "gain_db": 0
+  },
+  "shots": [
+    {
+      "take": "takes/one-more-laser_v1.mp4",
+      "in": 0,
+      "dur": 11.7
+    }
+  ],
+  "texts": [
+    {
+      "at": 0,
+      "dur": 1.95,
+      "text": "I only need\none laser.",
+      "size": 101,
+      "y": 292
+    },
+    {
+      "at": 1.95,
+      "dur": 1.9,
+      "text": "Okay, two.",
+      "size": 104,
+      "y": 264
+    },
+    {
+      "at": 3.85,
+      "dur": 2.0,
+      "text": "Four. Final answer.",
+      "size": 92,
+      "y": 264
+    },
+    {
+      "at": 7.05,
+      "dur": 1.15,
+      "text": "I was right.",
+      "size": 98,
+      "y": 264
+    },
+    {
+      "at": 8.2,
+      "dur": 1.41,
+      "text": "Just one.",
+      "size": 106,
+      "y": 264
+    }
+  ],
+  "logo_at": 9.61,
+  "cover": 4.76,
+  "review": [
+    0,
+    0.86,
+    2.4,
+    3.8,
+    4.7,
+    5.75,
+    6.52,
+    7.18,
+    7.95,
+    8.52,
+    9.69,
+    11.5
+  ]
+}

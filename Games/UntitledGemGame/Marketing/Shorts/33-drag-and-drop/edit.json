@@ -1,0 +1,74 @@
+{
+  "output": "renders/Beyond-the-Belt-Drag-and-Drop-v1.mp4",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "music": {
+    "file": "../../../Content/Music/Synthwave/04_OldStarship_100bpm/OldStarship_FULL_100bpm.wav",
+    "in": 19.18,
+    "gain_db": -4.5,
+    "fade_out": 0.18,
+    "break": [
+      4.96,
+      7.165
+    ]
+  },
+  "game_audio": {
+    "gain_db": 0
+  },
+  "shots": [
+    {
+      "take": "takes/drag-and-drop_v1.mp4",
+      "in": 0,
+      "dur": 11.35
+    }
+  ],
+  "texts": [
+    {
+      "at": 0,
+      "dur": 1.83,
+      "text": "I was doing\nthis by hand.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 1.83,
+      "dur": 2.53,
+      "text": "Then I built\na Tractor Belt.",
+      "size": 92,
+      "y": 292
+    },
+    {
+      "at": 4.36,
+      "dur": 1.9,
+      "text": "Do I need two?",
+      "size": 92,
+      "y": 264
+    },
+    {
+      "at": 7.16,
+      "dur": 2.14,
+      "text": "Oh, I can drag it.",
+      "size": 92,
+      "y": 264
+    }
+  ],
+  "logo_at": 9.3,
+  "cover": 3.2,
+  "review": [
+    0,
+    0.82,
+    1.98,
+    3.2,
+    4.56,
+    5.67,
+    6.42,
+    7.25,
+    8.35,
+    9.12,
+    9.98,
+    11.23
+  ]
+}
